@@ -10,11 +10,11 @@
 :root{
   color-scheme:light;
   --bg:#efefed;--card:#ffffff;--ink:#141414;--ink2:#4a4a4a;--ink3:#8c8c8c;--line:#d9d9d5;--grid:#ebebe8;
-  --tealA:#5596a0;--tealB:#a9c8c6;--teal:#4f8e98;--tealDeep:#2c626b;
-  --s1:#1a1a1a;--s2:#4f8e98;--s3:#a5a5a5;--s4:#2c626b;--s5:#9fc8ca;--s6:#5f5f5f;--s7:#cfcfcb;--s8:#7a7a7a;
-  --good:#2c626b;--warn:#8a6d1f;--crit:#a3402f;--mid:#f1f1ef;--divA:#3f8591;--divB:#2a2a2a;
+  --tealA:#ab0202;--tealB:#b69d9d;--teal:#8f3438;--tealDeep:#6f2028;
+  --s1:#1a1a1a;--s2:#985057;--s3:#a5a5a5;--s4:#74252d;--s5:#c58f91;--s6:#5f5f5f;--s7:#cfcfcb;--s8:#7a7a7a;
+  --good:#765457;--warn:#8a6d1f;--crit:#a3402f;--mid:#f1f1ef;--divA:#ab0202;--divB:#2a2a2a;
   --accent:#141414;--accentSoft:#141414;--chip:#f3f3f1;
-  --bull:#4f8e98;--base:#1a1a1a;--bear:#a5a5a5;
+  --bull:#985057;--base:#1a1a1a;--bear:#a5a5a5;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -170,6 +170,25 @@ footer{background:#141414;color:#bdbdbd;border:0;margin:0}
 footer h4{color:#fff;text-transform:uppercase;font-weight:800;letter-spacing:-.01em}
 .disc{color:#8a8a8a}
 @media(max-width:1000px){.sec-head h2{font-size:40px}.hero svg.skyline{width:90%;opacity:.35}}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
 </style>
 </head>
 <body>
@@ -327,6 +346,10 @@ footer h4{color:#fff;text-transform:uppercase;font-weight:800;letter-spacing:-.0
   </div>
   <p class="disc">Historical figures are reported data. All projections, stresses and sensitivities are team estimates prepared for an academic case competition and are not investment advice.</p>
 </div></footer>
+
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
 
 <script>
 const ENG = {"base":{"pat":[4328.25525,5685.80512,7762.23162,10344.23695,13500.23096,15686.08633,17991.32231,20510.10743,23381.52247,26654.93562],"roe":[0.09141,0.11048,0.12638,0.14153,0.15654,0.15545,0.15437,0.15348,0.1527,0.15202],"roa":[0.0095,0.01021,0.01167,0.01313,0.01459,0.01459,0.01459,0.01459,0.01459,0.01459],"eps":[5.01955,6.20201,8.06411,10.40794,13.3799,15.46542,17.73823,20.22158,23.05261,26.27997],"bvps":[59.68345,66.99428,75.93015,86.77463,100.00548,114.90566,131.75698,150.96748,172.86746,197.83343],"ri":[-2016.91275,-1210.34977,-467.81258,550.48435,1943.60289,2164.83149,2374.27297,2602.76276,2863.24112,3160.18646],"qip":[0,4552.88296,4295.34562,3328.76197,1836.17441,738.47546,0,0,0,0],"loans":[373234.41232,447881.29479,532978.7408,628914.91414,735830.44955,849884.16923,968867.95292,1104509.46633,1259140.79161,1435420.50244],"cet1":[0.12569,0.125,0.125,0.125,0.125,0.125,0.12573,0.12637,0.12693,0.12742]},"bull":{"pat":[4758.27858,6716.90004,9373.49587,12729.45679,16894.1017,19797.8723,22904.72085,26217.91535,29888.4235,34072.80279],"roe":[0.10049,0.12949,0.15015,0.16993,0.18952,0.18821,0.18471,0.17987,0.17513,0.17117],"roa":[0.0104,0.01191,0.0138,0.01569,0.01758,0.01758,0.01758,0.01758,0.01758,0.01758],"eps":[5.51825,7.36649,9.87545,13.14293,17.44285,20.44094,23.64871,27.06952,30.85926,35.17955],"bvps":[60.15722,68.46269,78.92208,92.03917,108.60988,128.02877,150.49505,176.21109,205.52739,238.94796],"ri":[-1586.88942,-233.99682,1008.47894,2691.43648,4948.85752,5702.00898,6288.58838,6686.01192,7018.97945,7398.56243],"qip":[0,4172.07977,3580.27882,2140.02993,0,0,0,0,0,0],"loans":[376220.28762,455226.54802,546271.85763,650063.51058,767074.94248,893642.30799,1027688.65419,1171565.06577,1335584.17498,1522565.95948],"cet1":[0.12568,0.125,0.125,0.125,0.125,0.12648,0.12929,0.13279,0.13586,0.13855]},"bear":{"pat":[3766.15008,2251.29104,4183.19879,6863.45053,9611.46546,10880.26873,12211.50161,13676.8818,15318.10762,17156.28053],"roe":[0.07954,0.0442,0.07164,0.10311,0.12666,0.12578,0.12548,0.12548,0.12548,0.12548],"roa":[0.0083,0.00417,0.00677,0.00974,0.01197,0.01197,0.01197,0.01197,0.01197,0.01197],"eps":[4.36766,2.42959,4.29387,6.83963,9.4454,10.65035,11.94668,13.3727,14.96894,16.75572],"bvps":[59.06416,63.01256,68.32358,75.61801,85.01021,95.2614,106.63234,119.36056,133.60811,149.55631],"ri":[-2579.01792,-4573.30787,-3640.8299,-2055.94218,-556.64222,-711.37403,-829.0965,-928.58808,-1040.01865,-1164.82088],"qip":[0,5319.70474,4200.31948,2798.4905,1492.5039,476.8443,77.22103,86.48755,96.86606,108.48999],"loans":[370248.53702,425785.81758,485395.83204,553351.24853,630820.42332,709672.97623,794833.73338,890213.78139,997039.43515,1116684.16737],"cet1":[0.12539,0.125,0.125,0.125,0.125,0.125,0.125,0.125,0.125,0.125]}};
@@ -603,5 +626,129 @@ const root=document.documentElement;
 root.dataset.theme='light';
 render();
 </script>
+
+<script>
+(() => {
+  // Respect accessibility preferences and leave the dashboard untouched if
+  // GSAP or ScrollTrigger failed to load.
+  if (!window.gsap || !window.ScrollTrigger) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Lenis provides smooth wheel/touch scrolling; its updates stay in sync
+  // with GSAP ScrollTrigger so reveal animations follow the smoothed scroll.
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.15,
+      anchors: true
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) return;
+
+  // HERO: a calm, staggered entrance. The SVG skyline rises subtly behind it.
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    const heroTimeline = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+    heroTimeline
+      .from(".hero .pills span", {
+        y: 14,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.055,
+        clearProps: "all"
+      })
+      .from(".hero h1", {
+        y: 42,
+        opacity: 0,
+        duration: 0.9
+      }, "-=0.2")
+      .from(".hero .lede", {
+        y: 18,
+        opacity: 0,
+        duration: 0.65
+      }, "-=0.45")
+      .from(".hero .yr, .hero .yr + p", {
+        y: 16,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.12
+      }, "-=0.35")
+      .from(".hero svg.skyline", {
+        y: 24,
+        opacity: 0,
+        duration: 1.1
+      }, "-=0.85");
+  }
+
+  // KPI tiles enter together after the hero. Their values are not rewritten,
+  // so the financial figures remain exactly as supplied in the dashboard.
+  gsap.from("#kpis .kpi", {
+    y: 22,
+    opacity: 0,
+    duration: 0.65,
+    stagger: 0.09,
+    ease: "power2.out",
+    delay: 0.45
+  });
+
+  // Reveal section headings and cards as they approach the viewport.
+  // Each card is animated once; chart SVGs and their event handlers are untouched.
+  gsap.utils.toArray(".wrap section, section.band").forEach((section) => {
+    const heading = section.querySelector(".sec-head");
+    if (heading) {
+      gsap.from(heading, {
+        y: 24,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: heading,
+          start: "top 88%",
+          once: true
+        }
+      });
+    }
+
+    const cards = section.querySelectorAll(".card, .kpi");
+    if (cards.length) {
+      gsap.from(cards, {
+        y: 24,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.075,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 82%",
+          once: true
+        }
+      });
+    }
+  });
+
+  // Give the sticky navigation a subtle entrance without changing its layout.
+  gsap.from(".top", {
+    y: -12,
+    opacity: 0,
+    duration: 0.65,
+    ease: "power2.out"
+  });
+
+  // Refresh after fonts and layout settle, so scroll positions are accurate.
+  window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+})();
+</script>
+
 </body>
 </html>

@@ -4,7 +4,7 @@ Interactive dashboard for the FINVENT 2027 (Round 2, Shaastra 2027, IIT Madras) 
 
 **Live:** https://idfc-finvent-dashboard.vercel.app
 
-- Single self-contained `index.html`, no build step or dependencies (Poppins loaded from Google Fonts).
+- Single `index.html`, no build step. Loads Poppins (Google Fonts) and GSAP + ScrollTrigger and Lenis (cdnjs / unpkg) for scroll animation, so it needs an internet connection.
 - Figures come from `IDFC_FIRST_FINVENT2027_Model.xlsx` (calculated values). Historical figures are reported data; projections, stresses and sensitivities are team estimates for an academic case competition, not investment advice.
 
 ## Run locally
