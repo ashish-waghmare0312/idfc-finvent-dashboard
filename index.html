@@ -225,7 +225,8 @@ html.lenis body {
           <span>vs ₹83.69 price</span><span class="delta-neg">−5.4%</span>
           <span class="badge">● HOLD</span>
         </div>
-        <p style="color:var(--ink2);font-size:13px;margin:14px 0 0">Recommendation rule: BUY above +15% upside, SELL below −15%. The price sits inside the ±15% band, so the call is HOLD. Accumulate below ₹68, reduce above ₹96.</p>
+        <p style="color:var(--ink2);font-size:13px;margin:14px 0 0">Recommendation rule: BUY above +15% upside, SELL below −15%. The price sits inside the ±15% band, so the call is HOLD. Accumulate below ₹69 (= ₹79.18 ÷ 1.15), reduce above ₹93 (= ₹79.18 ÷ 0.85).</p>
+        <p style="color:var(--ink2);font-size:13px;margin:10px 0 0"><b>Thesis:</b> the market already prices our base case (₹84.15 vs ₹83.69). The bear case (₹38) is as far below the price as the bull case (₹128) is above it, but we weight it more. Value breaks even at a long-run credit cost of 1.57% of loans, against the bank's own FY21–26 average of 2.0%.</p>
       </div>
       <div>
         <div style="font-size:12.5px;color:var(--ink3);margin-bottom:2px">Where price and value sit (₹ per share)</div>
@@ -238,13 +239,13 @@ html.lenis body {
 
 <!-- 02 VALUATION -->
 <section id="valuation">
-  <div class="sec-head"><h2 class="serif"><span class="sec-num">02</span>Valuation</h2><p>Three residual-income scenarios, weighted 20 / 50 / 30. The bear case gets extra weight because of RBI rate hikes, a 10-year G-sec near 7.4% and an unsecured book of about 23%.</p></div>
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">02</span>Valuation</h2><p>Three residual-income scenarios, weighted 20 / 50 / 30. Residual income suits a bank: deposits are its raw material, so free cash flow and WACC have no clean meaning, and 71% of value is book the bank already has. The bear case gets extra weight because of RBI rate hikes, a 10-year G-sec near 7.4% and an unsecured book of about 23%.</p></div>
   <div class="grid">
     <div class="card s5"><h3>Value per share by scenario</h3><p class="sub">₹ per share · dashed line = reference price ₹83.69</p><div id="c-scen"></div>
-      <p class="note">Bull to bear spans <b>₹89</b>. Credit cost, not growth, explains most of that spread.</p></div>
+      <p class="note">Bull to bear spans <b>₹89</b>. Credit cost, not growth, explains most of that spread. The call stays HOLD until the bear weight reaches 48%.</p></div>
     <div class="card s7"><h3>Valuation range across methods</h3><p class="sub">Low to high, ₹ per share · dot = midpoint</p><div id="c-ff"></div></div>
     <div class="card s6"><h3>Base-case value bridge</h3><p class="sub">₹ crore · equity value then divided by 862.28 cr shares = ₹84.15 per share</p><div id="c-bridge"></div>
-      <p class="note">About <b>76%</b> of value above book comes from the terminal period. Residual income is negative until FY30E because ROE stays below the 13.4% cost of equity.</p></div>
+      <p class="note">About <b>84%</b> of value above book (₹16,069 of ₹19,174 cr at Mar-26) comes from the terminal period. Residual income is negative until FY30E because ROE stays below the 13.4% cost of equity. If ROE fades to Ke after FY36E, value falls to <b>₹63.82</b>.</p></div>
     <div class="card s6"><h3>Scenario summary</h3><p class="sub">Outputs from the Valuation sheet</p>
       <table class="t" id="t-scen"></table>
       <div class="mini" style="margin-top:14px">
@@ -257,20 +258,20 @@ html.lenis body {
 
 <!-- 03 PROJECTIONS -->
 </div><section id="projections" class="band"><div class="wrap">
-  <div class="sec-head"><h2 class="serif"><span class="sec-num">03</span>Projections</h2><p>A DuPont model on average assets drives the projections. Equity rolls forward, and the bank raises capital through a QIP at 1.4x book whenever CET1 falls below the 12.5% floor.</p></div>
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">03</span>Projections</h2><p>Each income and cost line is projected as a % of average assets. Equity grows with retained profit, and the bank sells new shares at 1.4x book whenever CET1 falls below the 12.5% floor.</p></div>
   <div class="grid">
     <div class="card s8"><h3>Scenario paths</h3><p class="sub" id="proj-sub"></p>
       <div class="tabs" id="proj-tabs"></div><div id="c-proj"></div></div>
     <div class="card s4"><h3>Base-case build</h3><p class="sub">FY27E to FY31E</p><table class="t" id="t-build"></table></div>
-    <div class="card s6"><h3>Equity raised to hold the CET1 floor</h3><p class="sub">QIP, ₹ crore per year</p><div id="c-qip"></div>
-      <p class="note">The base case needs <b>₹14,752 cr</b> of fresh equity over FY28–32E, which dilutes the share count by about 18%. Growth uses up capital faster than the bank generates it.</p></div>
+    <div class="card s6"><h3>Equity raised to hold the CET1 floor</h3><p class="sub">New shares sold, ₹ crore per year</p><div id="c-qip"></div>
+      <p class="note">The base case needs <b>₹14,752 cr</b> of fresh equity over FY28–32E, which dilutes the share count by about 18%. Growth uses up capital faster than the bank generates it. Selling shares below 1.4x book would dilute more.</p></div>
     <div class="card s6"><h3>ROA tree: today vs FY31E base case</h3><p class="sub">% of average total assets</p><div id="c-roa"></div>
-      <p class="note">On incremental business the cost-to-income is already about 55% and ROA 1.84%. The base case assumes opex/assets falls <b>85 bp</b> by FY31E.</p></div>
+      <p class="note">On incremental business the cost-to-income is already about 55% and ROA 1.84%. The base case assumes opex falls by <b>0.85% of assets</b> by FY31E.</p></div>
   </div>
 </div></section><div class="wrap">
 <!-- 04 LOANS -->
 <section id="loans">
-  <div class="sec-head"><h2 class="serif"><span class="sec-num">04</span>Loan book</h2><p>Loans grew 30.1% YoY to Sep-26, but 31% of the increase was FCNR(B)-backed. Excluding FCNR(B), 62% of the increase came from wholesale and unsecured lending.</p></div>
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">04</span>Loan book</h2><p>Loans grew 30.1% YoY to Sep-26, but 31% of the increase was funded by foreign-currency deposits. Excluding those, 62% of the increase came from wholesale and unsecured lending.</p></div>
   <div class="grid">
     <div class="card s5"><h3>Loan assets</h3><p class="sub">₹ crore · YoY growth labelled · Mar-22 back-solved</p><div id="c-book"></div>
       <p class="note">CAGR Mar-23 → Sep-26: <b>24.6%</b>.</p></div>
@@ -285,7 +286,7 @@ html.lenis body {
 </div><section id="quality" class="band"><div class="wrap">
   <div class="sec-head"><h2 class="serif"><span class="sec-num">05</span>Asset quality</h2><p>Credit cost peaked in FY25 with the microfinance shock and has improved for six quarters in a row. GNPA is at a multi-year low of 1.32%.</p></div>
   <div class="grid">
-    <div class="card s4"><h3>GNPA and NNPA</h3><p class="sub">% of loans</p><div id="c-npa"></div></div>
+    <div class="card s4"><h3>GNPA and net NPA</h3><p class="sub">% of loans</p><div id="c-npa"></div></div>
     <div class="card s4"><h3>Credit cost by quarter</h3><p class="sub">Annualised</p><div id="c-cc"></div></div>
     <div class="card s4"><h3>Yield is not profit</h3><p class="sub">NIM, credit cost and risk-adjusted NIM</p><div id="c-nim"></div></div>
     <div class="card s7"><h3>NPA movement</h3><p class="sub">₹ crore per quarter · how GNPA reached ₹4,467 cr</p><div id="c-flow"></div>
@@ -295,13 +296,13 @@ html.lenis body {
 </div></section><div class="wrap">
 <!-- 06 EARNINGS & CAPITAL -->
 <section id="earnings">
-  <div class="sec-head"><h2 class="serif"><span class="sec-num">06</span>Earnings & capital</h2><p>H1 FY27 PAT rose 2.6x as provisions fell. The CET1 ratio fell 176 bp in a year because RWAs grew 3.6 times faster than net worth.</p></div>
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">06</span>Earnings & capital</h2><p>H1 FY27 PAT rose 2.6x as provisions fell. The CET1 ratio fell 1.76 percentage points in a year because risk-weighted assets grew 3.6 times faster than net worth.</p></div>
   <div class="grid">
     <div class="card s6"><h3>Income statement</h3><p class="sub">₹ crore · H1 FY26 vs H1 FY27</p><table class="t" id="t-pl"></table></div>
     <div class="card s3"><h3>CET1 ratio</h3><p class="sub">Dashed = 12.5% team floor</p><div id="c-cet1"></div></div>
     <div class="card s3"><h3>Capital burn</h3><p class="sub">Sep-26 vs Sep-25</p>
       <div class="mini" style="grid-template-columns:1fr">
-        <div><div class="k">RWA growth</div><div class="v">+22.9%</div><div class="d">₹3.03 → ₹3.73 lakh cr</div></div>
+        <div><div class="k">Risk-weighted assets growth</div><div class="v">+22.9%</div><div class="d">₹3.03 → ₹3.73 lakh cr</div></div>
         <div><div class="k">Net worth growth</div><div class="v">+6.4%</div><div class="d">₹46,490 → ₹49,445 cr</div></div>
         <div><div class="k">CET1 headroom above floor</div><div class="v">₹1,837 cr</div><div class="d">Internal generation 8.3% a year</div></div>
       </div></div>
@@ -311,9 +312,10 @@ html.lenis body {
 
 <!-- 07 STRESS -->
 </div><section id="stress" class="band"><div class="wrap">
-  <div class="sec-head"><h2 class="serif"><span class="sec-num">07</span>Stress tests</h2><p>Hypothetical shocks applied to the base case. A one-off cyclical shock costs the stock under 15%. A permanent rise in credit cost of 34 bp of loans takes away about 37% of value.</p></div>
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">07</span>Stress tests</h2><p>Hypothetical shocks applied to the base case. A one-off cyclical shock costs the stock under 15%. A permanent rise in credit cost of 0.34% of loans takes away about 37% of value.</p></div>
   <div class="grid">
-    <div class="card s7"><h3>Value per share under hypothetical shocks</h3><p class="sub">₹ per share · shock as % of average assets (≈ % of loans)</p><div id="c-stress"></div></div>
+    <div class="card s7"><h3>Value per share under hypothetical shocks</h3><p class="sub">₹ per share · shock in % of average assets (× 1.36 to convert to % of loans)</p><div id="c-stress"></div>
+      <p class="note">A value below ₹0 means the model has broken down, not that the equity is worth less than nothing. Shareholders have limited liability, so the floor is ₹0. In practice a permanent +1% shock would force a recapitalisation or regulatory action long before then.</p></div>
     <div class="card s5"><h3>How much growth should investors pay for?</h3><p class="sub">Base economics re-run at different loan CAGRs, FY27–31E</p><div id="c-paths"></div>
       <table class="t" id="t-paths" style="margin-top:8px"></table>
       <p class="note">The guided ~20% path gives the highest value. Growing faster needs ₹61k cr of equity and more credit cost, which <b>reduces value by ₹21 per share</b>.</p></div>
@@ -324,8 +326,12 @@ html.lenis body {
   <div class="sec-head"><h2 class="serif"><span class="sec-num">08</span>Sensitivity</h2><p>Each cell is a full re-run of the base case. Teal cells are above the price and charcoal cells below it. The outlined cell is the base case (₹84.15). In the credit-cost grid the base case, 1.56% of loans, falls between the 1.4% and 1.6% columns.</p></div>
   <div class="grid">
     <div class="card s7"><h3>Cost of equity × long-run credit cost</h3><p class="sub">₹ per share · credit cost FY28E+ as % of loans</p><div id="hm1"></div>
-      <p class="note">At a 13.4% cost of equity, the price holds only if long-run credit cost stays at or below about <b>1.6% of loans</b>. The bank's own FY21–26 average was 2.0%.</p></div>
+      <p class="note">At a 13.4% cost of equity, value equals the price at a long-run credit cost of <b>1.57% of loans</b>. The base case assumes 1.56%, so there is almost no margin of safety. At the bank's own FY21–26 average of 2.0%, value is ₹44.56 (−47%).</p></div>
     <div class="card s5"><h3>Cost of equity × terminal growth</h3><p class="sub">₹ per share</p><div id="hm2"></div></div>
+    <div class="card s7"><h3>What moves the base case most</h3><p class="sub">₹ per share · base case ₹84.15 · one input changed at a time</p><div id="c-tornado"></div>
+      <p class="note">Credit cost and cost of equity each swing value by <b>₹22–32</b> per share. Terminal growth matters least.</p></div>
+    <div class="card s5"><h3>Scenario weights vs the call</h3><p class="sub">Weighted fair value, ₹ per share · bull fixed at 20%</p><div id="c-weights"></div>
+      <p class="note">Fair value drops below the ₹71 SELL line only when the bear weight reaches <b>48%</b>.</p></div>
   </div>
 </section>
 
@@ -334,17 +340,18 @@ html.lenis body {
   <div class="sec-head"><h2 class="serif"><span class="sec-num">09</span>Peer benchmark</h2><p>Across Bank Nifty peers, P/B regressed on TTM ROE gives R² = 0.62. At its current 6.1% ROE IDFC FIRST trades above the fitted line. At the FY27E ROE of 9.1% it trades below it.</p></div>
   <div class="grid">
     <div class="card s7"><h3>P/B vs ROE</h3><p class="sub">TTM, Dec-2026 · line: P/B = 0.479 + 0.130 × ROE (pp)</p><div id="c-peer"></div></div>
-    <div class="card s5"><h3>Peer table</h3><p class="sub">Implied Ke = g + (ROE − g) ÷ P/B</p><table class="t" id="t-peer"></table></div>
+    <div class="card s5"><h3>Peer table</h3><p class="sub">Implied Ke = g + (ROE − g) ÷ P/B</p><table class="t" id="t-peer"></table>
+      <p class="note">The six healthy peers imply a Ke of 8.9–10.4%, against our 13.4%. We keep the premium for a mid-cap bank with 23% unsecured loans that needs equity raises. At 12.9% the base value is ₹96.16.</p></div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><h4>Method</h4><p>PAT = (NII + fees − opex − credit cost) × average assets × (1 − tax). Equity rolls forward with PAT less dividends. If CET1 falls below the floor, the bank raises equity through a QIP at 1.4x book.</p></div>
-    <div><h4>Key inputs</h4><p>Ke 13.4% = 7.35% risk-free + 1.1 β × 5.5% ERP. Terminal RI growth 7% (bear case 6.5%). Tax 25.2%, payout 5%, CET1 floor 12.5%.</p></div>
+    <div><h4>Method</h4><p>PAT = (NII + fees − opex − credit cost) × average assets × (1 − tax). Equity rolls forward with PAT less dividends. If CET1 falls below the floor, the bank sells new shares at 1.4x book. RI = PAT − Ke × opening equity. Value = book + PV of RI FY27–36E + PV of RI beyond FY36E (growing at g), carried forward to 08-Dec-26 at Ke.</p></div>
+    <div><h4>Key inputs</h4><p>Ke 13.4% = 7.35% risk-free + 1.1 β × 5.5% ERP (β and ERP are team assumptions). Terminal RI growth 7% (bear case 6.5%). Tax 25.2%, payout 5%, CET1 floor 12.5%.</p></div>
     <div><h4>Sources</h4><p>IDFC FIRST Bank Q2 FY27 investor presentation and results (24-Oct-2026), annual disclosures FY23–FY26, NSE (08-Dec-2026), InvestSights Bank Nifty list, Trading Economics, RBI.</p></div>
   </div>
-  <p class="disc">Historical figures are reported data. All projections, stresses and sensitivities are team estimates prepared for an academic case competition and are not investment advice.</p>
+  <p class="disc">Historical figures are reported data, except Mar-26 total assets (₹4,05,000 cr), a team estimate used as the base for the projections. All projections, stresses and sensitivities are team estimates prepared for an academic case competition and are not investment advice.</p>
 </div></footer>
 
 <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
@@ -448,13 +455,13 @@ function hBar(id,{cats,values,colors,fmt,refs=[],w=640,rowH=28,lw=170,extra,extr
 function render(){
   /* KPI tiles */
   const K=[['Reference price','₹83.69','52-week ₹58.08 – ₹89.61'],['Market cap','₹72,164 cr','862.28 cr shares'],['Cost of equity','13.4%','7.35% + 1.1β × 5.5%'],
-    ['Loan assets, Sep-26','₹3.47 lakh cr','+30.1% YoY'],['GNPA / NNPA','1.32% / 0.40%','PCR 70.1%'],['CET1, Sep-26','12.99%','−176 bp YoY']];
+    ['Loan assets, Sep-26','₹3.47 lakh cr','+30.1% YoY'],['GNPA / net NPA','1.32% / 0.40%','70.1% provided for'],['CET1, Sep-26','12.99%','−1.76 pts YoY']];
   document.getElementById('kpis').innerHTML=K.map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
 
   /* recommendation band */
   {const H=host('c-band');const w=720,h=150,s=mk(H,w,h);const lo=30,hi=135,m={l:14,r:14};const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r);const yb=62,bh=16;
-   const zones=[[lo,68,'Accumulate','var(--teal)'],[68,96,'Hold','var(--ink3)'],[96,hi,'Reduce','var(--ink)']];
-   zones.forEach(([a,b,t,c],i)=>{el('rect',{x:X(a)+(i?1:0),y:yb,width:X(b)-X(a)-(i?1:0)-(i<2?1:0),height:bh,rx:4,style:`fill:${c};opacity:.22`},s);el('text',{x:(X(a)+X(b))/2,y:yb+bh+18,'text-anchor':'middle',class:'tick',text:t+(i==0?' < ₹68':i==1?' ₹68–96':' > ₹96')},s)});
+   const zones=[[lo,69,'Accumulate','var(--teal)'],[69,93,'Hold','var(--ink3)'],[93,hi,'Reduce','var(--ink)']];
+   zones.forEach(([a,b,t,c],i)=>{el('rect',{x:X(a)+(i?1:0),y:yb,width:X(b)-X(a)-(i?1:0)-(i<2?1:0),height:bh,rx:4,style:`fill:${c};opacity:.22`},s);el('text',{x:(X(a)+X(b))/2,y:yb+bh+18,'text-anchor':'middle',class:'tick',text:t+(i==0?' < ₹69':i==1?' ₹69–93':' > ₹93')},s)});
    el('rect',{x:X(58.08),y:yb+bh/2-2,width:X(89.61)-X(58.08),height:4,rx:2,style:'fill:var(--ink3);opacity:.55'},s);
    el('text',{x:X(58.08),y:yb+bh+38,'text-anchor':'start',class:'tick',text:'52-week range ₹58–90'},s);
    const marks=[[38.48,'Bear','var(--bear)',0],[84.15,'Base','var(--base)',0],[127.82,'Bull','var(--bull)',0],[79.18,'Fair value ₹79.2','var(--ink)',1],[83.69,'Price ₹83.7','var(--crit)',2]];
@@ -484,7 +491,7 @@ function render(){
   }
 
   /* value bridge (waterfall) */
-  {const items=[['Book value Mar-26',47352,'t'],['PV of RI FY27–36E',3105,'d'],['PV of terminal RI',16069,'d'],['Equity value Mar-26',66526,'t'],['Roll-forward at Ke',6034,'d'],['Equity value Dec-26',72560,'t']];
+  {const items=[['Book value Mar-26',47352,'t'],['PV of RI FY27–36E',3105,'d'],['PV of value beyond FY36E',16069,'d'],['Equity value Mar-26',66526,'t'],['Growth to Dec-26 at Ke',6034,'d'],['Equity value Dec-26',72560,'t']];
    const H=host('c-bridge');const w=640,h=270,m={t:24,r:10,b:40,l:56},s=mk(H,w,h);const T=ticks(0,80000,4);const hi=T[T.length-1];const Y=v=>m.t+(hi-v)/hi*(h-m.t-m.b);
    T.forEach(t=>{el('line',{x1:m.l,x2:w-m.r,y1:Y(t),y2:Y(t),class:'grid-l'},s);el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end',class:'tick',text:(t/1000)+'k'},s)});
    const band=(w-m.l-m.r)/items.length,bw=band*0.56;let run=0;
@@ -498,7 +505,7 @@ function render(){
   }
 
   /* scenario table */
-  document.getElementById('t-scen').innerHTML=`<tr><th>Scenario</th><th>Weight</th><th>₹ / share</th><th>vs price</th><th>FY28E ROE</th><th>FY31E ROE</th><th>QIP ₹ cr</th></tr>`+
+  document.getElementById('t-scen').innerHTML=`<tr><th>Scenario</th><th>Weight</th><th>₹ / share</th><th>vs price</th><th>FY28E ROE</th><th>FY31E ROE</th><th>New equity ₹ cr</th></tr>`+
    [['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--bull);margin-right:6px"></i>Bull',.2,127.82,.5273,.1295,.1895,9892],['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--base);margin-right:6px"></i>Base',.5,84.15,.0055,.1105,.1565,14752],['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--bear);margin-right:6px"></i>Bear',.3,38.48,-.5402,.0442,.1267,14657]]
    .map(r=>`<tr><td>${r[0]}</td><td>${pct(r[1],0)}</td><td>${rs(r[2],2)}</td><td class="${r[3]<0?'neg':'pos'}">${r[3]<0?'−':'+'}${pct(Math.abs(r[3]))}</td><td>${pct(r[4])}</td><td>${pct(r[5])}</td><td>${cr(r[6])}</td></tr>`).join('')+
    `<tr class="em"><td>Weighted fair value</td><td>100%</td><td>₹79.18</td><td class="neg">−5.4%</td><td></td><td></td><td></td></tr>`;
@@ -515,7 +522,7 @@ function render(){
   tabsEl.onclick=e=>{if(e.target.dataset.k){window._pk=e.target.dataset.k;drawProj(window._pk)}};drawProj(window._pk||'roe');
 
   /* base build table */
-  {const B=ENG.base;const rows=[['Loan growth',B.loans.map((v,i)=>[.25,.2,.19,.18,.17][i]),v=>pct(v,0)],['Loans, ₹ k cr',B.loans,v=>(v/1000).toFixed(0)],['PAT, ₹ cr',B.pat,v=>Math.round(v).toLocaleString('en-IN')],['ROA',B.roa,v=>pct(v,2)],['ROE',B.roe,v=>pct(v,1)],['EPS, ₹',B.eps,v=>v.toFixed(2)],['BVPS, ₹',B.bvps,v=>v.toFixed(1)],['QIP, ₹ cr',B.qip,v=>v?Math.round(v).toLocaleString('en-IN'):'–']];
+  {const B=ENG.base;const rows=[['Loan growth',B.loans.map((v,i)=>[.25,.2,.19,.18,.17][i]),v=>pct(v,0)],['Loans, ₹ k cr',B.loans,v=>(v/1000).toFixed(0)],['PAT, ₹ cr',B.pat,v=>Math.round(v).toLocaleString('en-IN')],['ROA',B.roa,v=>pct(v,2)],['ROE',B.roe,v=>pct(v,1)],['EPS, ₹',B.eps,v=>v.toFixed(2)],['BVPS, ₹',B.bvps,v=>v.toFixed(1)],['New equity, ₹ cr',B.qip,v=>v?Math.round(v).toLocaleString('en-IN'):'–']];
    document.getElementById('t-build').innerHTML=`<tr><th></th>${YRS.slice(0,5).map(y=>`<th>${y.replace('FY','')}</th>`).join('')}</tr>`+rows.map(([n,vals,f])=>`<tr${n==='ROE'?' class="em"':''}><td>${n}</td>${vals.slice(0,5).map(v=>`<td>${f(v)}</td>`).join('')}</tr>`).join('');}
 
   /* QIP */
@@ -528,13 +535,13 @@ function render(){
   barChart('c-book',{cats:['Mar-22','Mar-23','Mar-24','Mar-25','Mar-26','Sep-26'],series:[{name:'Loan assets',values:[129099,160599,200965,241926,290278,346913],color:'var(--s1)'}],fmt:v=>(v/100000).toFixed(1)+'L',tfmt:v=>cr(v)+' cr',w:520,h:260,topLabels:['','+24.4%','+25.1%','+20.4%','+20.0%','+30.1% YoY']});
 
   /* segments */
-  {const seg=[['Wholesale',70312,.3349,.2027],['Mortgage (HL+LAP)',64211,.0871,.1851],['Consumer',60324,.2526,.1739],['Vehicle',35464,.1725,.1022],['Rural (incl. MFI)',25248,.0725,.0728],['FCNR(B)-backed',24885,null,.0717],['Business loans',14295,-.0179,.0412],['Business banking',14381,.3153,.0415],['CV & CE',11062,.2831,.0319],['Credit card',9875,.1432,.0285],['Others (retail)',7221,.8473,.0208],['Gold loan',5850,1.1927,.0169],['Education',3783,.0612,.0109]];
-   const bucket={'Wholesale':'Wholesale','Mortgage (HL+LAP)':'Secured retail','Consumer':'Unsecured','Vehicle':'Secured retail','Rural (incl. MFI)':'Rural','FCNR(B)-backed':'FCNR(B)','Business loans':'MSME','Business banking':'MSME','CV & CE':'MSME','Credit card':'Unsecured','Others (retail)':'Unsecured','Gold loan':'Secured retail','Education':'Unsecured'};
+  {const seg=[['Wholesale',70312,.3349,.2027],['Mortgage (HL+LAP)',64211,.0871,.1851],['Consumer',60324,.2526,.1739],['Vehicle',35464,.1725,.1022],['Rural (incl. MFI)',25248,.0725,.0728],['FX-deposit funded',24885,null,.0717],['Business loans',14295,-.0179,.0412],['Business banking',14381,.3153,.0415],['CV & CE',11062,.2831,.0319],['Credit card',9875,.1432,.0285],['Others (retail)',7221,.8473,.0208],['Gold loan',5850,1.1927,.0169],['Education',3783,.0612,.0109]];
+   const bucket={'Wholesale':'Wholesale','Mortgage (HL+LAP)':'Secured retail','Consumer':'Unsecured','Vehicle':'Secured retail','Rural (incl. MFI)':'Rural','FX-deposit funded':'FX deposits','Business loans':'MSME','Business banking':'MSME','CV & CE':'MSME','Credit card':'Unsecured','Others (retail)':'Unsecured','Gold loan':'Secured retail','Education':'Unsecured'};
    hBar('c-seg',{cats:seg.map(r=>r[0]),values:seg.map(r=>r[1]),colors:'var(--s1)',fmt:v=>(v/1000).toFixed(0)+'k',w:700,rowH:24,lw:140,extraHead:['YoY','Mix'],
      extra:seg.map(r=>[r[2]==null?'new':(r[2]<0?'−':'+')+pct(Math.abs(r[2]),0),pct(r[3],1)]),sub:i=>tipRow('transparent','Bucket',bucket[seg[i][0]])+tipRow('transparent','YoY',seg[i][2]==null?'new':pct(seg[i][2]))+tipRow('transparent','₹ crore',cr(seg[i][1]))});}
 
   /* risk bucket stacked 100% */
-  {const B=['Secured retail','Wholesale','Unsecured','MSME','Rural','FCNR(B)'];const cols=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s7)'];
+  {const B=['Secured retail','Wholesale','Unsecured','MSME','Rural','FX deposits'];const cols=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s7)'];
    const data={'Dec-18':[.1695,.6472,.0873,.0513,.0447,0],'Sep-25':[.345,.1976,.2411,.128,.0883,0],'Sep-26':[.3042,.2027,.2341,.1145,.0728,.0717]};
    const H=host('c-mix');legend(H,B.map((n,i)=>({name:n,color:cols[i]})));const w=700,rowH=46,m={t:6,r:10,b:22,l:62},keys=Object.keys(data),h=m.t+keys.length*rowH+m.b,s=mk(H,w,h);const X=v=>m.l+v*(w-m.l-m.r);
    [0,.25,.5,.75,1].forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:m.t,y2:h-m.b,class:'grid-l'},s);el('text',{x:X(t),y:h-6,'text-anchor':'middle',class:'tick',text:pct(t,0)},s)});
@@ -545,11 +552,11 @@ function render(){
        r.addEventListener('mousemove',e=>showTip(e,`<b>${k} · ${B[j]}</b>`+tipRow(cols[j],'Share of book',pct(v,1))));r.addEventListener('mouseleave',hideTip)})});}
 
   /* share of increment */
-  hBar('c-inc',{cats:['FCNR(B)','Wholesale','Unsecured','Secured retail','MSME','Rural'],values:[.3098,.2196,.2108,.1686,.07,.0212],colors:['var(--s7)','var(--s2)','var(--s3)','var(--s1)','var(--s4)','var(--s5)'],fmt:v=>pct(v,0),w:520,rowH:34,lw:110,
+  hBar('c-inc',{cats:['FX deposits','Wholesale','Unsecured','Secured retail','MSME','Rural'],values:[.3098,.2196,.2108,.1686,.07,.0212],colors:['var(--s7)','var(--s2)','var(--s3)','var(--s1)','var(--s4)','var(--s5)'],fmt:v=>pct(v,0),w:520,rowH:34,lw:110,
     sub:i=>tipRow('transparent','₹ crore',cr([24885,17639,16932,13543,5627,1706][i]))});
 
   /* NPA */
-  lineChart('c-npa',{labels:['FY23','FY24','FY25','FY26','H1 27'],series:[{name:'GNPA',values:[.0251,.0188,.0187,.0161,.0132],color:'var(--s1)',markers:1},{name:'NNPA',values:[.0086,.006,.0053,.0048,.004],color:'var(--s2)',markers:1}],fmt:v=>pct(v,1),tfmt:v=>pct(v,2),yMin:0,w:420,h:250});
+  lineChart('c-npa',{labels:['FY23','FY24','FY25','FY26','H1 27'],series:[{name:'GNPA',values:[.0251,.0188,.0187,.0161,.0132],color:'var(--s1)',markers:1},{name:'Net NPA',values:[.0086,.006,.0053,.0048,.004],color:'var(--s2)',markers:1}],fmt:v=>pct(v,1),tfmt:v=>pct(v,2),yMin:0,w:420,h:250});
   lineChart('c-cc',{labels:['Q1 26','Q2 26','Q3 26','Q4 26','Q1 27','Q2 27'],series:[{name:'% of loans',values:[.0269,.0224,.0205,.0163,.0153,.0138],color:'var(--s1)',markers:1},{name:'% of assets',values:[.0192,.0158,.0145,.0118,.0113,.0101],color:'var(--s3)',markers:1}],fmt:v=>pct(v,1),tfmt:v=>pct(v,2),yMin:0,w:420,h:250,endLabels:false});
   lineChart('c-nim',{labels:['FY23','FY24','FY25','FY26','H1 27'],series:[{name:'NIM',values:[.0605,.0636,.0609,.0575,.0579],color:'var(--s1)',markers:1},{name:'Risk-adj. NIM',values:[.0492,.0508,.0363,.0362,.0434],color:'var(--s3)',markers:1},{name:'Credit cost',values:[.0113,.0128,.0246,.0213,.0145],color:'var(--s2)',markers:1}],fmt:v=>pct(v,0),tfmt:v=>pct(v,2),yMin:0,w:420,h:250,endLabels:false});
 
@@ -564,7 +571,7 @@ function render(){
    P.forEach(([n,a,b],i)=>{const y=m.t+i*rowH+rowH/2;el('text',{x:m.l-10,y:y+4,'text-anchor':'end',class:'lab',text:n,style:n==='Bank overall'?'font-weight:650;fill:var(--ink)':''},s);
      el('line',{x1:X(a),x2:X(b),y1:y,y2:y,style:`stroke:${b>a?'var(--crit)':'var(--ink3)'};stroke-width:2;opacity:.6`},s);
      el('circle',{cx:X(a),cy:y,r:5,class:'hdot',style:'fill:var(--ink3)'},s);const c=el('circle',{cx:X(b),cy:y,r:6,class:'hdot',style:'fill:var(--s1)'},s);
-     const d=Math.round((b-a)*10000);el('text',{x:Math.max(X(a),X(b))+10,y:y+4,class:'tick',text:(d>0?'+':'−')+Math.abs(d)+' bp',style:d>0?'fill:var(--crit);font-weight:600':''},s);
+     const d=Math.round((b-a)*10000);el('text',{x:Math.max(X(a),X(b))+10,y:y+4,class:'tick',text:(d>0?'+':'−')+(Math.abs(d)/100).toFixed(2)+' pts',style:d>0?'fill:var(--crit);font-weight:600':''},s);
      const hit=el('rect',{x:m.l,y:y-rowH/2,width:w-m.l-m.r,height:rowH,fill:'transparent'},s);
      hit.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow('var(--ink3)','Sep-25',pct(a,2))+tipRow('var(--s1)','Sep-26',pct(b,2))));hit.addEventListener('mouseleave',hideTip)});}
 
@@ -572,7 +579,7 @@ function render(){
   {const L=[['Net interest income',10046,12157],['Fee & other income',3567,4413],['Trading gain',551,193],['Operating income',14164,16763,1],['Operating expense',10044,11671],['Pre-provision op. profit',4120,5092,1],['Provisions',3111,2281],['Profit before tax',1009,2811],['Tax',194,691],['Profit after tax',815,2120,1]];
    document.getElementById('t-pl').innerHTML='<tr><th>Line item</th><th>H1 FY26</th><th>H1 FY27</th><th>YoY</th></tr>'+L.map(([n,a,b,em])=>{const g=b/a-1;const good=n==='Provisions'||n==='Operating expense'||n==='Tax'?g<0:g>0;
      return `<tr${em?' class="em"':''}><td>${n}</td><td>${a.toLocaleString('en-IN')}</td><td>${b.toLocaleString('en-IN')}</td><td class="${good?'pos':'neg'}">${g>0?'+':'−'}${pct(Math.abs(g),1)}</td></tr>`}).join('')+
-     '<tr><td>Cost-to-income ex trading</td><td>73.8%</td><td>70.4%</td><td class="pos">−335 bp</td></tr>';}
+     '<tr><td>Cost-to-income ex trading</td><td>73.8%</td><td>70.4%</td><td class="pos">−3.35 pts</td></tr>';}
 
   /* CET1 */
   barChart('c-cet1',{cats:['Sep-25','Jun-26','Sep-26'],series:[{name:'CET1',values:[.1475,.1333,.1299],color:'var(--s1)'}],fmt:v=>pct(v,0),tfmt:v=>pct(v,2),refs:[{y:.125}],w:300,h:250,valLabels:true,yMax:.16});
@@ -581,14 +588,14 @@ function render(){
   barChart('c-roe',{cats:['FY23','FY24','FY25','FY26','H1 FY27'],series:[{name:'ROE',values:[.1043,.1022,.0434,.0383,.0876],color:'var(--s1)'},{name:'BVPS growth',values:[.1504,.1706,.1431,.0587,.0416],color:'var(--s3)'}],fmt:v=>pct(v,0),tfmt:v=>pct(v,1),refs:[{y:KE,label:'Ke 13.4%',legend:'Cost of equity 13.4%'}],w:1220,h:230,valLabels:true});
 
   /* stress */
-  {const S=[['Upside: opex −25 bp',109.24,.3052],['Upside: NII +25 bp',109.24,.3052],['Base case',84.15,.0055],['Cyclical +50 bp (FY28–29)',79.94,-.0448],['Cyclical +100 bp (≈FY25 MFI)',75.74,-.095],['Cyclical +150 bp (FY28–29)',71.53,-.1453],['Structural +25 bp (all yrs)',53.35,-.3626],['Structural +50 bp (all yrs)',20.03,-.7607],['Structural +100 bp (all yrs)',-46.60,-1.5569]];
+  {const S=[['Upside: opex −0.25%',109.24,.3052],['Upside: NII +0.25%',109.24,.3052],['Base case',84.15,.0055],['Cyclical +0.5% (FY28–29)',79.94,-.0448],['Cyclical +1% (≈FY25 MFI)',75.74,-.095],['Cyclical +1.5% (FY28–29)',71.53,-.1453],['Structural +0.25% (all yrs)',53.35,-.3626],['Structural +0.5% (all yrs)',20.03,-.7607],['Structural +1% (all yrs)',-46.60,-1.5569]];
    hBar('c-stress',{cats:S.map(r=>r[0]),values:S.map(r=>r[1]),colors:S.map((r,i)=>i<2?'var(--s2)':i===2?'var(--s1)':i<6?'var(--s5)':'var(--s3)'),fmt:v=>(v<0?'−₹':'₹')+Math.abs(v).toFixed(0),w:720,rowH:32,lw:200,refs:[{x:PRICE,label:'Price ₹83.69'}],
      extraHead:['vs price'],extra:S.map(r=>[(r[2]<0?'−':'+')+pct(Math.abs(r[2]),0)]),sub:i=>tipRow('transparent','vs price',(S[i][2]<0?'−':'+')+pct(Math.abs(S[i][2]),1))});}
 
   /* growth paths */
   {const G=[['Self-funded 13%',69.04,.1469,0],['Moderate 17%',80.39,.1565,7268],['Guided ~20% (base)',84.15,.1565,14752],['Accelerate 25%',63.33,.1431,61386]];
    hBar('c-paths',{cats:G.map(r=>r[0]),values:G.map(r=>r[1]),colors:G.map((r,i)=>i===2?'var(--s1)':'var(--ink3)'),fmt:v=>'₹'+v.toFixed(0),w:520,rowH:34,lw:130,refs:[{x:PRICE,label:'Price'}]});
-   document.getElementById('t-paths').innerHTML='<tr><th>Path</th><th>FY31E ROE</th><th>QIP ₹ cr</th><th>vs price</th></tr>'+G.map(r=>`<tr${r[0].includes('base')?' class="em"':''}><td>${r[0]}</td><td>${pct(r[2])}</td><td>${r[3]?cr(r[3]):'–'}</td><td class="${r[1]<PRICE?'neg':'pos'}">${r[1]<PRICE?'−':'+'}${pct(Math.abs(r[1]/PRICE-1))}</td></tr>`).join('');}
+   document.getElementById('t-paths').innerHTML='<tr><th>Path</th><th>FY31E ROE</th><th>New equity ₹ cr</th><th>vs price</th></tr>'+G.map(r=>`<tr${r[0].includes('base')?' class="em"':''}><td>${r[0]}</td><td>${pct(r[2])}</td><td>${r[3]?cr(r[3]):'–'}</td><td class="${r[1]<PRICE?'neg':'pos'}">${r[1]<PRICE?'−':'+'}${pct(Math.abs(r[1]/PRICE-1))}</td></tr>`).join('');}
 
   /* heatmaps */
   const css=getComputedStyle(document.documentElement);const hex=n=>css.getPropertyValue(n).trim();
@@ -621,10 +628,32 @@ function render(){
      '<tr class="em"><td>IDFC FIRST</td><td>6.1%</td><td>1.46x</td><td>–</td></tr><tr><td colspan="4" style="text-align:left;color:var(--ink3);white-space:normal">Fitted value: ₹73.0 at TTM ROE → ₹95.4 at FY27E ROE (on Sep-26 BVPS ₹57.34).</td></tr>';}
 }
 
+/* ---------- robustness charts ---------- */
+function renderExtra(){
+
+  /* tornado */
+  {const B=84.15;const R=[['Long-run credit cost 1.8% → 1.4% of loans',63.66,95.96],['Cost of equity 13.9% → 12.9%',74.04,96.16],['Loan CAGR 13–25% (base is the peak)',63.33,84.15],['ROE fades to Ke after FY36E',63.82,84.15],['Opex / assets −0.25%',84.15,109.24],['Terminal growth 6% → 8%',81.40,87.91]];
+   const H=host('c-tornado');legend(H,[{name:'Lower value',color:'var(--s3)'},{name:'Higher value',color:'var(--s2)'}]);
+   const w=700,rowH=36,m={t:22,r:46,b:24,l:262},h=m.t+R.length*rowH+m.b,s=mk(H,w,h);const lo=55,hi=115;const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r);
+   ticks(lo,hi,6).filter(t=>t>=lo&&t<=hi).forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:m.t,y2:h-m.b,class:'grid-l'},s);el('text',{x:X(t),y:h-6,'text-anchor':'middle',class:'tick',text:'₹'+t},s)});
+   R.forEach(([n,a,b],i)=>{const y=m.t+i*rowH,bh=rowH*0.56,yb=y+(rowH-bh)/2;el('text',{x:m.l-12,y:y+rowH/2+4,'text-anchor':'end',class:'lab',text:n},s);
+     if(a<B){const p=el('path',{d:hbar(yb,bh,X(B),X(a)),class:'bar',style:'fill:var(--s3)'},s);el('text',{x:X(a)-6,y:y+rowH/2+4,'text-anchor':'end',class:'val',text:'₹'+a.toFixed(0)},s);p.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow('var(--s3)','Low',rs(a,2))+tipRow('var(--s3)','vs base',rs(a-B,2))));p.addEventListener('mouseleave',hideTip)}
+     if(b>B){const p=el('path',{d:hbar(yb,bh,X(B),X(b)),class:'bar',style:'fill:var(--s2)'},s);el('text',{x:X(b)+6,y:y+rowH/2+4,class:'val',text:'₹'+b.toFixed(0)},s);p.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow('var(--s2)','High',rs(b,2))+tipRow('var(--s2)','vs base','+'+rs(b-B,2))));p.addEventListener('mouseleave',hideTip)}});
+   el('line',{x1:X(B),x2:X(B),y1:m.t-6,y2:h-m.b,class:'axis'},s);el('text',{x:X(B)+4,y:m.t-8,class:'reflabel',text:'Base ₹84.15'},s);
+   el('line',{x1:X(PRICE),x2:X(PRICE),y1:m.t-6,y2:h-m.b,class:'ref'},s);el('text',{x:X(PRICE)-4,y:m.t-8,'text-anchor':'end',class:'reflabel',text:'Price ₹83.69'},s);}
+
+  /* weight robustness */
+  {const bw=[0,.1,.2,.3,.4,.5,.6];const fv=bw.map(b=>.2*127.82+(.8-b)*84.15+b*38.48);
+   lineChart('c-weights',{labels:bw.map(b=>'Bear '+Math.round(b*100)+'%'),series:[{name:'FV',color:'var(--s1)',values:fv}],fmt:v=>'₹'+v,tfmt:v=>rs(v,2),yMin:60,yMax:100,w:520,h:260,showLegend:false,
+     refs:[{y:96.24,label:'BUY ₹96'},{y:71.14,label:'SELL ₹71'},{y:PRICE,label:'Price'}]});}
+
+}
+
 /* theme */
 const root=document.documentElement;
 root.dataset.theme='light';
 render();
+renderExtra();
 </script>
 
 <script>
