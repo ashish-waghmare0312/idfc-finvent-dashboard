@@ -63,7 +63,7 @@ section{padding:30px 0 10px;scroll-margin-top:var(--navH,72px)}
 .fv small{font-size:24px;color:var(--ink3);font-weight:500;margin-right:4px}
 .fv-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--ink2)}
 .badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;letter-spacing:.06em;padding:5px 12px;border-radius:999px;background:var(--accentSoft);color:var(--accent)}
-.delta-neg{color:var(--crit);font-weight:600}.delta-pos{color:var(--good);font-weight:600}
+.delta-neg{color:var(--crit);font-weight:600}.delta-pos{color:var(--ink2);font-weight:600}
 
 .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:16px}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}}
@@ -108,7 +108,7 @@ table.t td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--grid);
 table.t th:first-child,table.t td:first-child{text-align:left;color:var(--ink2);white-space:normal}
 table.t tr.em td{font-weight:650;color:var(--ink)}
 table.t tr.em td:first-child{color:var(--ink)}
-.pos{color:var(--good)}.neg{color:var(--crit)}
+.pos{color:var(--ink2)}.neg{color:var(--crit)}
 
 table.hm{width:100%;border-collapse:separate;border-spacing:3px;font-size:12.5px}
 table.hm th{color:var(--ink3);font-weight:550;padding:4px;font-size:11.5px}
@@ -118,7 +118,7 @@ table.hm td.base{outline:2px solid var(--ink);outline-offset:-2px}
 .hm-key .bar{height:8px;flex:1;border-radius:4px}
 
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mini div{background:var(--chip);border-radius:10px;padding:10px 12px}
+.mini>div{background:var(--chip);border-radius:10px;padding:10px 12px}
 .mini .k{font-size:11.5px;color:var(--ink3)}
 .mini .v{font-size:19px;font-weight:600;letter-spacing:-.01em}
 .mini .d{font-size:11.5px;color:var(--ink2)}
@@ -164,7 +164,7 @@ header.hero{position:relative;padding:28px 0 56px;overflow:hidden}
 .tabs{background:transparent;border:1px solid var(--line);border-radius:999px}
 .tabs button{border-radius:999px}
 .tabs button.on{background:var(--ink);color:#fff;box-shadow:none}
-.mini div{border-radius:4px}
+.mini>div{border-radius:4px}
 .kpi .v{font-weight:700}
 footer{background:#141414;color:#bdbdbd;border:0;margin:0}
 footer h4{color:#fff;text-transform:uppercase;font-weight:800;letter-spacing:-.01em}
@@ -459,17 +459,17 @@ function render(){
   document.getElementById('kpis').innerHTML=K.map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
 
   /* recommendation band */
-  {const H=host('c-band');const w=720,h=150,s=mk(H,w,h);const lo=30,hi=135,m={l:14,r:14};const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r);const yb=62,bh=16;
+  {const H=host('c-band');const w=720,h=176,s=mk(H,w,h);const lo=30,hi=135,m={l:14,r:14};const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r);const yb=62,bh=16;
    const zones=[[lo,69,'Buy','var(--teal)'],[69,93,'Hold','var(--ink3)'],[93,hi,'Sell','var(--ink)']];
-   zones.forEach(([a,b,t,c],i)=>{el('rect',{x:X(a)+(i?1:0),y:yb,width:X(b)-X(a)-(i?1:0)-(i<2?1:0),height:bh,rx:4,style:`fill:${c};opacity:.22`},s);el('text',{x:(X(a)+X(b))/2,y:yb+bh+18,'text-anchor':'middle',class:'tick',text:t+(i==0?' < ₹69':i==1?' ₹69–93':' > ₹93')},s)});
+   zones.forEach(([a,b,t,c],i)=>{el('rect',{x:X(a)+(i?1:0),y:yb,width:X(b)-X(a)-(i?1:0)-(i<2?1:0),height:bh,rx:4,style:`fill:${c};opacity:.22`},s);el('text',{x:(X(a)+X(b))/2,y:yb+bh+38,'text-anchor':'middle',class:'tick',text:t+(i==0?' < ₹69':i==1?' ₹69–93':' > ₹93')},s)});
    el('rect',{x:X(58.08),y:yb+bh/2-2,width:X(89.61)-X(58.08),height:4,rx:2,style:'fill:var(--ink3);opacity:.55'},s);
-   el('text',{x:X(58.08),y:yb+bh+38,'text-anchor':'start',class:'tick',text:'52-week range ₹58–90'},s);
+   el('text',{x:X(58.08),y:yb+bh+58,'text-anchor':'start',class:'tick',text:'52-week range ₹58–90'},s);
    const marks=[[38.48,'Bear','var(--bear)',0],[84.15,'Base','var(--base)',0],[127.82,'Bull','var(--bull)',0],[79.18,'Fair value ₹79.2','var(--ink)',1],[83.69,'Price ₹83.7','var(--crit)',2]];
    marks.forEach(([v,t,c,k])=>{const x=X(v);if(k===0){el('circle',{cx:x,cy:yb+bh/2,r:6,class:'hdot',style:`fill:${c}`},s);el('text',{x,y:yb-10,'text-anchor':'middle',class:'lab',text:`${t} ₹${v.toFixed(0)}`},s)}
      else{const ty=k===1?20:40;el('line',{x1:x,x2:x,y1:ty+6,y2:yb+bh+2,style:`stroke:${c};stroke-width:2`},s);el('text',{x:k===1?x-6:x+6,y:ty,'text-anchor':k===1?'end':'start',class:'dlabel',text:t,style:`fill:${c}`},s)}});
    [40,60,80,100,120].forEach(t=>el('text',{x:X(t),y:h-4,'text-anchor':'middle',class:'tick',text:'₹'+t},s));
    // avoid overlapping base label with markers: nudge base label down
-   s.querySelectorAll('text.lab').forEach(t=>{if(t.textContent.startsWith('Base')){t.setAttribute('y',yb+bh+18+16);}});
+   s.querySelectorAll('text.lab').forEach(t=>{if(t.textContent.startsWith('Base')){t.setAttribute('y',yb+bh+18);}});
   }
 
   /* scenario values */
@@ -508,7 +508,7 @@ function render(){
   document.getElementById('t-scen').innerHTML=`<tr><th>Scenario</th><th>Weight</th><th>₹ / share</th><th>vs price</th><th>FY28E ROE</th><th>FY31E ROE</th><th>New equity ₹ cr</th></tr>`+
    [['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--bull);margin-right:6px"></i>Bull',.2,127.82,.5273,.1295,.1895,9892],['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--base);margin-right:6px"></i>Base',.5,84.15,.0055,.1105,.1565,14752],['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--bear);margin-right:6px"></i>Bear',.3,38.48,-.5402,.0442,.1267,14657]]
    .map(r=>`<tr><td>${r[0]}</td><td>${pct(r[1],0)}</td><td>${rs(r[2],2)}</td><td class="${r[3]<0?'neg':'pos'}">${r[3]<0?'−':'+'}${pct(Math.abs(r[3]))}</td><td>${pct(r[4])}</td><td>${pct(r[5])}</td><td>${cr(r[6])}</td></tr>`).join('')+
-   `<tr class="em"><td>Weighted fair value</td><td>100%</td><td>₹79.18</td><td class="neg">−5.4%</td><td></td><td></td><td></td></tr>`;
+   `<tr class="em"><td>Weighted</td><td>100%</td><td>₹79.18</td><td class="neg">−5.4%</td><td></td><td></td><td></td></tr>`;
 
   /* projections w/ tabs */
   const metrics={roe:['ROE (on opening equity)',pct,[{y:KE,label:'Ke 13.4%'}]],bvps:['Book value per share, ₹ (diluted)',v=>'₹'+v.toFixed(0),[]],eps:['EPS, ₹ (diluted)',v=>'₹'+v.toFixed(1),[]],
@@ -566,7 +566,7 @@ function render(){
 
   /* product dumbbell */
   {const P=[['Microfinance',.0776,.0254],['Bank overall',.0186,.0132],['Credit cards',.0199,.0149],['Consumer',.0181,.0115],['Vehicles',.0172,.0168],['Mortgages',.0127,.0154],['MSME',.0135,.0122]];
-   const H=host('c-prod');legend(H,[{name:'Sep-25',color:'var(--ink3)'},{name:'Sep-26',color:'var(--s1)'}]);const w=520,rowH=32,m={t:6,r:24,b:24,l:104},h=m.t+P.length*rowH+m.b,s=mk(H,w,h);const X=v=>m.l+v/.08*(w-m.l-m.r);
+   const H=host('c-prod');legend(H,[{name:'Sep-25',color:'var(--ink3)'},{name:'Sep-26',color:'var(--s1)'}]);const w=520,rowH=32,m={t:6,r:78,b:24,l:104},h=m.t+P.length*rowH+m.b,s=mk(H,w,h);const X=v=>m.l+v/.08*(w-m.l-m.r);
    [0,.02,.04,.06,.08].forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:m.t,y2:h-m.b,class:'grid-l'},s);el('text',{x:X(t),y:h-6,'text-anchor':'middle',class:'tick',text:pct(t,0)},s)});
    P.forEach(([n,a,b],i)=>{const y=m.t+i*rowH+rowH/2;el('text',{x:m.l-10,y:y+4,'text-anchor':'end',class:'lab',text:n,style:n==='Bank overall'?'font-weight:650;fill:var(--ink)':''},s);
      el('line',{x1:X(a),x2:X(b),y1:y,y2:y,style:`stroke:${b>a?'var(--crit)':'var(--ink3)'};stroke-width:2;opacity:.6`},s);
@@ -621,7 +621,7 @@ function render(){
    const pts=P.map(p=>[...p,'var(--ink3)',5]).concat([['IDFC FIRST',.0613,1.4595,'var(--s2)',7],['IDFC FY27E',.0914,1.6636,'var(--s1)',7]]);
    el('line',{x1:X(.0613),y1:Y(1.4595),x2:X(.0914),y2:Y(1.6636),style:'stroke:var(--s1);stroke-width:1.5;stroke-dasharray:3 3'},s);
    pts.forEach(([n,r,pb,c,rad])=>{const cc=el('circle',{cx:X(r),cy:Y(pb),r:rad,class:'hdot',style:`fill:${c}`},s);
-     el('text',{x:X(r)+(n==='IDFC FIRST'?-10:10),y:Y(pb)+(n==='IDFC FIRST'?16:4),'text-anchor':n==='IDFC FIRST'?'end':'start',class:rad>5?'dlabel':'tick',text:n},s);
+     el('text',{x:X(r)+(n==='IDFC FIRST'?-10:n==='IDFC FY27E'?0:10),y:Y(pb)+(n==='IDFC FIRST'?16:n==='IDFC FY27E'?22:4),'text-anchor':n==='IDFC FIRST'?'end':n==='IDFC FY27E'?'middle':'start',class:rad>5?'dlabel':'tick',text:n},s);
      cc.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow(c,'ROE',pct(r,1))+tipRow(c,'P/B',pb.toFixed(2)+'x')+tipRow('transparent','Fitted P/B',f(r).toFixed(2)+'x')));cc.addEventListener('mouseleave',hideTip)});
    const tr=[['ICICI Bank',.1493,2.37,.1035],['HDFC Bank',.1297,1.92,.1011],['Kotak Mahindra',.1064,1.94,.0888],['Axis Bank',.1227,1.68,.1014],['AU Small Finance',.1322,3.15,.0897],['Federal Bank',.1085,1.59,.0942],['Yes Bank',.0686,1.06,.0687],['IndusInd Bank',.0135,.89,.0065]];
    document.getElementById('t-peer').innerHTML='<tr><th>Bank</th><th>TTM ROE</th><th>P/B</th><th>Implied Ke</th></tr>'+tr.map(r=>`<tr><td>${r[0]}</td><td>${pct(r[1])}</td><td>${r[2].toFixed(2)}x</td><td>${pct(r[3])}</td></tr>`).join('')+
@@ -640,7 +640,7 @@ function renderExtra(){
      if(a<B){const p=el('path',{d:hbar(yb,bh,X(B),X(a)),class:'bar',style:'fill:var(--s3)'},s);el('text',{x:X(a)-6,y:y+rowH/2+4,'text-anchor':'end',class:'val',text:'₹'+a.toFixed(0)},s);p.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow('var(--s3)','Low',rs(a,2))+tipRow('var(--s3)','vs base',rs(a-B,2))));p.addEventListener('mouseleave',hideTip)}
      if(b>B){const p=el('path',{d:hbar(yb,bh,X(B),X(b)),class:'bar',style:'fill:var(--s2)'},s);el('text',{x:X(b)+6,y:y+rowH/2+4,class:'val',text:'₹'+b.toFixed(0)},s);p.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow('var(--s2)','High',rs(b,2))+tipRow('var(--s2)','vs base','+'+rs(b-B,2))));p.addEventListener('mouseleave',hideTip)}});
    el('line',{x1:X(B),x2:X(B),y1:m.t-6,y2:h-m.b,class:'axis'},s);el('text',{x:X(B)+4,y:m.t-8,class:'reflabel',text:'Base ₹84.15'},s);
-   el('line',{x1:X(PRICE),x2:X(PRICE),y1:m.t-6,y2:h-m.b,class:'ref'},s);el('text',{x:X(PRICE)-4,y:m.t-8,'text-anchor':'end',class:'reflabel',text:'Price ₹83.69'},s);}
+   }
 
   /* weight robustness */
   {const bw=[0,.1,.2,.3,.4,.5,.6];const fv=bw.map(b=>.2*127.82+(.8-b)*84.15+b*38.48);
@@ -767,7 +767,7 @@ renderExtra();
       });
     }
 
-    const cards = section.querySelectorAll(".card, .kpi");
+    const cards = section.querySelectorAll(".card"); // KPI tiles have their own entrance above
     if (cards.length) {
       gsap.from(cards, {
         y: 24,
