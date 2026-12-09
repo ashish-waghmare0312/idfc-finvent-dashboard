@@ -225,8 +225,8 @@ html.lenis body {
           <span>vs ₹83.69 price</span><span class="delta-neg">−5.4%</span>
           <span class="badge">● HOLD</span>
         </div>
-        <p style="color:var(--ink2);font-size:13px;margin:14px 0 0">Recommendation rule: BUY above +15% upside, SELL below −15%. The price sits inside the ±15% band, so the call is HOLD. Accumulate below ₹69 (= ₹79.18 ÷ 1.15), reduce above ₹93 (= ₹79.18 ÷ 0.85).</p>
-        <p style="color:var(--ink2);font-size:13px;margin:10px 0 0"><b>Thesis:</b> the market already prices our base case (₹84.15 vs ₹83.69). The bear case (₹38) is as far below the price as the bull case (₹128) is above it, but we weight it more. Value breaks even at a long-run credit cost of 1.57% of loans, against the bank's own FY21–26 average of 2.0%.</p>
+        <p style="color:var(--ink2);font-size:13px;margin:14px 0 0">Recommendation rule: BUY above +15% upside, SELL below −15%. The price sits inside the ±15% band, so the call is HOLD. BUY below ₹69 (= ₹79.18 ÷ 1.15), SELL above ₹93 (= ₹79.18 ÷ 0.85).</p>
+        <p style="color:var(--ink2);font-size:13px;margin:10px 0 0"><b>Thesis:</b> the market already prices our base case (₹84.15 vs ₹83.69). The bear case (₹38) is as far below the price as the bull case (₹128) is above it, but we weight it more. At a long-run credit cost of 1.6% of loans, value (₹81.11) is already below the price. The bank's FY23–26 average was 1.75%.</p>
       </div>
       <div>
         <div style="font-size:12.5px;color:var(--ink3);margin-bottom:2px">Where price and value sit (₹ per share)</div>
@@ -273,7 +273,7 @@ html.lenis body {
 <section id="loans">
   <div class="sec-head"><h2 class="serif"><span class="sec-num">04</span>Loan book</h2><p>Loans grew 30.1% YoY to Sep-26, but 31% of the increase was funded by foreign-currency deposits. Excluding those, 62% of the increase came from wholesale and unsecured lending.</p></div>
   <div class="grid">
-    <div class="card s5"><h3>Loan assets</h3><p class="sub">₹ crore · YoY growth labelled · Mar-22 back-solved</p><div id="c-book"></div>
+    <div class="card s5"><h3>Loan assets</h3><p class="sub">₹ crore · YoY growth labelled</p><div id="c-book"></div>
       <p class="note">CAGR Mar-23 → Sep-26: <b>24.6%</b>.</p></div>
     <div class="card s7"><h3>Book by segment, Sep-26</h3><p class="sub">₹ crore · YoY growth · share of book</p><div id="c-seg"></div></div>
     <div class="card s7"><h3>Mix by risk bucket</h3><p class="sub">Share of loan assets</p><div id="c-mix"></div>
@@ -284,7 +284,7 @@ html.lenis body {
 
 <!-- 05 QUALITY -->
 </div><section id="quality" class="band"><div class="wrap">
-  <div class="sec-head"><h2 class="serif"><span class="sec-num">05</span>Asset quality</h2><p>Credit cost peaked in FY25 with the microfinance shock and has improved for six quarters in a row. GNPA is at a multi-year low of 1.32%.</p></div>
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">05</span>Asset quality</h2><p>Credit cost peaked in FY25 with the microfinance shock and has fallen in each of the last five quarters, from 2.69% to 1.38% of loans. GNPA is at a multi-year low of 1.32%.</p></div>
   <div class="grid">
     <div class="card s4"><h3>GNPA and net NPA</h3><p class="sub">% of loans</p><div id="c-npa"></div></div>
     <div class="card s4"><h3>Credit cost by quarter</h3><p class="sub">Annualised</p><div id="c-cc"></div></div>
@@ -312,7 +312,7 @@ html.lenis body {
 
 <!-- 07 STRESS -->
 </div><section id="stress" class="band"><div class="wrap">
-  <div class="sec-head"><h2 class="serif"><span class="sec-num">07</span>Stress tests</h2><p>Hypothetical shocks applied to the base case. A one-off cyclical shock costs the stock under 15%. A permanent rise in credit cost of 0.34% of loans takes away about 37% of value.</p></div>
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">07</span>Stress tests</h2><p>Hypothetical shocks applied to the base case. A one-off cyclical shock costs the stock under 15%. A permanent rise in credit cost of 0.34% of loans takes away about 36% of value.</p></div>
   <div class="grid">
     <div class="card s7"><h3>Value per share under hypothetical shocks</h3><p class="sub">₹ per share · shock in % of average assets (× 1.36 to convert to % of loans)</p><div id="c-stress"></div>
       <p class="note">A value below ₹0 means the model has broken down, not that the equity is worth less than nothing. Shareholders have limited liability, so the floor is ₹0. In practice a permanent +1% shock would force a recapitalisation or regulatory action long before then.</p></div>
@@ -323,10 +323,10 @@ html.lenis body {
 </div></section><div class="wrap">
 <!-- 08 SENSITIVITY -->
 <section id="sensitivity">
-  <div class="sec-head"><h2 class="serif"><span class="sec-num">08</span>Sensitivity</h2><p>Each cell is a full re-run of the base case. Teal cells are above the price and charcoal cells below it. The outlined cell is the base case (₹84.15). In the credit-cost grid the base case, 1.56% of loans, falls between the 1.4% and 1.6% columns.</p></div>
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">08</span>Sensitivity</h2><p>Each cell is a full re-run of the base case. Red cells are above the price and charcoal cells below it. The outlined cell is the base case (₹84.15). In the credit-cost grid the base case, 1.56% of loans, falls between the 1.4% and 1.6% columns.</p></div>
   <div class="grid">
     <div class="card s7"><h3>Cost of equity × long-run credit cost</h3><p class="sub">₹ per share · credit cost FY28E+ as % of loans</p><div id="hm1"></div>
-      <p class="note">At a 13.4% cost of equity, value equals the price at a long-run credit cost of <b>1.57% of loans</b>. The base case assumes 1.56%, so there is almost no margin of safety. At the bank's own FY21–26 average of 2.0%, value is ₹44.56 (−47%).</p></div>
+      <p class="note">At a 13.4% cost of equity, value is ₹81.11 at a long-run credit cost of <b>1.6% of loans</b>, already below the price. The base case assumes 1.56%, so there is almost no margin of safety. The bank's FY23–26 average was 1.75%; at 1.8% value is ₹63.66 (−24%).</p></div>
     <div class="card s5"><h3>Cost of equity × terminal growth</h3><p class="sub">₹ per share</p><div id="hm2"></div></div>
     <div class="card s7"><h3>What moves the base case most</h3><p class="sub">₹ per share · base case ₹84.15 · one input changed at a time</p><div id="c-tornado"></div>
       <p class="note">Credit cost and cost of equity each swing value by <b>₹22–32</b> per share. Terminal growth matters least.</p></div>
@@ -460,7 +460,7 @@ function render(){
 
   /* recommendation band */
   {const H=host('c-band');const w=720,h=150,s=mk(H,w,h);const lo=30,hi=135,m={l:14,r:14};const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r);const yb=62,bh=16;
-   const zones=[[lo,69,'Accumulate','var(--teal)'],[69,93,'Hold','var(--ink3)'],[93,hi,'Reduce','var(--ink)']];
+   const zones=[[lo,69,'Buy','var(--teal)'],[69,93,'Hold','var(--ink3)'],[93,hi,'Sell','var(--ink)']];
    zones.forEach(([a,b,t,c],i)=>{el('rect',{x:X(a)+(i?1:0),y:yb,width:X(b)-X(a)-(i?1:0)-(i<2?1:0),height:bh,rx:4,style:`fill:${c};opacity:.22`},s);el('text',{x:(X(a)+X(b))/2,y:yb+bh+18,'text-anchor':'middle',class:'tick',text:t+(i==0?' < ₹69':i==1?' ₹69–93':' > ₹93')},s)});
    el('rect',{x:X(58.08),y:yb+bh/2-2,width:X(89.61)-X(58.08),height:4,rx:2,style:'fill:var(--ink3);opacity:.55'},s);
    el('text',{x:X(58.08),y:yb+bh+38,'text-anchor':'start',class:'tick',text:'52-week range ₹58–90'},s);
@@ -532,7 +532,7 @@ function render(){
   barChart('c-roa',{cats:['NII','Fees & other','Opex','Credit cost','PBT','ROA'],series:[{name:'H1 FY27 reported',values:[.057,.021,.054,.011,.013,.0097],color:'var(--s1)'},{name:'H1 FY27 incremental',values:[.057,.021,.043,.011,.024,.018],color:'var(--s3)'},{name:'FY31E base case',values:[.056,.0205,.0455,.0115,.0195,.0146],color:'var(--s7)'}],fmt:v=>pct(v,0),tfmt:v=>pct(v,2),w:640,h:250});
 
   /* loan book annual */
-  barChart('c-book',{cats:['Mar-22','Mar-23','Mar-24','Mar-25','Mar-26','Sep-26'],series:[{name:'Loan assets',values:[129099,160599,200965,241926,290278,346913],color:'var(--s1)'}],fmt:v=>(v/100000).toFixed(1)+'L',tfmt:v=>cr(v)+' cr',w:520,h:260,topLabels:['','+24.4%','+25.1%','+20.4%','+20.0%','+30.1% YoY']});
+  barChart('c-book',{cats:['Mar-23','Mar-24','Mar-25','Mar-26','Sep-26'],series:[{name:'Loan assets',values:[160599,200965,241926,290278,346913],color:'var(--s1)'}],fmt:v=>(v/100000).toFixed(1)+'L',tfmt:v=>cr(v)+' cr',w:520,h:260,topLabels:['+24.4%','+25.1%','+20.4%','+20.0%','+30.1% YoY']});
 
   /* segments */
   {const seg=[['Wholesale',70312,.3349,.2027],['Mortgage (HL+LAP)',64211,.0871,.1851],['Consumer',60324,.2526,.1739],['Vehicle',35464,.1725,.1022],['Rural (incl. MFI)',25248,.0725,.0728],['FX-deposit funded',24885,null,.0717],['Business loans',14295,-.0179,.0412],['Business banking',14381,.3153,.0415],['CV & CE',11062,.2831,.0319],['Credit card',9875,.1432,.0285],['Others (retail)',7221,.8473,.0208],['Gold loan',5850,1.1927,.0169],['Education',3783,.0612,.0109]];
@@ -593,7 +593,7 @@ function render(){
      extraHead:['vs price'],extra:S.map(r=>[(r[2]<0?'−':'+')+pct(Math.abs(r[2]),0)]),sub:i=>tipRow('transparent','vs price',(S[i][2]<0?'−':'+')+pct(Math.abs(S[i][2]),1))});}
 
   /* growth paths */
-  {const G=[['Self-funded 13%',69.04,.1469,0],['Moderate 17%',80.39,.1565,7268],['Guided ~20% (base)',84.15,.1565,14752],['Accelerate 25%',63.33,.1431,61386]];
+  {const G=[['Self-funded 13%',69.04,.1469,0],['Moderate 17%',80.39,.1565,7268],['Guided ~20% (base)',84.15,.1565,14752],['Accelerate 24.6%',63.33,.1431,61386]];
    hBar('c-paths',{cats:G.map(r=>r[0]),values:G.map(r=>r[1]),colors:G.map((r,i)=>i===2?'var(--s1)':'var(--ink3)'),fmt:v=>'₹'+v.toFixed(0),w:520,rowH:34,lw:130,refs:[{x:PRICE,label:'Price'}]});
    document.getElementById('t-paths').innerHTML='<tr><th>Path</th><th>FY31E ROE</th><th>New equity ₹ cr</th><th>vs price</th></tr>'+G.map(r=>`<tr${r[0].includes('base')?' class="em"':''}><td>${r[0]}</td><td>${pct(r[2])}</td><td>${r[3]?cr(r[3]):'–'}</td><td class="${r[1]<PRICE?'neg':'pos'}">${r[1]<PRICE?'−':'+'}${pct(Math.abs(r[1]/PRICE-1))}</td></tr>`).join('');}
 
