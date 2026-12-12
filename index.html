@@ -133,7 +133,7 @@ footer p{margin:0 0 6px}
 /* ===== deck theme ===== */
 body{font-size:13.5px}
 .serif,h1,.sec-head h2{font-family:"Poppins","Segoe UI",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
-.band{border-image:linear-gradient(180deg,var(--tealA) 0%,var(--tealB) 100%) fill 0//0 100vmax;color:#fff}
+.band{background:linear-gradient(180deg,var(--tealA) 0%,var(--tealB) 100%);border:0;color:#fff}
 .band .sec-head{border-top-color:rgba(255,255,255,.35)}
 .band .sec-head h2,.band .sec-head p,.band .sec-num{color:#fff}
 .band .sec-head p{opacity:.92}
@@ -189,6 +189,255 @@ html.lenis body {
   pointer-events: none;
 }
 
+
+
+/* AI Credit Risk dashboard section */
+/* Native AI Credit Risk form */
+.risk-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.risk-input-group{background:#faf9f7;border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;align-content:start;gap:11px}
+.risk-input-group h4{margin:0 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
+.risk-input-group label{display:grid;gap:5px;font-size:11px;color:var(--ink2);font-weight:600}
+.risk-input-group input,.risk-input-group select{width:100%;min-width:0;border:1px solid #d6d3ce;border-radius:7px;background:#fff;padding:9px 10px;font:12px inherit;color:var(--ink);outline-color:var(--teal)}
+.risk-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.risk-actions button{border:0;border-radius:8px;background:var(--tealDeep);color:#fff;padding:12px 18px;font:600 13px inherit;cursor:pointer}
+.risk-actions button:disabled{opacity:.6;cursor:wait}
+#risk-status{font-size:12px;color:var(--ink2)}
+.risk-results{margin-top:22px;padding:22px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.risk-result-head{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.risk-result-head h3{margin:3px 0;font-size:24px}
+.risk-result-head p,.risk-threshold-note,.shap-note,.risk-api-notice{font-size:12px;color:var(--ink2)}
+.risk-probability{font-size:42px;font-weight:700;color:var(--tealDeep);white-space:nowrap}
+.risk-probability.is-lower-risk{color:#16834a}
+.risk-probability.is-risky{color:#c0393b}
+.risk-probability small{font-size:20px}
+.risk-interpretation{margin:14px 0 0;padding:12px 14px;border-radius:9px;font-size:14px;font-weight:600;line-height:1.5}
+.risk-interpretation.is-lower-risk{background:#eaf6ee;color:#176b3a}
+.risk-interpretation.is-risky{background:#fff0ef;color:#a52d2d}
+.risk-meter,.shap-track{height:9px;background:#eeeae6;border-radius:99px;overflow:hidden}
+.risk-meter{margin-top:16px}
+.risk-meter span{display:block;height:100%;background:var(--teal);border-radius:99px}
+.risk-results h4{margin:22px 0 4px;font-size:14px}
+.shap-note{margin:0 0 14px;line-height:1.6}
+.shap-row{margin:11px 0}
+.shap-label{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;font-size:11px;margin-bottom:5px;min-width:0}.shap-label span{min-width:0;flex:1}.shap-label b{flex:0 0 auto;white-space:nowrap;text-align:right}
+.shap-label span{overflow-wrap:anywhere}
+.shap-label b{font-variant-numeric:tabular-nums}
+.shap-track span{display:block;height:100%;border-radius:99px}
+.shap-positive{background:#a34b50}.shap-negative{background:#8b9b91}
+.risk-api-notice{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);line-height:1.6}
+@media(max-width:900px){.risk-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.risk-form-grid{grid-template-columns:1fr}.risk-result-head{align-items:flex-start}.risk-probability{font-size:34px}}
+
+.ai-nav{border:1px solid var(--teal)!important;color:var(--teal)!important;font-weight:600}
+.ai-nav:hover{background:var(--teal)!important;color:#fff!important}
+.ai-intro{max-width:850px;color:var(--ink2);margin:0 0 22px}
+.ai-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 8px 28px rgba(20,20,20,.04)}
+.ai-panel-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ai-icon{width:42px;height:42px;border-radius:12px;background:#f4e9e9;color:var(--teal);display:grid;place-items:center;font-size:21px;font-weight:700}
+.ai-panel h3{margin:0;font-size:18px}
+.ai-kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.ai-status{display:flex;align-items:flex-start;gap:10px;background:#f6f5f2;border:1px solid var(--line);border-radius:12px;padding:15px 16px;color:var(--ink2)}
+.ai-status-dot{width:9px;height:9px;border-radius:50%;background:#b08b3c;margin-top:6px;flex:0 0 auto}
+.ai-status p{margin:0}
+.ai-embed{width:100%;min-height:780px;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}
+.ai-disclaimer{font-size:12px;color:var(--ink3);margin:16px 0 0;line-height:1.7}
+.ai-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.ai-step{background:var(--chip);border-radius:10px;padding:14px}
+.ai-step b{display:block;font-size:12px;margin-bottom:4px}
+.ai-step span{font-size:12px;color:var(--ink2)}
+@media(max-width:700px){.ai-steps{grid-template-columns:1fr}.ai-embed{min-height:950px}.ai-panel{padding:16px}}
+
+
+
+/* Mobile responsiveness refinements — FINVENT dashboard */
+@media (max-width: 700px) {
+  html { scroll-padding-top: 104px; }
+  body { font-size: 13px; }
+  .wrap { padding-left: 14px; padding-right: 14px; }
+  .top .wrap {
+    height: auto;
+    min-height: 54px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 10px;
+  }
+  .brand { font-size: 13px; }
+  .brand .mark { width: 24px; height: 24px; }
+  .toggle { margin-left: auto; padding: 5px 9px; font-size: 11px; }
+  nav {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    padding-bottom: 2px;
+    gap: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  nav a { font-size: 11px; padding: 6px 8px; }
+  section { padding: 22px 0 8px; scroll-margin-top: 104px; }
+  header.hero { padding: 30px 0 20px; }
+  h1 { font-size: clamp(29px, 8vw, 36px); line-height: 1.08; }
+  .lede { font-size: 14px; }
+  .sec-head { gap: 8px; padding-top: 16px; margin-bottom: 12px; }
+  .sec-head h2 { font-size: 23px; }
+  .sec-head p { font-size: 12px; }
+  .grid { gap: 11px; }
+  .card { padding: 14px 13px 12px; border-radius: 12px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi { padding: 11px 12px; min-width: 0; }
+  .kpi .v { font-size: clamp(18px, 5vw, 23px); overflow-wrap: anywhere; }
+  .fv { font-size: clamp(48px, 14vw, 62px); }
+  .verdict { gap: 16px; }
+  .risk-form-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .risk-input-group { padding: 14px; }
+  .risk-input-group input, .risk-input-group select { min-height: 42px; font-size: 14px; }
+  .risk-actions { align-items: stretch; gap: 9px; }
+  .risk-actions button { width: 100%; min-height: 44px; }
+  #risk-status { width: 100%; }
+  .ai-panel { padding: 14px; border-radius: 13px; }
+  .ai-panel-head { align-items: flex-start; }
+  .risk-results { padding: 14px; margin-top: 16px; }
+  .risk-result-head { gap: 8px; }
+  .risk-result-head h3 { font-size: 21px; }
+  .risk-result-head p { font-size: 11px; }
+  .risk-probability { font-size: 32px; }
+  .risk-probability small { font-size: 16px; }
+  .shap-label { font-size: 11px; gap: 8px; }
+  .shap-label span { overflow-wrap: anywhere; }
+  .shap-label b { font-size: 10px; }
+  .ai-steps { grid-template-columns: minmax(0, 1fr); }
+  .ai-embed { min-height: 1000px; }
+  footer .cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .wrap { padding-left: 11px; padding-right: 11px; }
+  .brand { font-size: 12px; }
+  .toggle { font-size: 10px; padding: 5px 7px; }
+  .kpis { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 12px 10px; }
+  .sec-head h2 { font-size: 21px; }
+  .risk-result-head { flex-direction: column; }
+  .risk-probability { font-size: 34px; }
+  .shap-label { flex-wrap: wrap; }
+  .shap-label b { margin-left: auto; }
+}
+/* Prevent wide content from forcing the whole page beyond the viewport. */
+img, svg, canvas, video { max-width: 100%; }
+.card, .ai-panel, .risk-results, .risk-input-group { min-width: 0; }
+
+
+/* Final mobile/readability refinements */
+.band .ai-intro,
+.band .sec-head p,
+.band > .wrap > p,
+.band .wrap > p { color: rgba(255,255,255,.94); }
+.band .ai-disclaimer { color: rgba(255,255,255,.82); }
+.band .ai-status, .band .ai-step { color: var(--ink2); }
+
+/* Keep the full navigation reachable on narrow screens without shrinking labels. */
+.top .wrap { min-width: 0; }
+.top nav { min-width: 0; overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  overscroll-behavior-x: contain; padding: 5px 1px; }
+.top nav::-webkit-scrollbar { display: none; }
+.top nav a { flex: 0 0 auto; }
+@media (max-width: 760px) {
+  /* Keep the brand on its own row and the nav on a second, scrollable row. */
+  .top .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 10px;
+    height: auto;
+    min-height: 0;
+    padding: 8px 12px;
+  }
+  .brand { order: 1; flex: 0 0 auto; font-size: 11px; gap: 6px; }
+  .brand .mark { width: 23px; height: 23px; }
+  .top .toggle { order: 2; margin-left: auto; }
+  .top nav {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .top nav a { font-size: 11px; padding: 5px 10px; }
+}
+
+/* Prevent a flex/grid child from widening the document on small screens. */
+html, body { width: 100%; max-width: 100%; }
+body { overflow-x: clip; }
+.wrap { width: 100%; min-width: 0; }
+.grid, .kpis, .verdict, .sec-head { min-width: 0; }
+
+/* SHAP labels and values remain readable on phones. */
+.shap-note { font-size: 13px; line-height: 1.65; }
+.shap-label { font-size: 12px; line-height: 1.45; gap: 10px; }
+.shap-label b { font-size: 11px; }
+@media (max-width: 600px) {
+  .shap-label { font-size: 12px; gap: 7px; }
+  .shap-label b { font-size: 11px; }
+}
+
+
+/* Mobile fix: prevent long section headings and AI form children from
+   establishing an intrinsic width wider than the phone viewport. */
+@media (max-width: 700px) {
+  .sec-head {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+  }
+  .sec-head h2 {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(23px, 6vw, 30px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .sec-head p, .ai-intro {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #ai-risk, #ai-risk > .wrap, #ai-risk .wrap,
+  #ai-risk .ai-panel, #ai-risk #ai-risk-app-slot,
+  #ai-risk .risk-form, #ai-risk .risk-form-grid,
+  #ai-risk .risk-input-group {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  #ai-risk .ai-panel { padding: 14px; }
+  #ai-risk .ai-panel-head { min-width: 0; flex-wrap: wrap; }
+  #ai-risk .ai-panel-head > div:last-child { min-width: 0; }
+  #ai-risk .risk-input-group { padding: 14px; }
+  #ai-risk .risk-input-group label { min-width: 0; overflow-wrap: anywhere; }
+  #ai-risk .risk-input-group input,
+  #ai-risk .risk-input-group select {
+    display: block; width: 100%; max-width: 100%; min-width: 0;
+  }
+}
+
+/* Final viewport containment: keep sections and their inner content inside the phone. */
+@media (max-width: 700px) {
+  html, body { overflow-x: hidden !important; }
+  body { position: relative; }
+  .band, section, main, footer, .wrap { max-width: 100%; }
+  section.band { width: 100%; margin-left: 0; margin-right: 0; }
+  .band > .wrap { width: 100%; margin-left: auto; margin-right: auto; }
+  .band .sec-head h2 { white-space: normal; overflow-wrap: break-word; }
+  .ai-panel, #ai-risk-app-slot, #credit-risk-form, .risk-form-grid,
+  .risk-input-group, .risk-actions, .risk-results { width: 100%; max-width: 100%; min-width: 0; }
+  .risk-input-group * { max-width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -197,7 +446,8 @@ html.lenis body {
 <div class="top"><div class="wrap">
   <div class="brand"><span class="mark">IF</span>IDFC FIRST · Growth vs Risk</div>
   <nav>
-    <a href="#verdict">Verdict</a><a href="#valuation">Valuation</a><a href="#projections">Projections</a>
+    <a href="#verdict">Verdict</a>
+    <a href="#ai-risk" class="ai-nav">AI Credit Risk</a><a href="#valuation">Valuation</a><a href="#projections">Projections</a>
     <a href="#loans">Loan book</a><a href="#quality">Asset quality</a><a href="#earnings">Earnings & capital</a>
     <a href="#stress">Stress</a><a href="#sensitivity">Sensitivity</a><a href="#peers">Peers</a>
   </nav>
@@ -212,6 +462,7 @@ html.lenis body {
   <p>Data: Q2 FY27 investor presentation (24-Oct-2026). Model base date 31-Mar-2026.</p>
   <svg class="skyline" viewBox="0 0 720 230" aria-hidden="true"><path d="M0 230V196h720v34zM150 196V40h8v156zM176 196V40h8v156zM146 40h42v8h-42zM150 70h34v4h-34zM150 110h34v4h-34zM470 196V20h8v176zM496 196V20h8v176zM466 20h42v8h-42zM470 60h34v4h-34zM470 105h34v4h-34zM0 178h720v10H0zM154 44Q100 140 0 176h6Q100 146 154 52zM180 44Q300 150 470 52v-8Q300 140 180 52zM474 24Q400 120 300 176h8Q404 126 474 32zM500 24Q600 140 720 172v-8Q604 132 500 32zM40 188h10v42H40zM110 188h10v42h-10zM240 188h10v42h-10zM330 188h10v42h-10zM400 188h10v42h-10zM560 188h10v42h-10zM640 188h10v42h-10z"/></svg>
 </div></header>
+
 <div class="wrap">
 
 <!-- 01 VERDICT -->
@@ -220,13 +471,13 @@ html.lenis body {
     <div class="verdict">
       <div>
         <div class="fv-label">Probability-weighted fair value</div>
-        <div class="fv serif"><small>₹</small>79.18</div>
+        <div class="fv serif"><small>₹</small>75.89</div>
         <div class="fv-row">
-          <span>vs ₹83.69 price</span><span class="delta-neg">−5.4%</span>
+          <span>vs ₹83.69 price</span><span class="delta-neg">−9.32%</span>
           <span class="badge">● HOLD</span>
         </div>
-        <p style="color:var(--ink2);font-size:13px;margin:14px 0 0">Recommendation rule: BUY above +15% upside, SELL below −15%. The price sits inside the ±15% band, so the call is HOLD. BUY below ₹69 (= ₹79.18 ÷ 1.15), SELL above ₹93 (= ₹79.18 ÷ 0.85).</p>
-        <p style="color:var(--ink2);font-size:13px;margin:10px 0 0"><b>Thesis:</b> the market already prices our base case (₹84.15 vs ₹83.69). The bear case (₹38) is as far below the price as the bull case (₹128) is above it, but we weight it more. At a long-run credit cost of 1.6% of loans, value (₹81.11) is already below the price. The bank's FY23–26 average was 1.75%.</p>
+        <p style="color:var(--ink2);font-size:13px;margin:14px 0 0">Recommendation rule: BUY above +15% upside, SELL below −15%. The price sits inside the ±15% band, so the call is HOLD. BUY below ₹66 (= ₹75.89 ÷ 1.15), SELL above ₹89 (= ₹75.89 ÷ 0.85).</p>
+        <p style="color:var(--ink2);font-size:13px;margin:10px 0 0"><b>Thesis:</b> our base case (₹80.62) is 3.7% below the price. The bear case (₹36.74) sits ₹47 below the price, further than the bull case (₹122.77) sits above it (₹39). At the base case's 1.56% long-run credit cost, value is already below the price; the bank's FY23–26 average was 1.75%.</p>
       </div>
       <div>
         <div style="font-size:12.5px;color:var(--ink3);margin-bottom:2px">Where price and value sit (₹ per share)</div>
@@ -237,15 +488,72 @@ html.lenis body {
   <div class="kpis" id="kpis"></div>
 </section>
 
+<!-- AI CREDIT RISK -->
+<section id="ai-risk" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="serif"><span class="sec-num">AI</span>AI credit risk engine</h2>
+      <p>Borrower-level risk assessment with model transparency. This is a supplementary research feature within the FINVENT dashboard; it does not drive the bank-level valuation or investment recommendation.</p>
+    </div>
+    <p class="ai-intro">Explore how a machine-learning model evaluates an individual loan profile and which inputs influence its prediction. The model is trained on historical LendingClub data, not IDFC FIRST Bank borrower data.</p>
+    <div class="ai-panel">
+      <div class="ai-panel-head">
+        <div class="ai-icon" aria-hidden="true">AI</div>
+        <div><div class="ai-kicker">Interactive research tool</div><h3>Borrower credit risk assessment</h3></div>
+      </div>
+      <div id="ai-risk-app-slot">
+        <form id="credit-risk-form" class="risk-form">
+          <div class="risk-form-grid">
+            <div class="risk-input-group">
+              <h4>Loan information</h4>
+              <label>Loan amount (USD)<input name="loan_amnt" type="number" min="1" step="any" value="10000" required></label>
+              <label>Loan term<select name="term"><option value=" 36 months" selected>36 months</option><option value=" 60 months">60 months</option></select></label>
+              <label>Interest rate (%)<input name="int_rate" type="number" min="0.01" max="100" step="0.01" value="13.5" required></label>
+              <label>Monthly instalment (USD)<input name="installment" type="number" min="1" step="1" value="300" required></label>
+              <label>Loan grade<select name="grade"><option>A</option><option>B</option><option selected>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
+              <label>Loan sub-grade<select name="sub_grade" id="sub_grade"></select></label>
+              <label>Loan purpose<select name="purpose"><option>debt_consolidation</option><option>credit_card</option><option>home_improvement</option><option>major_purchase</option><option>small_business</option><option>car</option><option>medical</option><option>moving</option><option>vacation</option><option>house</option><option>other</option><option>wedding</option><option>renewable_energy</option></select></label>
+            </div>
+            <div class="risk-input-group">
+              <h4>Borrower profile</h4>
+              <label>Employment length<select name="emp_length"><option>&lt; 1 year</option><option selected>1 year</option><option>2 years</option><option>3 years</option><option>4 years</option><option>5 years</option><option>6 years</option><option>7 years</option><option>8 years</option><option>9 years</option><option>10+ years</option></select></label>
+              <label>Home ownership<select name="home_ownership"><option>RENT</option><option>OWN</option><option selected>MORTGAGE</option><option>OTHER</option></select></label>
+              <label>Annual income (USD)<input name="annual_inc" type="number" min="1" value="50000" required></label>
+              <label>Verification status<select name="verification_status"><option>Verified</option><option selected>Source Verified</option><option>Not Verified</option></select></label>
+              <label>Debt-to-income ratio (%)<input name="dti" type="number" min="0" max="500" step="0.1" value="20" required></label>
+              <label>Delinquencies (last 2 years)<input name="delinq_2yrs" type="number" min="0" step="1" value="0" required></label>
+              <label>FICO range low<input name="fico_range_low" type="number" min="300" max="850" value="700" required></label>
+              <label>FICO range high<input name="fico_range_high" type="number" min="300" max="850" value="704" required></label>
+            </div>
+            <div class="risk-input-group">
+              <h4>Credit history</h4>
+              <label>Credit inquiries (last 6 months)<input name="inq_last_6mths" type="number" min="0" value="1" required></label>
+              <label>Open accounts<input name="open_acc" type="number" min="0" value="10" required></label>
+              <label>Public records<input name="pub_rec" type="number" min="0" value="0" required></label>
+              <label>Revolving balance (USD)<input name="revol_bal" type="number" min="0" value="5000" required></label>
+              <label>Revolving utilisation (%)<input name="revol_util" type="number" min="0" max="100" step="0.1" value="35" required></label>
+              <label>Total accounts<input name="total_acc" type="number" min="0" value="20" required></label>
+            </div>
+          </div>
+          <div class="risk-actions"><button type="submit" id="risk-submit">Assess credit risk <span aria-hidden="true">→</span></button><span id="risk-status" role="status">Enter a sample borrower profile to run the model.</span></div>
+        </form>
+        <div id="risk-results" class="risk-results" hidden aria-live="polite"></div>
+      </div>
+      <p class="ai-disclaimer"><b>Important limitation:</b> This is a LendingClub-based academic research prototype. It has not been trained on or validated with IDFC FIRST Bank data and must not be used for real lending, underwriting, or borrower decisions. Its output is illustrative and separate from the bank-level financial analysis elsewhere in this dashboard.</p>
+    </div>
+  </div>
+</section>
+
+
 <!-- 02 VALUATION -->
 <section id="valuation">
-  <div class="sec-head"><h2 class="serif"><span class="sec-num">02</span>Valuation</h2><p>Three residual-income scenarios, weighted 20 / 50 / 30. Residual income suits a bank: deposits are its raw material, so free cash flow and WACC have no clean meaning, and 71% of value is book the bank already has. The bear case gets extra weight because of RBI rate hikes, a 10-year G-sec near 7.4% and an unsecured book of about 23%.</p></div>
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">02</span>Valuation</h2><p>Three residual-income scenarios, weighted 20 / 50 / 30. Residual income suits a bank: deposits are its raw material, so free cash flow and WACC have no clean meaning, and 74% of value is book the bank already has. The bear case gets extra weight because of RBI rate hikes, a 10-year G-sec near 7.4% and an unsecured book of about 23%.</p></div>
   <div class="grid">
     <div class="card s5"><h3>Value per share by scenario</h3><p class="sub">₹ per share · dashed line = reference price ₹83.69</p><div id="c-scen"></div>
-      <p class="note">Bull to bear spans <b>₹89</b>. Credit cost, not growth, explains most of that spread. The call stays HOLD until the bear weight reaches 48%.</p></div>
+      <p class="note">Bull to bear spans <b>₹86</b>. Credit cost, not growth, explains most of that spread. The call stays HOLD until the bear weight reaches 41%.</p></div>
     <div class="card s7"><h3>Valuation range across methods</h3><p class="sub">Low to high, ₹ per share · dot = midpoint</p><div id="c-ff"></div></div>
-    <div class="card s6"><h3>Base-case value bridge</h3><p class="sub">₹ crore · equity value then divided by 862.28 cr shares = ₹84.15 per share</p><div id="c-bridge"></div>
-      <p class="note">About <b>84%</b> of value above book (₹16,069 of ₹19,174 cr at Mar-26) comes from the terminal period. Residual income is negative until FY30E because ROE stays below the 13.4% cost of equity. If ROE fades to Ke after FY36E, value falls to <b>₹63.82</b>.</p></div>
+    <div class="card s6"><h3>Base-case value bridge</h3><p class="sub">₹ crore · equity value then divided by 862.28 cr shares = ₹80.62 per share</p><div id="c-bridge"></div>
+      <p class="note">About <b>86%</b> of value above book (₹14,026 of ₹16,324 cr at Mar-26) comes from the terminal period. Residual income is negative until FY30E because ROE stays below the 13.565% cost of equity. If ROE fades to Ke after FY36E, value falls to <b>₹62.87</b>.</p></div>
     <div class="card s6"><h3>Scenario summary</h3><p class="sub">Outputs from the Valuation sheet</p>
       <table class="t" id="t-scen"></table>
       <div class="mini" style="margin-top:14px">
@@ -312,43 +620,44 @@ html.lenis body {
 
 <!-- 07 STRESS -->
 </div><section id="stress" class="band"><div class="wrap">
-  <div class="sec-head"><h2 class="serif"><span class="sec-num">07</span>Stress tests</h2><p>Hypothetical shocks applied to the base case. A one-off cyclical shock costs the stock under 15%. A permanent rise in credit cost of 0.34% of loans takes away about 36% of value.</p></div>
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">07</span>Stress tests</h2><p>Hypothetical shocks applied to the base case: three one-off shocks over FY28–29 and three permanent ones across all forecast years. A permanent rise in credit cost of 0.34% of loans takes away about 37% of base-case value, ₹29.93 per share.</p></div>
   <div class="grid">
     <div class="card s7"><h3>Value per share under hypothetical shocks</h3><p class="sub">₹ per share · shock in % of average assets (× 1.36 to convert to % of loans)</p><div id="c-stress"></div>
       <p class="note">A value below ₹0 means the model has broken down, not that the equity is worth less than nothing. Shareholders have limited liability, so the floor is ₹0. In practice a permanent +1% shock would force a recapitalisation or regulatory action long before then.</p></div>
     <div class="card s5"><h3>How much growth should investors pay for?</h3><p class="sub">Base economics re-run at different loan CAGRs, FY27–31E</p><div id="c-paths"></div>
       <table class="t" id="t-paths" style="margin-top:8px"></table>
-      <p class="note">The guided ~20% path gives the highest value. Growing faster needs ₹61k cr of equity and more credit cost, which <b>reduces value by ₹21 per share</b>.</p></div>
+      <p class="note">The guided ~20% path gives the highest value. The 24.6% accelerate path needs about ₹61,386 cr of equity and produces a lower value than the guided ~19.8% base path.</p></div>
   </div>
 </div></section><div class="wrap">
 <!-- 08 SENSITIVITY -->
 <section id="sensitivity">
-  <div class="sec-head"><h2 class="serif"><span class="sec-num">08</span>Sensitivity</h2><p>Each cell is a full re-run of the base case. Red cells are above the price and charcoal cells below it. The outlined cell is the base case (₹84.15). In the credit-cost grid the base case, 1.56% of loans, falls between the 1.4% and 1.6% columns.</p></div>
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">08</span>Sensitivity</h2><p>Each cell is a full re-run of the base case. Red cells are above the price and charcoal cells below it. The outlined cell is the base case (₹80.62). In the credit-cost grid the base case, 1.56% of loans, falls between the 1.4% and 1.6% columns.</p></div>
   <div class="grid">
     <div class="card s7"><h3>Cost of equity × long-run credit cost</h3><p class="sub">₹ per share · credit cost FY28E+ as % of loans</p><div id="hm1"></div>
-      <p class="note">At a 13.4% cost of equity, value is ₹81.11 at a long-run credit cost of <b>1.6% of loans</b>, already below the price. The base case assumes 1.56%, so there is almost no margin of safety. The bank's FY23–26 average was 1.75%; at 1.8% value is ₹63.66 (−24%).</p></div>
+      <p class="note">At a 13.565% cost of equity, value is ₹92.07 at a long-run credit cost of 1.4% of loans and ₹77.68 at <b>1.6%</b>. The base case assumes 1.56% and is already below the price, so there is no margin of safety. The bank's FY23–26 average was 1.75%; at 1.8% value is ₹60.73 (−27%).</p></div>
     <div class="card s5"><h3>Cost of equity × terminal growth</h3><p class="sub">₹ per share</p><div id="hm2"></div></div>
-    <div class="card s7"><h3>What moves the base case most</h3><p class="sub">₹ per share · base case ₹84.15 · one input changed at a time</p><div id="c-tornado"></div>
-      <p class="note">Credit cost and cost of equity each swing value by <b>₹22–32</b> per share. Terminal growth matters least.</p></div>
+    <div class="card s7"><h3>What moves the base case most</h3><p class="sub">₹ per share · base case ₹80.62 · one input changed at a time</p><div id="c-tornado"></div>
+      <p class="note">Credit cost and cost of equity each swing value by <b>₹21–31</b> per share. Terminal growth matters least.</p></div>
     <div class="card s5"><h3>Scenario weights vs the call</h3><p class="sub">Weighted fair value, ₹ per share · bull fixed at 20%</p><div id="c-weights"></div>
-      <p class="note">Fair value drops below the ₹71 SELL line only when the bear weight reaches <b>48%</b>.</p></div>
+      <p class="note">Fair value drops below the ₹71 SELL line only when the bear weight reaches <b>41%</b>.</p></div>
   </div>
 </section>
 
 <!-- 09 PEERS -->
 </div><section id="peers" class="band"><div class="wrap">
-  <div class="sec-head"><h2 class="serif"><span class="sec-num">09</span>Peer benchmark</h2><p>Across Bank Nifty peers, P/B regressed on TTM ROE gives R² = 0.62. At its current 6.1% ROE IDFC FIRST trades above the fitted line. At the FY27E ROE of 9.1% it trades below it.</p></div>
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">09</span>Peer benchmark</h2><p>Across Bank Nifty peers, P/B regressed on TTM ROE gives R² = 0.609. At its current 6.1% ROE IDFC FIRST trades above the fitted line. At the FY27E ROE of 9.1% it trades below it.</p></div>
   <div class="grid">
-    <div class="card s7"><h3>P/B vs ROE</h3><p class="sub">TTM, Dec-2026 · line: P/B = 0.479 + 0.130 × ROE (pp)</p><div id="c-peer"></div></div>
+    <div class="card s7"><h3>P/B vs ROE</h3><p class="sub">TTM, Dec-2026 · line: P/B = −0.011 + 0.204 × ROE (pp)</p><div id="c-peer"></div></div>
     <div class="card s5"><h3>Peer table</h3><p class="sub">Implied Ke = g + (ROE − g) ÷ P/B</p><table class="t" id="t-peer"></table>
-      <p class="note">The six healthy peers imply a Ke of 8.9–10.4%, against our 13.4%. We keep the premium for a mid-cap bank with 23% unsecured loans that needs equity raises. At 12.9% the base value is ₹96.16.</p></div>
+      <p class="note">The six healthy peers imply a Ke of 8.2–10.0%, against our 13.565%, which uses IDFC FIRST's measured beta of 1.13. At a 13.065% Ke the base value is ₹91.96.</p></div>
   </div>
 </div></section>
+
 
 <footer><div class="wrap">
   <div class="cols">
     <div><h4>Method</h4><p>PAT = (NII + fees − opex − credit cost) × average assets × (1 − tax). Equity rolls forward with PAT less dividends. If CET1 falls below the floor, the bank sells new shares at 1.4x book. RI = PAT − Ke × opening equity. Value = book + PV of RI FY27–36E + PV of RI beyond FY36E (growing at g), carried forward to 08-Dec-26 at Ke.</p></div>
-    <div><h4>Key inputs</h4><p>Ke 13.4% = 7.35% risk-free + 1.1 β × 5.5% ERP (β and ERP are team assumptions). Terminal RI growth 7% (bear case 6.5%). Tax 25.2%, payout 5%, CET1 floor 12.5%.</p></div>
+    <div><h4>Key inputs</h4><p>Ke 13.565% = 7.35% risk-free + 1.13 β × 5.5% ERP. β is a 2-year weekly regression against the Nifty 50, Blume-adjusted; the ERP is a team assumption. Terminal RI growth 7% (bear case 6.5%). Tax 25.2%, payout 5%, CET1 floor 12.5%.</p></div>
     <div><h4>Sources</h4><p>IDFC FIRST Bank Q2 FY27 investor presentation and results (24-Oct-2026), annual disclosures FY23–FY26, NSE (08-Dec-2026), InvestSights Bank Nifty list, Trading Economics, RBI.</p></div>
   </div>
   <p class="disc">Historical figures are reported data, except Mar-26 total assets (₹4,05,000 cr), a team estimate used as the base for the projections. All projections, stresses and sensitivities are team estimates prepared for an academic case competition and are not investment advice.</p>
@@ -359,9 +668,162 @@ html.lenis body {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
 
 <script>
-const ENG = {"base":{"pat":[4328.25525,5685.80512,7762.23162,10344.23695,13500.23096,15686.08633,17991.32231,20510.10743,23381.52247,26654.93562],"roe":[0.09141,0.11048,0.12638,0.14153,0.15654,0.15545,0.15437,0.15348,0.1527,0.15202],"roa":[0.0095,0.01021,0.01167,0.01313,0.01459,0.01459,0.01459,0.01459,0.01459,0.01459],"eps":[5.01955,6.20201,8.06411,10.40794,13.3799,15.46542,17.73823,20.22158,23.05261,26.27997],"bvps":[59.68345,66.99428,75.93015,86.77463,100.00548,114.90566,131.75698,150.96748,172.86746,197.83343],"ri":[-2016.91275,-1210.34977,-467.81258,550.48435,1943.60289,2164.83149,2374.27297,2602.76276,2863.24112,3160.18646],"qip":[0,4552.88296,4295.34562,3328.76197,1836.17441,738.47546,0,0,0,0],"loans":[373234.41232,447881.29479,532978.7408,628914.91414,735830.44955,849884.16923,968867.95292,1104509.46633,1259140.79161,1435420.50244],"cet1":[0.12569,0.125,0.125,0.125,0.125,0.125,0.12573,0.12637,0.12693,0.12742]},"bull":{"pat":[4758.27858,6716.90004,9373.49587,12729.45679,16894.1017,19797.8723,22904.72085,26217.91535,29888.4235,34072.80279],"roe":[0.10049,0.12949,0.15015,0.16993,0.18952,0.18821,0.18471,0.17987,0.17513,0.17117],"roa":[0.0104,0.01191,0.0138,0.01569,0.01758,0.01758,0.01758,0.01758,0.01758,0.01758],"eps":[5.51825,7.36649,9.87545,13.14293,17.44285,20.44094,23.64871,27.06952,30.85926,35.17955],"bvps":[60.15722,68.46269,78.92208,92.03917,108.60988,128.02877,150.49505,176.21109,205.52739,238.94796],"ri":[-1586.88942,-233.99682,1008.47894,2691.43648,4948.85752,5702.00898,6288.58838,6686.01192,7018.97945,7398.56243],"qip":[0,4172.07977,3580.27882,2140.02993,0,0,0,0,0,0],"loans":[376220.28762,455226.54802,546271.85763,650063.51058,767074.94248,893642.30799,1027688.65419,1171565.06577,1335584.17498,1522565.95948],"cet1":[0.12568,0.125,0.125,0.125,0.125,0.12648,0.12929,0.13279,0.13586,0.13855]},"bear":{"pat":[3766.15008,2251.29104,4183.19879,6863.45053,9611.46546,10880.26873,12211.50161,13676.8818,15318.10762,17156.28053],"roe":[0.07954,0.0442,0.07164,0.10311,0.12666,0.12578,0.12548,0.12548,0.12548,0.12548],"roa":[0.0083,0.00417,0.00677,0.00974,0.01197,0.01197,0.01197,0.01197,0.01197,0.01197],"eps":[4.36766,2.42959,4.29387,6.83963,9.4454,10.65035,11.94668,13.3727,14.96894,16.75572],"bvps":[59.06416,63.01256,68.32358,75.61801,85.01021,95.2614,106.63234,119.36056,133.60811,149.55631],"ri":[-2579.01792,-4573.30787,-3640.8299,-2055.94218,-556.64222,-711.37403,-829.0965,-928.58808,-1040.01865,-1164.82088],"qip":[0,5319.70474,4200.31948,2798.4905,1492.5039,476.8443,77.22103,86.48755,96.86606,108.48999],"loans":[370248.53702,425785.81758,485395.83204,553351.24853,630820.42332,709672.97623,794833.73338,890213.78139,997039.43515,1116684.16737],"cet1":[0.12539,0.125,0.125,0.125,0.125,0.125,0.125,0.125,0.125,0.125]}};
+// Set this to the deployed FastAPI base URL. For local testing use http://127.0.0.1:7860.
+const CREDIT_RISK_API_URL = "http://127.0.0.1:8000";
+
+const riskForm = document.getElementById("credit-risk-form");
+const riskStatus = document.getElementById("risk-status");
+const riskSubmit = document.getElementById("risk-submit");
+const riskResults = document.getElementById("risk-results");
+const gradeSelect = riskForm.elements.grade;
+const subGradeSelect = document.getElementById("sub_grade");
+function refreshSubGrades() {
+  const grade = gradeSelect.value;
+  const previous = subGradeSelect.value;
+  subGradeSelect.innerHTML = "";
+  for (let i = 1; i <= 5; i++) {
+    const option = document.createElement("option");
+    option.value = `${grade}${i}`;
+    option.textContent = `${grade}${i}`;
+    subGradeSelect.appendChild(option);
+  }
+  if (previous.startsWith(grade)) subGradeSelect.value = previous;
+  else subGradeSelect.value = `${grade}3`;
+}
+gradeSelect.addEventListener("change", refreshSubGrades);
+refreshSubGrades();
+function safeText(value) { return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
+function friendlyFeatureName(raw) {
+  const feature = String(raw || "").replace(/^(cat|num)__/, "");
+  const known = {
+    loan_amnt: "Loan amount",
+    term: "Loan term",
+    int_rate: "Interest rate",
+    installment: "Monthly instalment",
+    grade: "Loan grade",
+    sub_grade: "Loan sub-grade",
+    emp_length: "Employment length",
+    home_ownership: "Home ownership",
+    annual_inc: "Annual income",
+    verification_status: "Income verification",
+    purpose: "Loan purpose",
+    dti: "Debt-to-income ratio",
+    delinq_2yrs: "Delinquencies (last 2 years)",
+    fico_range_low: "FICO score (lower bound)",
+    fico_range_high: "FICO score (upper bound)",
+    inq_last_6mths: "Recent credit inquiries",
+    open_acc: "Open credit accounts",
+    pub_rec: "Public records",
+    revol_bal: "Revolving balance",
+    revol_util: "Revolving credit utilisation",
+    total_acc: "Total credit accounts"
+  };
+
+  // One-hot encoded categorical features arrive as field_category.
+  const categorical = ["term", "grade", "sub_grade", "emp_length", "home_ownership", "verification_status", "purpose"];
+  for (const field of categorical) {
+    if (feature.startsWith(field + "_")) {
+      const value = feature.slice(field.length + 1).trim();
+      const prettyValue = value.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      return `${known[field]}: ${prettyValue}`;
+    }
+  }
+  return known[feature] || feature.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+}
+function formatShapValue(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return "—";
+  return `${n > 0 ? "+" : ""}${n.toFixed(4)}`;
+}
+function humanizeShapFeature(rawFeature) {
+  const raw = String(rawFeature ?? "").trim();
+  const feature = raw.replace(/^(num__|cat__)/, "");
+  const numericLabels = {
+    loan_amnt: "Loan amount",
+    int_rate: "Interest rate",
+    installment: "Monthly instalment",
+    emp_length: "Employment length",
+    annual_inc: "Annual income",
+    dti: "Debt-to-income ratio",
+    delinq_2yrs: "Delinquencies (last 2 years)",
+    fico_range_low: "FICO score (lower bound)",
+    fico_range_high: "FICO score (upper bound)",
+    inq_last_6mths: "Credit inquiries (last 6 months)",
+    open_acc: "Open credit accounts",
+    pub_rec: "Public records",
+    revol_bal: "Revolving credit balance",
+    revol_util: "Revolving credit utilisation",
+    total_acc: "Total credit accounts"
+  };
+  if (numericLabels[feature]) return numericLabels[feature];
+
+  const categorical = [
+    [/^term_?\\s*(36|60)\\s*months$/i, (_, months) => `Loan term: ${months} months`],
+    [/^grade_([A-G])$/i, (_, grade) => `Loan grade: ${grade}`],
+    [/^sub_grade_([A-G][1-5])$/i, (_, grade) => `Loan sub-grade: ${grade}`],
+    [/^home_ownership_(.+)$/i, (_, value) => `Home ownership: ${value.replace(/_/g, " ").toLowerCase().replace(/\\b\\w/g, c => c.toUpperCase())}`],
+    [/^verification_status_(.+)$/i, (_, value) => `Income verification: ${value.replace(/_/g, " ").toLowerCase().replace(/\\b\\w/g, c => c.toUpperCase())}`],
+    [/^purpose_(.+)$/i, (_, value) => `Loan purpose: ${value.replace(/_/g, " ").toLowerCase().replace(/\\b\\w/g, c => c.toUpperCase())}`]
+  ];
+  for (const [pattern, formatter] of categorical) {
+    const match = feature.match(pattern);
+    if (match) return formatter(...match);
+  }
+  return feature.replace(/_/g, " ").replace(/\\b\\w/g, c => c.toUpperCase());
+}
+
+function renderRiskResults(data) {
+  const probability = Number(data.calibrated_probability) * 100;
+  const higher = data.risk_label === "Higher risk";
+  const bars = (data.top_contributors || []).map(item => {
+    const magnitude = Math.min(100, Math.abs(Number(item.value)) / (Math.max(...(data.top_contributors || []).map(x => Math.abs(Number(x.value))), 0.001)) * 100);
+    const positive = Number(item.value) > 0;
+    return `<div class="shap-row">
+      <div class="shap-label" style="color:#343434 !important;">
+        <span style="color:#343434 !important;">${safeText(humanizeShapFeature(item.feature))}</span>
+        <b style="color:#343434 !important;">${positive ? "+" : ""}${Number(item.value).toFixed(3)}</b>
+      </div>
+      <div class="shap-track">
+        <span class="${positive ? "shap-positive" : "shap-negative"}" style="width:${magnitude}%"></span>
+      </div>
+    </div>`;
+  }).join("");
+  riskResults.innerHTML = `<div class="risk-result-head"><div><div class="ai-kicker">Model assessment</div><h3>${higher ? "Higher risk" : "Lower risk"}</h3><p>Calibrated default-related probability</p></div><div class="risk-probability ${higher ? "is-risky" : "is-lower-risk"}">${probability.toFixed(1)}<small>%</small></div></div><div class="risk-meter"><span style="width:${Math.max(0,Math.min(100,probability))}%"></span></div><p class="risk-threshold-note">Classification threshold: ${Number(data.threshold * 100).toFixed(0)}% · ${higher ? "Above" : "Below"} threshold</p><p class="risk-interpretation ${higher ? "is-risky" : "is-lower-risk"}">${higher ? "This loan profile is classified by the model as higher risk, with a predicted default-related probability above the threshold." : "This loan profile is classified by the model as lower risk, with a predicted default-related probability below the threshold."}</p><h4>What influenced the model output?</h4><p class="shap-note">SHAP contributions below explain the underlying XGBoost output, not the calibrated probability. Positive values push the model output higher; negative values push it lower.</p>${bars}<p class="risk-api-notice">${safeText(data.research_notice || "Research prototype; not validated for IDFC FIRST Bank lending decisions.")}</p>`;
+  riskResults.hidden = false;
+}
+riskForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!CREDIT_RISK_API_URL) {
+    riskStatus.textContent = "The model API has not been deployed yet. Set CREDIT_RISK_API_URL after hosting the API.";
+    return;
+  }
+  const payload = Object.fromEntries(new FormData(riskForm).entries());
+  for (const [key, value] of Object.entries(payload)) {
+    const field = riskForm.elements.namedItem(key);
+    if (field && field.type === "number") payload[key] = Number(value);
+  }
+  riskSubmit.disabled = true;
+  riskSubmit.textContent = "Assessing…";
+  riskStatus.textContent = "Connecting to the model…";
+  try {
+    const response = await fetch(`${CREDIT_RISK_API_URL.replace(/\/$/, "")}/predict`, {
+      method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.detail || "The model could not process this profile.");
+    renderRiskResults(result);
+    riskStatus.textContent = "Assessment complete.";
+  } catch (error) {
+    riskStatus.textContent = error.message || "Unable to reach the model API. Please try again.";
+  } finally {
+    riskSubmit.disabled = false;
+    riskSubmit.innerHTML = 'Assess credit risk <span aria-hidden="true">→</span>';
+  }
+});
+
+const ENG = {"base":{"pat":[4328.25525,5685.80512,7762.23162,10344.23695,13500.23096,15686.08633,17991.32231,20510.10743,23381.52247,26654.93562],"roe":[0.09141,0.11048,0.12638,0.14153,0.15654,0.15545,0.15437,0.15348,0.1527,0.15202],"roa":[0.0095,0.01021,0.01167,0.01313,0.01459,0.01459,0.01459,0.01459,0.01459,0.01459],"eps":[5.01955,6.20201,8.06411,10.40794,13.3799,15.46542,17.73823,20.22158,23.05261,26.27997],"bvps":[59.68345,66.99428,75.93015,86.77463,100.00548,114.90566,131.75698,150.96748,172.86746,197.83343],"ri":[-2095.04355,-1295.26511,-569.15268,429.88964,1801.30113,1998.33842,2181.97348,2382.26187,2610.59064,2870.88544],"qip":[0,4552.88296,4295.34562,3328.76197,1836.17441,738.47546,0,0,0,0],"loans":[373234.41232,447881.29479,532978.7408,628914.91414,735830.44955,849884.16923,968867.95292,1104509.46633,1259140.79161,1435420.50244],"cet1":[0.12569,0.125,0.125,0.125,0.125,0.125,0.12573,0.12637,0.12693,0.12742]},"bull":{"pat":[4758.27858,6716.90004,9373.49587,12729.45679,16894.1017,19797.8723,22904.72085,26217.91535,29888.4235,34072.80279],"roe":[0.10049,0.12949,0.15015,0.16993,0.18952,0.18821,0.18471,0.17987,0.17513,0.17117],"roa":[0.0104,0.01191,0.0138,0.01569,0.01758,0.01758,0.01758,0.01758,0.01758,0.01758],"eps":[5.51825,7.36649,9.87545,13.14293,17.44285,20.44094,23.64871,27.06952,30.85926,35.17955],"bvps":[60.15722,68.46269,78.92208,92.03917,108.60988,128.02877,150.49505,176.21109,205.52739,238.94796],"ri":[-1586.88942,-233.99682,1008.47894,2691.43648,4948.85752,5702.00898,6288.58838,6686.01192,7018.97945,7398.56243],"qip":[0,4172.07977,3580.27882,2140.02993,0,0,0,0,0,0],"loans":[376220.28762,455226.54802,546271.85763,650063.51058,767074.94248,893642.30799,1027688.65419,1171565.06577,1335584.17498,1522565.95948],"cet1":[0.12568,0.125,0.125,0.125,0.125,0.12648,0.12929,0.13279,0.13586,0.13855]},"bear":{"pat":[3766.15008,2251.29104,4183.19879,6863.45053,9611.46546,10880.26873,12211.50161,13676.8818,15318.10762,17156.28053],"roe":[0.07954,0.0442,0.07164,0.10311,0.12666,0.12578,0.12548,0.12548,0.12548,0.12548],"roa":[0.0083,0.00417,0.00677,0.00974,0.01197,0.01197,0.01197,0.01197,0.01197,0.01197],"eps":[4.36766,2.42959,4.29387,6.83963,9.4454,10.65035,11.94668,13.3727,14.96894,16.75572],"bvps":[59.06416,63.01256,68.32358,75.61801,85.01021,95.2614,106.63234,119.36056,133.60811,149.55631],"ri":[-2579.01792,-4573.30787,-3640.8299,-2055.94218,-556.64222,-711.37403,-829.0965,-928.58808,-1040.01865,-1164.82088],"qip":[0,5319.70474,4200.31948,2798.4905,1492.5039,476.8443,77.22103,86.48755,96.86606,108.48999],"loans":[370248.53702,425785.81758,485395.83204,553351.24853,630820.42332,709672.97623,794833.73338,890213.78139,997039.43515,1116684.16737],"cet1":[0.12539,0.125,0.125,0.125,0.125,0.125,0.125,0.125,0.125,0.125]}};
 const YRS = ['FY27E','FY28E','FY29E','FY30E','FY31E','FY32E','FY33E','FY34E','FY35E','FY36E'];
-const PRICE = 83.69, KE = 0.134;
+const PRICE = 83.69, KE = 0.13565;
 const C = {bull:'var(--bull)', base:'var(--base)', bear:'var(--bear)'};
 
 /* ---------- helpers ---------- */
@@ -454,17 +916,17 @@ function hBar(id,{cats,values,colors,fmt,refs=[],w=640,rowH=28,lw=170,extra,extr
 /* ---------- render all ---------- */
 function render(){
   /* KPI tiles */
-  const K=[['Reference price','₹83.69','52-week ₹58.08 – ₹89.61'],['Market cap','₹72,164 cr','862.28 cr shares'],['Cost of equity','13.4%','7.35% + 1.1β × 5.5%'],
+  const K=[['Reference price','₹83.69','52-week ₹58.08 – ₹89.61'],['Market cap','₹72,164 cr','862.28 cr shares'],['Cost of equity','13.565%','7.35% + 1.13β × 5.5%'],
     ['Loan assets, Sep-26','₹3.47 lakh cr','+30.1% YoY'],['GNPA / net NPA','1.32% / 0.40%','70.1% provided for'],['CET1, Sep-26','12.99%','−1.76 pts YoY']];
   document.getElementById('kpis').innerHTML=K.map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
 
   /* recommendation band */
   {const H=host('c-band');const w=720,h=176,s=mk(H,w,h);const lo=30,hi=135,m={l:14,r:14};const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r);const yb=62,bh=16;
-   const zones=[[lo,69,'Buy','var(--teal)'],[69,93,'Hold','var(--ink3)'],[93,hi,'Sell','var(--ink)']];
-   zones.forEach(([a,b,t,c],i)=>{el('rect',{x:X(a)+(i?1:0),y:yb,width:X(b)-X(a)-(i?1:0)-(i<2?1:0),height:bh,rx:4,style:`fill:${c};opacity:.22`},s);el('text',{x:(X(a)+X(b))/2,y:yb+bh+38,'text-anchor':'middle',class:'tick',text:t+(i==0?' < ₹69':i==1?' ₹69–93':' > ₹93')},s)});
+   const zones=[[lo,66,'Buy','var(--teal)'],[66,89,'Hold','var(--ink3)'],[89,hi,'Sell','var(--ink)']];
+   zones.forEach(([a,b,t,c],i)=>{el('rect',{x:X(a)+(i?1:0),y:yb,width:X(b)-X(a)-(i?1:0)-(i<2?1:0),height:bh,rx:4,style:`fill:${c};opacity:.22`},s);el('text',{x:(X(a)+X(b))/2,y:yb+bh+38,'text-anchor':'middle',class:'tick',text:t+(i==0?' < ₹66':i==1?' ₹66–89':' > ₹89')},s)});
    el('rect',{x:X(58.08),y:yb+bh/2-2,width:X(89.61)-X(58.08),height:4,rx:2,style:'fill:var(--ink3);opacity:.55'},s);
    el('text',{x:X(58.08),y:yb+bh+58,'text-anchor':'start',class:'tick',text:'52-week range ₹58–90'},s);
-   const marks=[[38.48,'Bear','var(--bear)',0],[84.15,'Base','var(--base)',0],[127.82,'Bull','var(--bull)',0],[79.18,'Fair value ₹79.2','var(--ink)',1],[83.69,'Price ₹83.7','var(--crit)',2]];
+   const marks=[[36.7433695,'Bear','var(--bear)',0],[80.6244477,'Base','var(--base)',0],[122.7703777,'Bull','var(--bull)',0],[75.8893102,'Fair value ₹75.89','var(--ink)',1],[83.69,'Price ₹83.7','var(--crit)',2]];
    marks.forEach(([v,t,c,k])=>{const x=X(v);if(k===0){el('circle',{cx:x,cy:yb+bh/2,r:6,class:'hdot',style:`fill:${c}`},s);el('text',{x,y:yb-10,'text-anchor':'middle',class:'lab',text:`${t} ₹${v.toFixed(0)}`},s)}
      else{const ty=k===1?20:40;el('line',{x1:x,x2:x,y1:ty+6,y2:yb+bh+2,style:`stroke:${c};stroke-width:2`},s);el('text',{x:k===1?x-6:x+6,y:ty,'text-anchor':k===1?'end':'start',class:'dlabel',text:t,style:`fill:${c}`},s)}});
    [40,60,80,100,120].forEach(t=>el('text',{x:X(t),y:h-4,'text-anchor':'middle',class:'tick',text:'₹'+t},s));
@@ -473,11 +935,11 @@ function render(){
   }
 
   /* scenario values */
-  hBar('c-scen',{cats:['Bull (20%)','Base (50%)','Bear (30%)','Weighted'],values:[127.82,84.15,38.48,79.18],colors:[C.bull,C.base,C.bear,'var(--ink)'],fmt:v=>'₹'+v.toFixed(v%1?1:0),w:520,rowH:40,lw:96,refs:[{x:PRICE,label:'Price'}],
-    sub:i=>[tipRow('transparent','vs price',['+52.7%','+0.5%','−54.0%','−5.4%'][i])][0]});
+  hBar('c-scen',{cats:['Bull (20%)','Base (50%)','Bear (30%)','Weighted'],values:[122.7703777,80.6244477,36.7433695,75.8893102],colors:[C.bull,C.base,C.bear,'var(--ink)'],fmt:v=>'₹'+v.toFixed(v%1?1:0),w:520,rowH:40,lw:96,refs:[{x:PRICE,label:'Price'}],
+    sub:i=>[tipRow('transparent','vs price',['+46.7%','−3.7%','−56.1%','−9.3%'][i])][0]});
 
   /* football field */
-  {const rows=[['RI scenarios (bear → bull)',38.48,127.82,84.15],['Ke 12.9–13.9% × credit cost 1.4–1.8%',55.28,109.21,84.15],['Peer P/B–ROE fit (TTM → FY27E)',73.03,95.39,84.21],['Justified P/B, ROE 14–16%, g 7%',65.28,83.93,76.49],['Growth paths (13–25% CAGR)',63.33,84.15,80.39],['52-week trading range',58.08,89.61,83.69]];
+  {const rows=[['RI scenarios (bear → bull)',36.74,122.77,80.62],['Ke 13.1–14.1% × credit cost 1.4–1.8%',52.81,104.57,80.62],['Peer P/B–ROE fit (TTM → FY27E)',71.1519,106.3816,88.7668],['Justified P/B, ROE 14–16%, g 7%',63.64,81.82,74.57],['Growth paths (13–25% CAGR)',59.63,80.62,77.24],['52-week trading range',58.08,89.61,83.69]];
    const H=host('c-ff');const w=680,rowH=38,m={t:20,r:20,b:24,l:236},h=m.t+rows.length*rowH+m.b,s=mk(H,w,h);const lo=30,hi=135;const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r);
    ticks(lo,hi,6).filter(t=>t>=lo&&t<=hi).forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:m.t,y2:h-m.b,class:'grid-l'},s);el('text',{x:X(t),y:h-6,'text-anchor':'middle',class:'tick',text:'₹'+t},s)});
    rows.forEach(([n,a,b,mid],i)=>{const y=m.t+i*rowH;const col=i===5?'var(--ink3)':'var(--s1)';
@@ -487,11 +949,11 @@ function render(){
      el('text',{x:X(a)-6,y:y+rowH/2+4,'text-anchor':'end',class:'tick',text:a.toFixed(0)},s);el('text',{x:X(b)+6,y:y+rowH/2+4,class:'tick',text:b.toFixed(0)},s);
      r.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow(col,'Low',rs(a))+tipRow(col,'Mid',rs(mid))+tipRow(col,'High',rs(b))));r.addEventListener('mouseleave',hideTip)});
    el('line',{x1:X(PRICE),x2:X(PRICE),y1:m.t-6,y2:h-m.b,class:'ref'},s);el('text',{x:X(PRICE)+4,y:m.t-8,class:'reflabel',text:'Price ₹83.69'},s);
-   el('line',{x1:X(79.18),x2:X(79.18),y1:m.t-6,y2:h-m.b,style:'stroke:var(--crit);stroke-width:1.25'},s);el('text',{x:X(79.18)-4,y:m.t-8,'text-anchor':'end',class:'reflabel',style:'fill:var(--crit)',text:'FV ₹79.18'},s);
+   el('line',{x1:X(75.89),x2:X(75.89),y1:m.t-6,y2:h-m.b,style:'stroke:var(--crit);stroke-width:1.25'},s);el('text',{x:X(75.89)-4,y:m.t-8,'text-anchor':'end',class:'reflabel',style:'fill:var(--crit)',text:'FV ₹75.89'},s);
   }
 
   /* value bridge (waterfall) */
-  {const items=[['Book value Mar-26',47352,'t'],['PV of RI FY27–36E',3105,'d'],['PV of value beyond FY36E',16069,'d'],['Equity value Mar-26',66526,'t'],['Growth to Dec-26 at Ke',6034,'d'],['Equity value Dec-26',72560,'t']];
+  {const items=[['Book value Mar-26',47352,'t'],['PV of RI FY27–36E',2298.054733,'d'],['PV of value beyond FY36E',14025.634424,'d'],['Equity value Mar-26',63675.689157,'t'],['Growth to Dec-26 at Ke',5845.159632,'d'],['Equity value Dec-26',69520.848790,'t']];
    const H=host('c-bridge');const w=640,h=270,m={t:24,r:10,b:40,l:56},s=mk(H,w,h);const T=ticks(0,80000,4);const hi=T[T.length-1];const Y=v=>m.t+(hi-v)/hi*(h-m.t-m.b);
    T.forEach(t=>{el('line',{x1:m.l,x2:w-m.r,y1:Y(t),y2:Y(t),class:'grid-l'},s);el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end',class:'tick',text:(t/1000)+'k'},s)});
    const band=(w-m.l-m.r)/items.length,bw=band*0.56;let run=0;
@@ -506,12 +968,12 @@ function render(){
 
   /* scenario table */
   document.getElementById('t-scen').innerHTML=`<tr><th>Scenario</th><th>Weight</th><th>₹ / share</th><th>vs price</th><th>FY28E ROE</th><th>FY31E ROE</th><th>New equity ₹ cr</th></tr>`+
-   [['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--bull);margin-right:6px"></i>Bull',.2,127.82,.5273,.1295,.1895,9892],['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--base);margin-right:6px"></i>Base',.5,84.15,.0055,.1105,.1565,14752],['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--bear);margin-right:6px"></i>Bear',.3,38.48,-.5402,.0442,.1267,14657]]
+   [['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--bull);margin-right:6px"></i>Bull',.2,122.7703777,.4669659,.129489,.189516,9892.3885],['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--base);margin-right:6px"></i>Base',.5,80.6244477,-.0366299,.1104816,.1565362,14751.6404],['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--bear);margin-right:6px"></i>Bear',.3,36.7433695,-.5609587,.0442038,.1266643,14656.9275]]
    .map(r=>`<tr><td>${r[0]}</td><td>${pct(r[1],0)}</td><td>${rs(r[2],2)}</td><td class="${r[3]<0?'neg':'pos'}">${r[3]<0?'−':'+'}${pct(Math.abs(r[3]))}</td><td>${pct(r[4])}</td><td>${pct(r[5])}</td><td>${cr(r[6])}</td></tr>`).join('')+
-   `<tr class="em"><td>Weighted</td><td>100%</td><td>₹79.18</td><td class="neg">−5.4%</td><td></td><td></td><td></td></tr>`;
+   `<tr class="em"><td>Weighted</td><td>100%</td><td>₹75.89</td><td class="neg">−9.3%</td><td></td><td></td><td></td></tr>`;
 
   /* projections w/ tabs */
-  const metrics={roe:['ROE (on opening equity)',pct,[{y:KE,label:'Ke 13.4%'}]],bvps:['Book value per share, ₹ (diluted)',v=>'₹'+v.toFixed(0),[]],eps:['EPS, ₹ (diluted)',v=>'₹'+v.toFixed(1),[]],
+  const metrics={roe:['ROE (on opening equity)',pct,[{y:KE,label:'Ke 13.565%'}]],bvps:['Book value per share, ₹ (diluted)',v=>'₹'+v.toFixed(0),[]],eps:['EPS, ₹ (diluted)',v=>'₹'+v.toFixed(1),[]],
     pat:['Profit after tax, ₹ crore',v=>(v/1000).toFixed(0)+'k',[]],ri:['Residual income = PAT − Ke × opening equity, ₹ crore',v=>(v/1000).toFixed(1)+'k',[{y:0,label:'Value-neutral'}]],cet1:['CET1 ratio',v=>pct(v,1),[{y:.125,label:'Floor 12.5%'}]]};
   const tabsEl=document.getElementById('proj-tabs');
   tabsEl.innerHTML=Object.keys(metrics).map(k=>`<button data-k="${k}">${{roe:'ROE',bvps:'BVPS',eps:'EPS',pat:'PAT',ri:'Residual income',cet1:'CET1'}[k]}</button>`).join('');
@@ -585,15 +1047,15 @@ function render(){
   barChart('c-cet1',{cats:['Sep-25','Jun-26','Sep-26'],series:[{name:'CET1',values:[.1475,.1333,.1299],color:'var(--s1)'}],fmt:v=>pct(v,0),tfmt:v=>pct(v,2),refs:[{y:.125}],w:300,h:250,valLabels:true,yMax:.16});
 
   /* ROE history */
-  barChart('c-roe',{cats:['FY23','FY24','FY25','FY26','H1 FY27'],series:[{name:'ROE',values:[.1043,.1022,.0434,.0383,.0876],color:'var(--s1)'},{name:'BVPS growth',values:[.1504,.1706,.1431,.0587,.0416],color:'var(--s3)'}],fmt:v=>pct(v,0),tfmt:v=>pct(v,1),refs:[{y:KE,label:'Ke 13.4%',legend:'Cost of equity 13.4%'}],w:1220,h:230,valLabels:true});
+  barChart('c-roe',{cats:['FY23','FY24','FY25','FY26','H1 FY27'],series:[{name:'ROE',values:[.1043,.1022,.0434,.0383,.0876],color:'var(--s1)'},{name:'BVPS growth',values:[.1504,.1706,.1431,.0587,.0416],color:'var(--s3)'}],fmt:v=>pct(v,0),tfmt:v=>pct(v,1),refs:[{y:KE,label:'Ke 13.565%',legend:'Cost of equity 13.565%'}],w:1220,h:230,valLabels:true});
 
   /* stress */
-  {const S=[['Upside: opex −0.25%',109.24,.3052],['Upside: NII +0.25%',109.24,.3052],['Base case',84.15,.0055],['Cyclical +0.5% (FY28–29)',79.94,-.0448],['Cyclical +1% (≈FY25 MFI)',75.74,-.095],['Cyclical +1.5% (FY28–29)',71.53,-.1453],['Structural +0.25% (all yrs)',53.35,-.3626],['Structural +0.5% (all yrs)',20.03,-.7607],['Structural +1% (all yrs)',-46.60,-1.5569]];
+  {const S=[['Upside: opex −0.25%',104.95,.2541],['Upside: NII +0.25%',104.95,.2541],['Base case',80.62,-.0366],['Cyclical +0.5% (FY28–29)',76.43,-.0868],['Cyclical +1% (≈FY25 MFI)',72.23,-.1369],['Cyclical +1.5% (FY28–29)',68.04,-.1870],['Structural +0.25% (all yrs)',50.69,-.3943],['Structural +0.5% (all yrs)',18.30,-.7814],['Structural +1% (all yrs)',-46.50,-1.5556]];
    hBar('c-stress',{cats:S.map(r=>r[0]),values:S.map(r=>r[1]),colors:S.map((r,i)=>i<2?'var(--s2)':i===2?'var(--s1)':i<6?'var(--s5)':'var(--s3)'),fmt:v=>(v<0?'−₹':'₹')+Math.abs(v).toFixed(0),w:720,rowH:32,lw:200,refs:[{x:PRICE,label:'Price ₹83.69'}],
      extraHead:['vs price'],extra:S.map(r=>[(r[2]<0?'−':'+')+pct(Math.abs(r[2]),0)]),sub:i=>tipRow('transparent','vs price',(S[i][2]<0?'−':'+')+pct(Math.abs(S[i][2]),1))});}
 
   /* growth paths */
-  {const G=[['Self-funded 13%',69.04,.1469,0],['Moderate 17%',80.39,.1565,7268],['Guided ~20% (base)',84.15,.1565,14752],['Accelerate 24.6%',63.33,.1431,61386]];
+  {const G=[['Self-funded 13%',66.49,.1469,0],['Moderate 17%',77.24,.1565,7268],['Guided ~20% (base)',80.62,.1565,14752],['Accelerate 24.6%',59.63,.1431,61386]];
    hBar('c-paths',{cats:G.map(r=>r[0]),values:G.map(r=>r[1]),colors:G.map((r,i)=>i===2?'var(--s1)':'var(--ink3)'),fmt:v=>'₹'+v.toFixed(0),w:520,rowH:34,lw:130,refs:[{x:PRICE,label:'Price'}]});
    document.getElementById('t-paths').innerHTML='<tr><th>Path</th><th>FY31E ROE</th><th>New equity ₹ cr</th><th>vs price</th></tr>'+G.map(r=>`<tr${r[0].includes('base')?' class="em"':''}><td>${r[0]}</td><td>${pct(r[2])}</td><td>${r[3]?cr(r[3]):'–'}</td><td class="${r[1]<PRICE?'neg':'pos'}">${r[1]<PRICE?'−':'+'}${pct(Math.abs(r[1]/PRICE-1))}</td></tr>`).join('');}
 
@@ -606,44 +1068,44 @@ function render(){
     t.innerHTML=`<tr><th style="text-align:left">${head}</th>${cols.map(c=>`<th>${colFmt(c)}</th>`).join('')}</tr>`+rowsK.map((k,i)=>`<tr><th style="text-align:left">Ke ${pct(k,1)}</th>${vals[i].map((v,j)=>{const [bg,fg]=cellColor(v);return `<td class="${i===base[0]&&j===base[1]?'base':''}" style="background:${bg};color:${fg}" data-t="Ke ${pct(k,1)} · ${colFmt(cols[j])}" data-v="${v}">₹${v.toFixed(0)}</td>`}).join('')}</tr>`).join('');
     H.appendChild(t);const key=document.createElement('div');key.className='hm-key';key.innerHTML=`<span>Below price</span><span class="bar" style="background:linear-gradient(90deg,rgb(${Bc}),rgb(${M}),rgb(${A}))"></span><span>Above price</span>`;H.appendChild(key);
     t.querySelectorAll('td').forEach(td=>{td.onmousemove=e=>{const v=+td.dataset.v;showTip(e,`<b>${td.dataset.t}</b>`+tipRow(td.style.background,'Value',rs(v,2))+tipRow('transparent','vs price',(v<PRICE?'−':'+')+pct(Math.abs(v/PRICE-1))))};td.onmouseleave=hideTip})}
-  const KEs=[.124,.129,.134,.139,.144];
-  heat('hm1',[.012,.014,.016,.018,.02],KEs,[[142.26,125.15,106.89,85.66,62.55],[124.54,109.21,92.81,73.63,52.70],[109.81,95.96,81.11,63.66,44.56],[97.40,84.80,71.27,55.28,37.75],[86.84,75.32,62.90,48.18,31.99]],v=>'CC '+pct(v,1),[-1,-1],'');
-  heat('hm2',[.06,.07,.08],KEs,[[104.27,110.63,119.87],[91.91,96.16,102.15],[81.40,84.15,87.91],[72.39,74.04,76.26],[64.59,65.45,66.58]],v=>'g '+pct(v,0),[2,1],'');
+  const KEs=[.12565,.13065,.13565,.14065,.14565];
+  heat('hm1',[.012,.014,.016,.018,.02],KEs,[[136.03,119.54,101.94,81.43,59.08],[119.39,104.57,88.71,70.14,49.85],[105.48,92.07,77.68,60.73,42.18],[93.73,81.51,68.36,52.81,35.74],[83.70,72.49,60.42,46.07,30.29]],v=>'CC '+pct(v,1),[-1,-1],'');
+  heat('hm2',[.06,.07,.08],KEs,[[99.96,105.54,113.57],[88.26,91.96,97.12],[78.28,80.62,83.82],[69.69,71.06,72.87],[62.25,62.89,63.74]],v=>'g '+pct(v,0),[2,1],'');
 
   /* peers scatter */
-  {const P=[['ICICI',.1493,2.37],['HDFC',.1297,1.92],['Kotak',.1064,1.94],['Axis',.1227,1.68],['AU SFB',.1322,3.15],['Federal',.1085,1.59],['Yes',.0686,1.06],['IndusInd',.0135,.89]];
+  {const P=[['ICICI',.157,3.35],['HDFC',.134,2.32],['Kotak',.112,3.53],['Axis',.130,2.03],['AU SFB',.152,3.40],['Federal',.122,2.15],['Yes',.080,1.04],['IndusInd',.043,1.08]];
    const H=host('c-peer');legend(H,[{name:'Peers',color:'var(--ink3)'},{name:'IDFC FIRST (TTM, actual)',color:'var(--s2)'},{name:'IDFC FIRST at FY27E ROE (fitted)',color:'var(--s1)'},{name:'Regression fit',line:1}]);
-   const w=700,h=340,m={t:14,r:20,b:36,l:46},s=mk(H,w,h);const X=v=>m.l+v/.16*(w-m.l-m.r),Y=v=>m.t+(3.5-v)/3.5*(h-m.t-m.b);
+   const w=700,h=340,m={t:14,r:20,b:36,l:46},s=mk(H,w,h);const X=v=>m.l+v/.16*(w-m.l-m.r),Y=v=>m.t+(4-v)/4*(h-m.t-m.b);
    [0,.04,.08,.12,.16].forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:m.t,y2:h-m.b,class:'grid-l'},s);el('text',{x:X(t),y:h-18,'text-anchor':'middle',class:'tick',text:pct(t,0)},s)});
-   [0,1,2,3].forEach(t=>{el('line',{x1:m.l,x2:w-m.r,y1:Y(t),y2:Y(t),class:'grid-l'},s);el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end',class:'tick',text:t+'.0x'},s)});
+   [0,1,2,3,4].forEach(t=>{el('line',{x1:m.l,x2:w-m.r,y1:Y(t),y2:Y(t),class:'grid-l'},s);el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end',class:'tick',text:t+'.0x'},s)});
    el('text',{x:(m.l+w-m.r)/2,y:h-2,'text-anchor':'middle',class:'tick',text:'TTM ROE'},s);
-   const f=r=>.4791+.1296*r*100;el('line',{x1:X(0),x2:X(.16),y1:Y(f(0)),y2:Y(f(.16)),class:'ref'},s);
-   const pts=P.map(p=>[...p,'var(--ink3)',5]).concat([['IDFC FIRST',.0613,1.4595,'var(--s2)',7],['IDFC FY27E',.0914,1.6636,'var(--s1)',7]]);
-   el('line',{x1:X(.0613),y1:Y(1.4595),x2:X(.0914),y2:Y(1.6636),style:'stroke:var(--s1);stroke-width:1.5;stroke-dasharray:3 3'},s);
+   const f=r=>-0.0108922691+0.2041627758*r*100;el('line',{x1:X(0),x2:X(.16),y1:Y(f(0)),y2:Y(f(.16)),class:'ref'},s);
+   const pts=P.map(p=>[...p,'var(--ink3)',5]).concat([['IDFC FIRST',.0613,1.4595,'var(--s2)',7],['IDFC FY27E',.0914,1.8553,'var(--s1)',7]]);
+   el('line',{x1:X(.0613),y1:Y(1.2409),x2:X(.0914),y2:Y(1.8553),style:'stroke:var(--s1);stroke-width:1.5;stroke-dasharray:3 3'},s);
    pts.forEach(([n,r,pb,c,rad])=>{const cc=el('circle',{cx:X(r),cy:Y(pb),r:rad,class:'hdot',style:`fill:${c}`},s);
-     el('text',{x:X(r)+(n==='IDFC FIRST'?-10:n==='IDFC FY27E'?0:10),y:Y(pb)+(n==='IDFC FIRST'?16:n==='IDFC FY27E'?22:4),'text-anchor':n==='IDFC FIRST'?'end':n==='IDFC FY27E'?'middle':'start',class:rad>5?'dlabel':'tick',text:n},s);
+     const lft=n==='IDFC FIRST'||n==='AU SFB';el('text',{x:X(r)+(lft?-10:n==='IDFC FY27E'?0:10),y:Y(pb)+(n==='IDFC FIRST'?-10:n==='IDFC FY27E'?22:4),'text-anchor':lft?'end':n==='IDFC FY27E'?'middle':'start',class:rad>5?'dlabel':'tick',text:n},s);
      cc.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow(c,'ROE',pct(r,1))+tipRow(c,'P/B',pb.toFixed(2)+'x')+tipRow('transparent','Fitted P/B',f(r).toFixed(2)+'x')));cc.addEventListener('mouseleave',hideTip)});
-   const tr=[['ICICI Bank',.1493,2.37,.1035],['HDFC Bank',.1297,1.92,.1011],['Kotak Mahindra',.1064,1.94,.0888],['Axis Bank',.1227,1.68,.1014],['AU Small Finance',.1322,3.15,.0897],['Federal Bank',.1085,1.59,.0942],['Yes Bank',.0686,1.06,.0687],['IndusInd Bank',.0135,.89,.0065]];
+   const tr=[['ICICI Bank',.157,3.35,.0960],['HDFC Bank',.134,2.32,.0976],['Kotak Mahindra',.112,3.53,.0819],['Axis Bank',.130,2.03,.0996],['AU Small Finance',.152,3.40,.0941],['Federal Bank',.122,2.15,.0942],['Yes Bank',.080,1.04,.0796],['IndusInd Bank',.043,1.08,.0450]];
    document.getElementById('t-peer').innerHTML='<tr><th>Bank</th><th>TTM ROE</th><th>P/B</th><th>Implied Ke</th></tr>'+tr.map(r=>`<tr><td>${r[0]}</td><td>${pct(r[1])}</td><td>${r[2].toFixed(2)}x</td><td>${pct(r[3])}</td></tr>`).join('')+
-     '<tr class="em"><td>IDFC FIRST</td><td>6.1%</td><td>1.46x</td><td>–</td></tr><tr><td colspan="4" style="text-align:left;color:var(--ink3);white-space:normal">Fitted value: ₹73.0 at TTM ROE → ₹95.4 at FY27E ROE (on Sep-26 BVPS ₹57.34).</td></tr>';}
+     '<tr class="em"><td>IDFC FIRST</td><td>6.1%</td><td>1.46x</td><td>–</td></tr><tr><td colspan="4" style="text-align:left;color:var(--ink3);white-space:normal">Fitted value: ₹71.15 at TTM ROE → ₹106.38 at FY27E ROE (on Sep-26 BVPS ₹57.34).</td></tr>';}
 }
 
 /* ---------- robustness charts ---------- */
 function renderExtra(){
 
   /* tornado */
-  {const B=84.15;const R=[['Long-run credit cost 1.8% → 1.4% of loans',63.66,95.96],['Cost of equity 13.9% → 12.9%',74.04,96.16],['Loan CAGR 13–25% (base is the peak)',63.33,84.15],['ROE fades to Ke after FY36E',63.82,84.15],['Opex / assets −0.25%',84.15,109.24],['Terminal growth 6% → 8%',81.40,87.91]];
+  {const B=80.62;const R=[['Long-run credit cost 1.8% → 1.4% of loans',60.73,92.07],['Cost of equity 14.1% → 13.1%',71.06,91.96],['Loan CAGR 13–25% (base is the peak)',59.63,80.62],['ROE fades to Ke after FY36E',62.87,80.62],['Opex / assets −0.25%',80.62,104.95],['Terminal growth 6% → 8%',78.28,83.82]];
    const H=host('c-tornado');legend(H,[{name:'Lower value',color:'var(--s3)'},{name:'Higher value',color:'var(--s2)'}]);
    const w=700,rowH=36,m={t:22,r:46,b:24,l:262},h=m.t+R.length*rowH+m.b,s=mk(H,w,h);const lo=55,hi=115;const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r);
    ticks(lo,hi,6).filter(t=>t>=lo&&t<=hi).forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:m.t,y2:h-m.b,class:'grid-l'},s);el('text',{x:X(t),y:h-6,'text-anchor':'middle',class:'tick',text:'₹'+t},s)});
    R.forEach(([n,a,b],i)=>{const y=m.t+i*rowH,bh=rowH*0.56,yb=y+(rowH-bh)/2;el('text',{x:m.l-12,y:y+rowH/2+4,'text-anchor':'end',class:'lab',text:n},s);
      if(a<B){const p=el('path',{d:hbar(yb,bh,X(B),X(a)),class:'bar',style:'fill:var(--s3)'},s);el('text',{x:X(a)-6,y:y+rowH/2+4,'text-anchor':'end',class:'val',text:'₹'+a.toFixed(0)},s);p.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow('var(--s3)','Low',rs(a,2))+tipRow('var(--s3)','vs base',rs(a-B,2))));p.addEventListener('mouseleave',hideTip)}
      if(b>B){const p=el('path',{d:hbar(yb,bh,X(B),X(b)),class:'bar',style:'fill:var(--s2)'},s);el('text',{x:X(b)+6,y:y+rowH/2+4,class:'val',text:'₹'+b.toFixed(0)},s);p.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow('var(--s2)','High',rs(b,2))+tipRow('var(--s2)','vs base','+'+rs(b-B,2))));p.addEventListener('mouseleave',hideTip)}});
-   el('line',{x1:X(B),x2:X(B),y1:m.t-6,y2:h-m.b,class:'axis'},s);el('text',{x:X(B)+4,y:m.t-8,class:'reflabel',text:'Base ₹84.15'},s);
+   el('line',{x1:X(B),x2:X(B),y1:m.t-6,y2:h-m.b,class:'axis'},s);el('text',{x:X(B)+4,y:m.t-8,class:'reflabel',text:'Base ₹80.62'},s);
    }
 
   /* weight robustness */
-  {const bw=[0,.1,.2,.3,.4,.5,.6];const fv=bw.map(b=>.2*127.82+(.8-b)*84.15+b*38.48);
+  {const bw=[0,.1,.2,.3,.4,.5,.6];const fv=bw.map(b=>.2*122.77+(.8-b)*80.62+b*36.74);
    lineChart('c-weights',{labels:bw.map(b=>'Bear '+Math.round(b*100)+'%'),series:[{name:'FV',color:'var(--s1)',values:fv}],fmt:v=>'₹'+v,tfmt:v=>rs(v,2),yMin:60,yMax:100,w:520,h:260,showLegend:false,
      refs:[{y:96.24,label:'BUY ₹96'},{y:71.14,label:'SELL ₹71'},{y:PRICE,label:'Price'}]});}
 

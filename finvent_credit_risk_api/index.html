@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDFC FIRST Bank · Growth vs Risk · FINVENT 2027 Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#efefed;--card:#ffffff;--ink:#141414;--ink2:#4a4a4a;--ink3:#8c8c8c;--line:#d9d9d5;--grid:#ebebe8;
+  --tealA:#ab0202;--tealB:#b69d9d;--teal:#8f3438;--tealDeep:#6f2028;
+  --s1:#1a1a1a;--s2:#985057;--s3:#a5a5a5;--s4:#74252d;--s5:#c58f91;--s6:#5f5f5f;--s7:#cfcfcb;--s8:#7a7a7a;
+  --good:#765457;--warn:#8a6d1f;--crit:#a3402f;--mid:#f1f1ef;--divA:#ab0202;--divB:#2a2a2a;
+  --accent:#141414;--accentSoft:#141414;--chip:#f3f3f1;
+  --bull:#985057;--base:#1a1a1a;--bear:#a5a5a5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:14px/1.5 "Poppins","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.brand .mark{width:26px;height:26px;border-radius:7px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{text-decoration:none;color:var(--ink2);font-size:13px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:var(--chip);color:var(--ink)}
+.toggle{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+
+/* hero */
+header.hero{padding:44px 0 26px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+h1{font-size:44px;line-height:1.05;letter-spacing:-.02em;margin:10px 0 12px;font-weight:600}
+.lede{max-width:760px;color:var(--ink2);font-size:16px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:var(--chip);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--ink2)}
+
+/* grid & cards */
+section{padding:30px 0 10px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:14px;border-top:1px solid var(--line);padding-top:22px}
+.sec-head h2{font-size:26px;margin:0;font-weight:600;letter-spacing:-.01em}
+.sec-head p{margin:0;color:var(--ink2);max-width:560px;font-size:13.5px;text-align:right}
+.sec-num{color:var(--ink3);font-size:13px;margin-right:10px;font-family:"Poppins",system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;min-width:0}
+.card h3{margin:0;font-size:14.5px;font-weight:620;letter-spacing:-.005em}
+.card .sub{margin:3px 0 12px;color:var(--ink3);font-size:12.5px}
+.card .note{margin:10px 0 0;color:var(--ink2);font-size:12.5px;border-top:1px dashed var(--line);padding-top:9px}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+@media(max-width:1000px){.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}h1{font-size:34px}.sec-head{flex-direction:column}.sec-head p{text-align:left}}
+
+/* verdict */
+.verdict{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:28px;align-items:center}
+@media(max-width:1000px){.verdict{grid-template-columns:1fr}}
+.fv-label{font-size:12.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.fv{font-size:68px;line-height:1;font-weight:600;letter-spacing:-.03em;margin:8px 0 6px}
+.fv small{font-size:24px;color:var(--ink3);font-weight:500;margin-right:4px}
+.fv-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--ink2)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;letter-spacing:.06em;padding:5px 12px;border-radius:999px;background:var(--accentSoft);color:var(--accent)}
+.delta-neg{color:var(--crit);font-weight:600}.delta-pos{color:var(--good);font-weight:600}
+
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:16px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--ink3)}
+.kpi .v{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:4px 0 2px}
+.kpi .d{font-size:12px;color:var(--ink2)}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:"Poppins","Segoe UI",system-ui,sans-serif}
+.grid-l{stroke:var(--grid);stroke-width:1}
+.axis{stroke:var(--ink3);stroke-width:1}
+.tick{fill:var(--ink3);font-size:11px}
+.lab{fill:var(--ink2);font-size:12px}
+.val{fill:var(--ink);font-size:11.5px;font-weight:550}
+.ref{stroke:var(--ink);stroke-width:1.25;stroke-dasharray:4 4;opacity:.75}
+.reflabel{fill:var(--ink);font-size:11px;font-weight:600}
+.line{fill:none;stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
+.dash{stroke-dasharray:5 5}
+.dlabel{font-size:11.5px;font-weight:600;fill:var(--ink)}
+.cross{stroke:var(--ink3);stroke-width:1}
+.hdot{stroke:var(--card);stroke-width:2}
+.bar{transition:opacity .15s}
+.bar:hover{opacity:.82}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 8px;font-size:12px;color:var(--ink2)}
+.legend i,.tr i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .ln{width:16px;height:0;border-top:2px dashed var(--ink);border-radius:0;vertical-align:3px;background:none}
+
+#tip{position:fixed;pointer-events:none;z-index:50;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12px;box-shadow:0 8px 28px rgba(0,0,0,.14);opacity:0;transition:opacity .1s;min-width:150px;max-width:280px}
+#tip b{display:block;margin-bottom:4px;font-size:12.5px}
+#tip .tr{display:flex;align-items:center;gap:4px;color:var(--ink2);margin-top:2px}
+#tip .tr span{margin-left:auto;color:var(--ink);font-weight:600;padding-left:12px}
+
+.tabs{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px;gap:2px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;padding:5px 11px;border-radius:8px;cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1);font-weight:600}
+
+table.t{width:100%;border-collapse:collapse;font-size:12.5px}
+table.t th{text-align:right;color:var(--ink3);font-weight:550;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left;color:var(--ink2);white-space:normal}
+table.t tr.em td{font-weight:650;color:var(--ink)}
+table.t tr.em td:first-child{color:var(--ink)}
+.pos{color:var(--good)}.neg{color:var(--crit)}
+
+table.hm{width:100%;border-collapse:separate;border-spacing:3px;font-size:12.5px}
+table.hm th{color:var(--ink3);font-weight:550;padding:4px;font-size:11.5px}
+table.hm td{text-align:center;padding:10px 4px;border-radius:7px;font-weight:600;cursor:default}
+table.hm td.base{outline:2px solid var(--ink);outline-offset:-2px}
+.hm-key{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink3);margin-top:8px}
+.hm-key .bar{height:8px;flex:1;border-radius:4px}
+
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini div{background:var(--chip);border-radius:10px;padding:10px 12px}
+.mini .k{font-size:11.5px;color:var(--ink3)}
+.mini .v{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.mini .d{font-size:11.5px;color:var(--ink2)}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 50px;color:var(--ink2);font-size:12.5px}
+footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media(max-width:1000px){footer .cols{grid-template-columns:1fr}}
+footer h4{margin:0 0 6px;color:var(--ink);font-size:13px}
+footer p{margin:0 0 6px}
+.disc{margin-top:18px;color:var(--ink3);font-size:12px}
+
+/* ===== deck theme ===== */
+body{font-size:13.5px}
+.serif,h1,.sec-head h2{font-family:"Poppins","Segoe UI",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
+.band{border-image:linear-gradient(180deg,var(--tealA) 0%,var(--tealB) 100%) fill 0//0 100vmax;color:#fff}
+.band .sec-head{border-top-color:rgba(255,255,255,.35)}
+.band .sec-head h2,.band .sec-head p,.band .sec-num{color:#fff}
+.band .sec-head p{opacity:.92}
+.card,.kpi{border-radius:4px;border:0;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.band .card,.band .kpi{box-shadow:0 10px 30px rgba(20,60,66,.12);color:var(--ink)}
+.card h3{font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.01em}
+.sec-head{border-top:0;padding-top:8px;align-items:flex-end}
+.sec-head h2{font-size:58px}
+.sec-num{font-weight:600;letter-spacing:0;font-size:12px;vertical-align:top;margin-right:12px;text-transform:none}
+section{padding:46px 0 46px}
+.top{background:rgba(239,239,237,.9)}
+.brand{font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
+.brand .mark{background:var(--ink);border-radius:999px}
+nav{gap:6px}
+nav a{border:1px solid var(--ink3);border-radius:999px;padding:3px 12px;font-size:11.5px;color:var(--ink)}
+nav a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+header.hero{position:relative;padding:28px 0 56px;overflow:hidden}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;margin-bottom:34px}
+.pills div{display:flex;gap:6px;flex-wrap:wrap}
+.pills span{border:1px solid rgba(255,255,255,.75);border-radius:999px;padding:2px 14px;font-size:11px;color:#fff;white-space:nowrap}
+.hero h1{font-size:clamp(46px,8.4vw,112px);margin:0 0 22px;color:#f4f6f6}
+.hero .lede{color:rgba(255,255,255,.92);max-width:620px;font-size:14px}
+.hero .yr{font-family:"Poppins",sans-serif;font-weight:800;font-size:34px;margin-top:34px;letter-spacing:-.03em}
+.hero .yr+p{margin:2px 0 0;font-size:12px;max-width:360px;color:rgba(255,255,255,.85)}
+.hero svg.skyline{position:absolute;right:-20px;bottom:0;width:min(58%,720px);height:auto;fill:#151515}
+.fv{font-family:"Poppins",sans-serif;font-weight:800;letter-spacing:-.05em}
+.badge{background:#141414;color:#fff;border-radius:999px}
+.tabs{background:transparent;border:1px solid var(--line);border-radius:999px}
+.tabs button{border-radius:999px}
+.tabs button.on{background:var(--ink);color:#fff;box-shadow:none}
+.mini div{border-radius:4px}
+.kpi .v{font-weight:700}
+footer{background:#141414;color:#bdbdbd;border:0;margin:0}
+footer h4{color:#fff;text-transform:uppercase;font-weight:800;letter-spacing:-.01em}
+.disc{color:#8a8a8a}
+@media(max-width:1000px){.sec-head h2{font-size:40px}.hero svg.skyline{width:90%;opacity:.35}}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+
+
+/* AI Credit Risk dashboard section */
+/* Native AI Credit Risk form */
+.risk-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.risk-input-group{background:#faf9f7;border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;align-content:start;gap:11px}
+.risk-input-group h4{margin:0 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
+.risk-input-group label{display:grid;gap:5px;font-size:11px;color:var(--ink2);font-weight:600}
+.risk-input-group input,.risk-input-group select{width:100%;min-width:0;border:1px solid #d6d3ce;border-radius:7px;background:#fff;padding:9px 10px;font:12px inherit;color:var(--ink);outline-color:var(--teal)}
+.risk-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.risk-actions button{border:0;border-radius:8px;background:var(--tealDeep);color:#fff;padding:12px 18px;font:600 13px inherit;cursor:pointer}
+.risk-actions button:disabled{opacity:.6;cursor:wait}
+#risk-status{font-size:12px;color:var(--ink2)}
+.risk-results{margin-top:22px;padding:22px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.risk-result-head{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.risk-result-head h3{margin:3px 0;font-size:24px}
+.risk-result-head p,.risk-threshold-note,.shap-note,.risk-api-notice{font-size:12px;color:var(--ink2)}
+.risk-probability{font-size:42px;font-weight:700;color:var(--tealDeep);white-space:nowrap}
+.risk-probability small{font-size:20px}
+.risk-meter,.shap-track{height:9px;background:#eeeae6;border-radius:99px;overflow:hidden}
+.risk-meter{margin-top:16px}
+.risk-meter span{display:block;height:100%;background:var(--teal);border-radius:99px}
+.risk-results h4{margin:22px 0 4px;font-size:14px}
+.shap-note{margin:0 0 14px;line-height:1.6}
+.shap-row{margin:11px 0}
+.shap-label{display:flex;justify-content:space-between;gap:12px;font-size:11px;margin-bottom:5px}
+.shap-label span{overflow-wrap:anywhere}
+.shap-label b{font-variant-numeric:tabular-nums}
+.shap-track span{display:block;height:100%;border-radius:99px}
+.shap-positive{background:#a34b50}.shap-negative{background:#8b9b91}
+.risk-api-notice{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);line-height:1.6}
+@media(max-width:900px){.risk-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.risk-form-grid{grid-template-columns:1fr}.risk-result-head{align-items:flex-start}.risk-probability{font-size:34px}}
+
+.ai-nav{border:1px solid var(--teal)!important;color:var(--teal)!important;font-weight:600}
+.ai-nav:hover{background:var(--teal)!important;color:#fff!important}
+.ai-intro{max-width:850px;color:var(--ink2);margin:0 0 22px}
+.ai-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 8px 28px rgba(20,20,20,.04)}
+.ai-panel-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ai-icon{width:42px;height:42px;border-radius:12px;background:#f4e9e9;color:var(--teal);display:grid;place-items:center;font-size:21px;font-weight:700}
+.ai-panel h3{margin:0;font-size:18px}
+.ai-kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.ai-status{display:flex;align-items:flex-start;gap:10px;background:#f6f5f2;border:1px solid var(--line);border-radius:12px;padding:15px 16px;color:var(--ink2)}
+.ai-status-dot{width:9px;height:9px;border-radius:50%;background:#b08b3c;margin-top:6px;flex:0 0 auto}
+.ai-status p{margin:0}
+.ai-embed{width:100%;min-height:780px;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}
+.ai-disclaimer{font-size:12px;color:var(--ink3);margin:16px 0 0;line-height:1.7}
+.ai-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.ai-step{background:var(--chip);border-radius:10px;padding:14px}
+.ai-step b{display:block;font-size:12px;margin-bottom:4px}
+.ai-step span{font-size:12px;color:var(--ink2)}
+@media(max-width:700px){.ai-steps{grid-template-columns:1fr}.ai-embed{min-height:950px}.ai-panel{padding:16px}}
+
+</style>
+</head>
+<body>
+<div id="tip"></div>
+
+<div class="top"><div class="wrap">
+  <div class="brand"><span class="mark">IF</span>IDFC FIRST · Growth vs Risk</div>
+  <nav>
+    <a href="#verdict">Verdict</a>
+    <a href="#ai-risk" class="ai-nav">AI Credit Risk</a><a href="#valuation">Valuation</a><a href="#projections">Projections</a>
+    <a href="#loans">Loan book</a><a href="#quality">Asset quality</a><a href="#earnings">Earnings & capital</a>
+    <a href="#stress">Stress</a><a href="#sensitivity">Sensitivity</a><a href="#peers">Peers</a>
+  </nav>
+</div></div>
+
+<header class="hero band"><div class="wrap">
+  <div class="pills"><div><span>Verdict</span><span>Valuation</span><span>Risk</span><span>Capital</span><span>Growth</span></div>
+    <div><span>FINVENT 2027 · Round 2</span><span>Shaastra 2027, IIT Madras</span><span>Price as of 08-Dec-2026</span></div></div>
+  <h1>IDFC First Bank<br>Growth vs Risk</h1>
+  <p class="lede">A residual-income valuation across bull, base and bear cases, with credit-cost stress tests, growth-path analysis and peer benchmarks. All figures in ₹ crore unless stated; FY ends 31 March.</p>
+  <div class="yr">FY27</div>
+  <p>Data: Q2 FY27 investor presentation (24-Oct-2026). Model base date 31-Mar-2026.</p>
+  <svg class="skyline" viewBox="0 0 720 230" aria-hidden="true"><path d="M0 230V196h720v34zM150 196V40h8v156zM176 196V40h8v156zM146 40h42v8h-42zM150 70h34v4h-34zM150 110h34v4h-34zM470 196V20h8v176zM496 196V20h8v176zM466 20h42v8h-42zM470 60h34v4h-34zM470 105h34v4h-34zM0 178h720v10H0zM154 44Q100 140 0 176h6Q100 146 154 52zM180 44Q300 150 470 52v-8Q300 140 180 52zM474 24Q400 120 300 176h8Q404 126 474 32zM500 24Q600 140 720 172v-8Q604 132 500 32zM40 188h10v42H40zM110 188h10v42h-10zM240 188h10v42h-10zM330 188h10v42h-10zM400 188h10v42h-10zM560 188h10v42h-10zM640 188h10v42h-10z"/></svg>
+</div></header>
+
+<div class="wrap">
+
+<!-- 01 VERDICT -->
+<section id="verdict" style="padding-top:34px">
+  <div class="card" style="padding:26px 28px">
+    <div class="verdict">
+      <div>
+        <div class="fv-label">Probability-weighted fair value</div>
+        <div class="fv serif"><small>₹</small>75.89</div>
+        <div class="fv-row">
+          <span>vs ₹83.69 price</span><span class="delta-neg">−9.32%</span>
+          <span class="badge">● HOLD</span>
+        </div>
+        <p style="color:var(--ink2);font-size:13px;margin:14px 0 0">The Excel model assigns a HOLD recommendation at the ₹83.69 reference price. Its stated action thresholds are BUY below ₹66 and SELL above ₹89.</p>
+      </div>
+      <div>
+        <div style="font-size:12.5px;color:var(--ink3);margin-bottom:2px">Where price and value sit (₹ per share)</div>
+        <div id="c-band"></div>
+      </div>
+    </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<!-- AI CREDIT RISK -->
+<section id="ai-risk" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="serif"><span class="sec-num">AI</span>AI credit risk engine</h2>
+      <p>Borrower-level risk assessment with model transparency. This is a supplementary research feature within the FINVENT dashboard; it does not drive the bank-level valuation or investment recommendation.</p>
+    </div>
+    <p class="ai-intro">Explore how a machine-learning model evaluates an individual loan profile and which inputs influence its prediction. The model is trained on historical LendingClub data, not IDFC FIRST Bank borrower data.</p>
+    <div class="ai-panel">
+      <div class="ai-panel-head">
+        <div class="ai-icon" aria-hidden="true">AI</div>
+        <div><div class="ai-kicker">Interactive research tool</div><h3>Borrower credit risk assessment</h3></div>
+      </div>
+      <div id="ai-risk-app-slot">
+        <form id="credit-risk-form" class="risk-form">
+          <div class="risk-form-grid">
+            <div class="risk-input-group">
+              <h4>Loan information</h4>
+              <label>Loan amount (USD)<input name="loan_amnt" type="number" min="1" step="100" value="10000" required></label>
+              <label>Loan term<select name="term"><option value=" 36 months" selected>36 months</option><option value=" 60 months">60 months</option></select></label>
+              <label>Interest rate (%)<input name="int_rate" type="number" min="0.01" max="100" step="0.01" value="13.5" required></label>
+              <label>Monthly instalment (USD)<input name="installment" type="number" min="1" step="1" value="300" required></label>
+              <label>Loan grade<select name="grade"><option>A</option><option>B</option><option selected>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
+              <label>Loan sub-grade<select name="sub_grade" id="sub_grade"></select></label>
+              <label>Loan purpose<select name="purpose"><option>debt_consolidation</option><option>credit_card</option><option>home_improvement</option><option>major_purchase</option><option>small_business</option><option>car</option><option>medical</option><option>moving</option><option>vacation</option><option>house</option><option>other</option><option>wedding</option><option>renewable_energy</option></select></label>
+            </div>
+            <div class="risk-input-group">
+              <h4>Borrower profile</h4>
+              <label>Employment length<select name="emp_length"><option>&lt; 1 year</option><option selected>1 year</option><option>2 years</option><option>3 years</option><option>4 years</option><option>5 years</option><option>6 years</option><option>7 years</option><option>8 years</option><option>9 years</option><option>10+ years</option></select></label>
+              <label>Home ownership<select name="home_ownership"><option>RENT</option><option>OWN</option><option selected>MORTGAGE</option><option>OTHER</option></select></label>
+              <label>Annual income (USD)<input name="annual_inc" type="number" min="1" value="50000" required></label>
+              <label>Verification status<select name="verification_status"><option>Verified</option><option selected>Source Verified</option><option>Not Verified</option></select></label>
+              <label>Debt-to-income ratio (%)<input name="dti" type="number" min="0" max="500" step="0.1" value="20" required></label>
+              <label>Delinquencies (last 2 years)<input name="delinq_2yrs" type="number" min="0" step="1" value="0" required></label>
+              <label>FICO range low<input name="fico_range_low" type="number" min="300" max="850" value="700" required></label>
+              <label>FICO range high<input name="fico_range_high" type="number" min="300" max="850" value="704" required></label>
+            </div>
+            <div class="risk-input-group">
+              <h4>Credit history</h4>
+              <label>Credit inquiries (last 6 months)<input name="inq_last_6mths" type="number" min="0" value="1" required></label>
+              <label>Open accounts<input name="open_acc" type="number" min="0" value="10" required></label>
+              <label>Public records<input name="pub_rec" type="number" min="0" value="0" required></label>
+              <label>Revolving balance (USD)<input name="revol_bal" type="number" min="0" value="5000" required></label>
+              <label>Revolving utilisation (%)<input name="revol_util" type="number" min="0" max="100" step="0.1" value="35" required></label>
+              <label>Total accounts<input name="total_acc" type="number" min="0" value="20" required></label>
+            </div>
+          </div>
+          <div class="risk-actions"><button type="submit" id="risk-submit">Assess credit risk <span aria-hidden="true">→</span></button><span id="risk-status" role="status">Enter a sample borrower profile to run the model.</span></div>
+        </form>
+        <div id="risk-results" class="risk-results" hidden aria-live="polite"></div>
+      </div>
+      <p class="ai-disclaimer"><b>Important limitation:</b> This is a LendingClub-based academic research prototype. It has not been trained on or validated with IDFC FIRST Bank data and must not be used for real lending, underwriting, or borrower decisions. Its output is illustrative and separate from the bank-level financial analysis elsewhere in this dashboard.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- 02 VALUATION -->
+<section id="valuation">
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">02</span>Valuation</h2><p>Three residual-income scenarios, weighted 20 / 50 / 30. The bear case gets extra weight because of RBI rate hikes, a 10-year G-sec near 7.4% and an unsecured book of about 23%.</p></div>
+  <div class="grid">
+    <div class="card s5"><h3>Value per share by scenario</h3><p class="sub">₹ per share · dashed line = reference price ₹83.69</p><div id="c-scen"></div>
+      <p class="note">Bull-to-bear valuation range: <b>₹36.74–₹122.77</b>. Credit cost, not growth, explains most of that spread.</p></div>
+    <div class="card s7"><h3>Valuation range across methods</h3><p class="sub">Low to high, ₹ per share · dot = midpoint</p><div id="c-ff"></div></div>
+    <div class="card s6"><h3>Base-case value bridge</h3><p class="sub">₹ crore · equity value then divided by 862.28 cr shares = ₹80.62 per share</p><div id="c-bridge"></div>
+      <p class="note">About <b>85.9%</b> of the present value of forecast and terminal residual income comes from the terminal period. Annual residual income is negative through FY29E and turns positive in FY30E; cost of equity is 13.565%.</p></div>
+    <div class="card s6"><h3>Scenario summary</h3><p class="sub">Outputs from the Valuation sheet</p>
+      <table class="t" id="t-scen"></table>
+      <div class="mini" style="margin-top:14px">
+        <div><div class="k">P/E on FY27E / FY28E EPS</div><div class="v">16.7x / 13.5x</div><div class="d">EPS ₹5.02 → ₹6.20</div></div>
+        <div><div class="k">Price / book, Sep-26</div><div class="v">1.46x</div><div class="d">BVPS ₹57.34</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PROJECTIONS -->
+</div><section id="projections" class="band"><div class="wrap">
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">03</span>Projections</h2><p>A DuPont model on average assets drives the projections. Equity rolls forward, and the bank raises capital through a QIP at 1.4x book whenever CET1 falls below the 12.5% floor.</p></div>
+  <div class="grid">
+    <div class="card s8"><h3>Scenario paths</h3><p class="sub" id="proj-sub"></p>
+      <div class="tabs" id="proj-tabs"></div><div id="c-proj"></div></div>
+    <div class="card s4"><h3>Base-case build</h3><p class="sub">FY27E to FY31E</p><table class="t" id="t-build"></table></div>
+    <div class="card s6"><h3>Equity raised to hold the CET1 floor</h3><p class="sub">QIP, ₹ crore per year</p><div id="c-qip"></div>
+      <p class="note">The base case needs <b>₹14,752 cr</b> of fresh equity over FY28–32E, which dilutes the share count by about 18%. Growth uses up capital faster than the bank generates it.</p></div>
+    <div class="card s6"><h3>ROA tree: today vs FY31E base case</h3><p class="sub">% of average total assets</p><div id="c-roa"></div>
+      <p class="note">On incremental business the cost-to-income is already about 55% and ROA 1.84%. The base case assumes opex/assets falls <b>85 bp</b> by FY31E.</p></div>
+  </div>
+</div></section><div class="wrap">
+<!-- 04 LOANS -->
+<section id="loans">
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">04</span>Loan book</h2><p>Loans grew 30.1% YoY to Sep-26, but 31% of the increase was FCNR(B)-backed. Excluding FCNR(B), 62% of the increase came from wholesale and unsecured lending.</p></div>
+  <div class="grid">
+    <div class="card s5"><h3>Loan assets</h3><p class="sub">₹ crore · YoY growth labelled · Mar-22 back-solved</p><div id="c-book"></div>
+      <p class="note">CAGR Mar-23 → Sep-26: <b>24.6%</b>.</p></div>
+    <div class="card s7"><h3>Book by segment, Sep-26</h3><p class="sub">₹ crore · YoY growth · share of book</p><div id="c-seg"></div></div>
+    <div class="card s7"><h3>Mix by risk bucket</h3><p class="sub">Share of loan assets</p><div id="c-mix"></div>
+      <p class="note">Since Dec-18, wholesale has fallen from 65% of the book to 20%. Unsecured has grown from 9% to 23%.</p></div>
+    <div class="card s5"><h3>Who drove the YoY increase?</h3><p class="sub">Share of the ₹80,332 cr YoY increase</p><div id="c-inc"></div></div>
+  </div>
+</section>
+
+<!-- 05 QUALITY -->
+</div><section id="quality" class="band"><div class="wrap">
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">05</span>Asset quality</h2><p>Credit cost peaked in FY25 with the microfinance shock and has improved for six quarters in a row. GNPA is at a multi-year low of 1.32%.</p></div>
+  <div class="grid">
+    <div class="card s4"><h3>GNPA and NNPA</h3><p class="sub">% of loans</p><div id="c-npa"></div></div>
+    <div class="card s4"><h3>Credit cost by quarter</h3><p class="sub">Annualised</p><div id="c-cc"></div></div>
+    <div class="card s4"><h3>Yield is not profit</h3><p class="sub">NIM, credit cost and risk-adjusted NIM</p><div id="c-nim"></div></div>
+    <div class="card s7"><h3>NPA movement</h3><p class="sub">₹ crore per quarter · how GNPA reached ₹4,467 cr</p><div id="c-flow"></div>
+      <p class="note">Over the last four quarters, gross slippages were 2.44% of average loans and write-offs 1.77%. Much of the drop in GNPA comes from write-offs, not lower stress.</p></div>
+    <div class="card s5"><h3>GNPA by product</h3><p class="sub">Sep-25 → Sep-26</p><div id="c-prod"></div></div>
+  </div>
+</div></section><div class="wrap">
+<!-- 06 EARNINGS & CAPITAL -->
+<section id="earnings">
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">06</span>Earnings & capital</h2><p>H1 FY27 PAT rose 2.6x as provisions fell. The CET1 ratio fell 176 bp in a year because RWAs grew 3.6 times faster than net worth.</p></div>
+  <div class="grid">
+    <div class="card s6"><h3>Income statement</h3><p class="sub">₹ crore · H1 FY26 vs H1 FY27</p><table class="t" id="t-pl"></table></div>
+    <div class="card s3"><h3>CET1 ratio</h3><p class="sub">Dashed = 12.5% team floor</p><div id="c-cet1"></div></div>
+    <div class="card s3"><h3>Capital burn</h3><p class="sub">Sep-26 vs Sep-25</p>
+      <div class="mini" style="grid-template-columns:1fr">
+        <div><div class="k">RWA growth</div><div class="v">+22.9%</div><div class="d">₹3.03 → ₹3.73 lakh cr</div></div>
+        <div><div class="k">Net worth growth</div><div class="v">+6.4%</div><div class="d">₹46,490 → ₹49,445 cr</div></div>
+        <div><div class="k">CET1 headroom above floor</div><div class="v">₹1,837 cr</div><div class="d">Internal generation 8.3% a year</div></div>
+      </div></div>
+    <div class="card s12"><h3>Historical ROE and BVPS growth</h3><p class="sub">FY23–H1 FY27 · ROE on average net worth</p><div id="c-roe"></div></div>
+  </div>
+</section>
+
+<!-- 07 STRESS -->
+</div><section id="stress" class="band"><div class="wrap">
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">07</span>Stress tests</h2><p>Hypothetical shocks applied to the base case. The workbook tests three cyclical shocks over FY28–29 and three structural shocks across all forecast years. A structural +25 bp asset-cost shock reduces value by about 37%.</p></div>
+  <div class="grid">
+    <div class="card s7"><h3>Value per share under hypothetical shocks</h3><p class="sub">₹ per share · shock as % of average assets (≈ % of loans)</p><div id="c-stress"></div></div>
+    <div class="card s5"><h3>How much growth should investors pay for?</h3><p class="sub">Base economics re-run at different loan CAGRs, FY27–31E</p><div id="c-paths"></div>
+      <table class="t" id="t-paths" style="margin-top:8px"></table>
+      <p class="note">The guided ~20% path gives the highest value. The 24.6% accelerate path needs about ₹61,386 cr of equity and produces a lower value than the guided ~19.8% base path.</p></div>
+  </div>
+</div></section><div class="wrap">
+<!-- 08 SENSITIVITY -->
+<section id="sensitivity">
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">08</span>Sensitivity</h2><p>Each cell is a full re-run of the base case. Teal cells are above the price and charcoal cells below it. The base case is ₹80.62; its 1.565% long-run credit-cost assumption lies between the 1.4% and 1.6% columns. In the credit-cost grid the base case, 1.56% of loans, falls between the 1.4% and 1.6% columns.</p></div>
+  <div class="grid">
+    <div class="card s7"><h3>Cost of equity × long-run credit cost</h3><p class="sub">₹ per share · credit cost FY28E+ as % of loans</p><div id="hm1"></div>
+      <p class="note">At a 13.565% cost of equity, the price holds only if long-run credit cost stays at or below about <b>1.6% of loans</b>. The bank's own FY21–26 average was 2.0%.</p></div>
+    <div class="card s5"><h3>Cost of equity × terminal growth</h3><p class="sub">₹ per share</p><div id="hm2"></div></div>
+  </div>
+</section>
+
+<!-- 09 PEERS -->
+</div><section id="peers" class="band"><div class="wrap">
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">09</span>Peer benchmark</h2><p>Across Bank Nifty peers, P/B regressed on TTM ROE gives R² = 0.609. At its current 6.1% ROE IDFC FIRST trades above the fitted line. At the FY27E ROE of 9.1% it trades below it.</p></div>
+  <div class="grid">
+    <div class="card s7"><h3>P/B vs ROE</h3><p class="sub">TTM, Dec-2026 · line: P/B = −0.0109 + 0.2042 × ROE (pp)</p><div id="c-peer"></div></div>
+    <div class="card s5"><h3>Peer table</h3><p class="sub">Implied Ke = g + (ROE − g) ÷ P/B</p><table class="t" id="t-peer"></table></div>
+  </div>
+</div></section>
+
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h4>Method</h4><p>PAT = (NII + fees − opex − credit cost) × average assets × (1 − tax). Equity rolls forward with PAT less dividends. If CET1 falls below the floor, the bank raises equity through a QIP at 1.4x book.</p></div>
+    <div><h4>Key inputs</h4><p>Ke 13.565% = 7.35% risk-free + 1.13 β × 5.5% ERP. Terminal RI growth 7% (bear case 6.5%). Tax 25.2%, payout 5%, CET1 floor 12.5%.</p></div>
+    <div><h4>Sources</h4><p>IDFC FIRST Bank Q2 FY27 investor presentation and results (24-Oct-2026), annual disclosures FY23–FY26, NSE (08-Dec-2026), InvestSights Bank Nifty list, Trading Economics, RBI.</p></div>
+  </div>
+  <p class="disc">Historical figures are reported data. All projections, stresses and sensitivities are team estimates prepared for an academic case competition and are not investment advice.</p>
+</div></footer>
+
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
+
+<script>
+// Set this to the deployed FastAPI base URL. For local testing use http://127.0.0.1:7860.
+const CREDIT_RISK_API_URL = "";
+
+const riskForm = document.getElementById("credit-risk-form");
+const riskStatus = document.getElementById("risk-status");
+const riskSubmit = document.getElementById("risk-submit");
+const riskResults = document.getElementById("risk-results");
+const gradeSelect = riskForm.elements.grade;
+const subGradeSelect = document.getElementById("sub_grade");
+function refreshSubGrades() {
+  const grade = gradeSelect.value;
+  const previous = subGradeSelect.value;
+  subGradeSelect.innerHTML = "";
+  for (let i = 1; i <= 5; i++) {
+    const option = document.createElement("option");
+    option.value = `${grade}${i}`;
+    option.textContent = `${grade}${i}`;
+    subGradeSelect.appendChild(option);
+  }
+  if (previous.startsWith(grade)) subGradeSelect.value = previous;
+  else subGradeSelect.value = `${grade}3`;
+}
+gradeSelect.addEventListener("change", refreshSubGrades);
+refreshSubGrades();
+function safeText(value) { return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
+function renderRiskResults(data) {
+  const probability = Number(data.calibrated_probability) * 100;
+  const higher = data.risk_label === "Higher risk";
+  const bars = (data.top_contributors || []).map(item => {
+    const magnitude = Math.min(100, Math.abs(Number(item.value)) / (Math.max(...(data.top_contributors || []).map(x => Math.abs(Number(x.value))), 0.001)) * 100);
+    const positive = Number(item.value) > 0;
+    return `<div class="shap-row"><div class="shap-label"><span>${safeText(item.feature)}</span><b>${positive ? "+" : ""}${Number(item.value).toFixed(3)}</b></div><div class="shap-track"><span class="${positive ? "shap-positive" : "shap-negative"}" style="width:${magnitude}%"></span></div></div>`;
+  }).join("");
+  riskResults.innerHTML = `<div class="risk-result-head"><div><div class="ai-kicker">Model assessment</div><h3>${higher ? "Higher risk" : "Lower risk"}</h3><p>Calibrated default-related probability</p></div><div class="risk-probability">${probability.toFixed(1)}<small>%</small></div></div><div class="risk-meter"><span style="width:${Math.max(0,Math.min(100,probability))}%"></span></div><p class="risk-threshold-note">Classification threshold: ${Number(data.threshold * 100).toFixed(0)}% · ${higher ? "Above" : "Below"} threshold</p><h4>What influenced the model output?</h4><p class="shap-note">SHAP contributions below explain the underlying XGBoost output, not the calibrated probability. Positive values push the model output higher; negative values push it lower.</p>${bars}<p class="risk-api-notice">${safeText(data.research_notice || "Research prototype; not validated for IDFC FIRST Bank lending decisions.")}</p>`;
+  riskResults.hidden = false;
+}
+riskForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!CREDIT_RISK_API_URL) {
+    riskStatus.textContent = "The model API has not been deployed yet. Set CREDIT_RISK_API_URL after hosting the API.";
+    return;
+  }
+  const payload = Object.fromEntries(new FormData(riskForm).entries());
+  for (const [key, value] of Object.entries(payload)) {
+    const field = riskForm.elements.namedItem(key);
+    if (field && field.type === "number") payload[key] = Number(value);
+  }
+  riskSubmit.disabled = true;
+  riskSubmit.textContent = "Assessing…";
+  riskStatus.textContent = "Connecting to the model…";
+  try {
+    const response = await fetch(`${CREDIT_RISK_API_URL.replace(/\/$/, "")}/predict`, {
+      method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.detail || "The model could not process this profile.");
+    renderRiskResults(result);
+    riskStatus.textContent = "Assessment complete.";
+  } catch (error) {
+    riskStatus.textContent = error.message || "Unable to reach the model API. Please try again.";
+  } finally {
+    riskSubmit.disabled = false;
+    riskSubmit.innerHTML = 'Assess credit risk <span aria-hidden="true">→</span>';
+  }
+});
+
+const ENG = {"base":{"pat":[4328.25525,5685.80512,7762.23162,10344.23695,13500.23096,15686.08633,17991.32231,20510.10743,23381.52247,26654.93562],"roe":[0.09141,0.11048,0.12638,0.14153,0.15654,0.15545,0.15437,0.15348,0.1527,0.15202],"roa":[0.0095,0.01021,0.01167,0.01313,0.01459,0.01459,0.01459,0.01459,0.01459,0.01459],"eps":[5.01955,6.20201,8.06411,10.40794,13.3799,15.46542,17.73823,20.22158,23.05261,26.27997],"bvps":[59.68345,66.99428,75.93015,86.77463,100.00548,114.90566,131.75698,150.96748,172.86746,197.83343],"ri":[-2095.04355,-1295.26511,-569.15268,429.88964,1801.30113,1998.33842,2181.97348,2382.26187,2610.59064,2870.88544],"qip":[0,4552.88296,4295.34562,3328.76197,1836.17441,738.47546,0,0,0,0],"loans":[373234.41232,447881.29479,532978.7408,628914.91414,735830.44955,849884.16923,968867.95292,1104509.46633,1259140.79161,1435420.50244],"cet1":[0.12569,0.125,0.125,0.125,0.125,0.125,0.12573,0.12637,0.12693,0.12742]},"bull":{"pat":[4758.27858,6716.90004,9373.49587,12729.45679,16894.1017,19797.8723,22904.72085,26217.91535,29888.4235,34072.80279],"roe":[0.10049,0.12949,0.15015,0.16993,0.18952,0.18821,0.18471,0.17987,0.17513,0.17117],"roa":[0.0104,0.01191,0.0138,0.01569,0.01758,0.01758,0.01758,0.01758,0.01758,0.01758],"eps":[5.51825,7.36649,9.87545,13.14293,17.44285,20.44094,23.64871,27.06952,30.85926,35.17955],"bvps":[60.15722,68.46269,78.92208,92.03917,108.60988,128.02877,150.49505,176.21109,205.52739,238.94796],"ri":[-1586.88942,-233.99682,1008.47894,2691.43648,4948.85752,5702.00898,6288.58838,6686.01192,7018.97945,7398.56243],"qip":[0,4172.07977,3580.27882,2140.02993,0,0,0,0,0,0],"loans":[376220.28762,455226.54802,546271.85763,650063.51058,767074.94248,893642.30799,1027688.65419,1171565.06577,1335584.17498,1522565.95948],"cet1":[0.12568,0.125,0.125,0.125,0.125,0.12648,0.12929,0.13279,0.13586,0.13855]},"bear":{"pat":[3766.15008,2251.29104,4183.19879,6863.45053,9611.46546,10880.26873,12211.50161,13676.8818,15318.10762,17156.28053],"roe":[0.07954,0.0442,0.07164,0.10311,0.12666,0.12578,0.12548,0.12548,0.12548,0.12548],"roa":[0.0083,0.00417,0.00677,0.00974,0.01197,0.01197,0.01197,0.01197,0.01197,0.01197],"eps":[4.36766,2.42959,4.29387,6.83963,9.4454,10.65035,11.94668,13.3727,14.96894,16.75572],"bvps":[59.06416,63.01256,68.32358,75.61801,85.01021,95.2614,106.63234,119.36056,133.60811,149.55631],"ri":[-2579.01792,-4573.30787,-3640.8299,-2055.94218,-556.64222,-711.37403,-829.0965,-928.58808,-1040.01865,-1164.82088],"qip":[0,5319.70474,4200.31948,2798.4905,1492.5039,476.8443,77.22103,86.48755,96.86606,108.48999],"loans":[370248.53702,425785.81758,485395.83204,553351.24853,630820.42332,709672.97623,794833.73338,890213.78139,997039.43515,1116684.16737],"cet1":[0.12539,0.125,0.125,0.125,0.125,0.125,0.125,0.125,0.125,0.125]}};
+const YRS = ['FY27E','FY28E','FY29E','FY30E','FY31E','FY32E','FY33E','FY34E','FY35E','FY36E'];
+const PRICE = 83.69, KE = 0.13565;
+const C = {bull:'var(--bull)', base:'var(--base)', bear:'var(--bear)'};
+
+/* ---------- helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+const tip=document.getElementById('tip');
+const pct=(v,d=1)=>(v*100).toFixed(d)+'%';
+const rs=(v,d=1)=>(v<0?'−₹':'₹')+Math.abs(v).toFixed(d);
+const cr=v=>(v<0?'−':'')+'₹'+Math.round(Math.abs(v)).toLocaleString('en-IN');
+const bp=v=>(v>0?'+':'')+Math.round(v)+' bp';
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0}
+function el(tag,a={},p){const e=document.createElementNS(NS,tag);for(const k in a){if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k]);}if(p)p.appendChild(e);return e;}
+function host(id){const h=document.getElementById(id);h.innerHTML='';return h}
+function mk(h,w,ht){const s=el('svg',{viewBox:`0 0 ${w} ${ht}`,class:'chart'});h.appendChild(s);return s}
+function legend(h,items){const d=document.createElement('div');d.className='legend';d.innerHTML=items.map(i=>i.line?`<span><i class="ln"></i>${i.name}</span>`:`<span><i style="background:${i.color}"></i>${i.name}</span>`).join('');h.appendChild(d)}
+function local(s,e){const p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s.getScreenCTM().inverse())}
+function ticks(lo,hi,n=5){const span=hi-lo||1;const s0=span/n;const mag=10**Math.floor(Math.log10(s0));const e=s0/mag;const st=(e>=7.5?10:e>=3.5?5:e>=1.5?2:1)*mag;const a=Math.floor(lo/st+1e-9)*st,b=Math.ceil(hi/st-1e-9)*st;const t=[];for(let v=a;v<=b+st/2;v+=st)t.push(+v.toFixed(10));return t}
+function tipRow(color,name,val){return `<div class="tr"><i style="background:${color}"></i>${name}<span>${val}</span></div>`}
+// rounded data-end bar. vertical: x,w along x; base & end along y
+function vbar(x,w,y0,y1,r=4){const up=y1<y0;const hgt=Math.abs(y0-y1);r=Math.min(r,w/2,hgt);if(hgt<0.5)return `M${x},${y0}h${w}`;
+  return up?`M${x},${y0}V${y1+r}Q${x},${y1} ${x+r},${y1}H${x+w-r}Q${x+w},${y1} ${x+w},${y1+r}V${y0}Z`
+           :`M${x},${y0}V${y1-r}Q${x},${y1} ${x+r},${y1}H${x+w-r}Q${x+w},${y1} ${x+w},${y1-r}V${y0}Z`}
+function hbar(y,h,x0,x1,r=4){const right=x1>x0;const len=Math.abs(x1-x0);r=Math.min(r,h/2,len);if(len<0.5)return `M${x0},${y}v${h}`;
+  return right?`M${x0},${y}H${x1-r}Q${x1},${y} ${x1},${y+r}V${y+h-r}Q${x1},${y+h} ${x1-r},${y+h}H${x0}Z`
+              :`M${x0},${y}H${x1+r}Q${x1},${y} ${x1},${y+r}V${y+h-r}Q${x1},${y+h} ${x1+r},${y+h}H${x0}Z`}
+
+/* ---------- line chart ---------- */
+function lineChart(id,{labels,series,fmt,tfmt,refs=[],yMin,yMax,w=640,h=280,showLegend=true,endLabels=true}){
+  const H=host(id);if(showLegend)legend(H,series.map(s=>({name:s.name,color:s.color})).concat(refs.filter(r=>r.legend).map(r=>({name:r.legend,line:1}))));
+  const s=mk(H,w,h);const m={t:14,r:endLabels?60:20,b:28,l:50};
+  const all=series.flatMap(d=>d.values.filter(v=>v!=null)).concat(refs.map(r=>r.y));
+  const T=ticks(yMin??Math.min(...all),yMax??Math.max(...all),5);const lo=T[0],hi=T[T.length-1];
+  const step=(w-m.l-m.r)/Math.max(1,labels.length-1);const X=i=>m.l+i*step;const Y=v=>m.t+(hi-v)/(hi-lo)*(h-m.t-m.b);
+  T.forEach(t=>{el('line',{x1:m.l,x2:w-m.r,y1:Y(t),y2:Y(t),class:'grid-l'},s);el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end',class:'tick',text:fmt(t)},s)});
+  const every=labels.length>8&&w<500?2:1;
+  labels.forEach((l,i)=>{if(i%every===0)el('text',{x:X(i),y:h-7,'text-anchor':'middle',class:'tick',text:l},s)});
+  refs.forEach(r=>{el('line',{x1:m.l,x2:w-m.r,y1:Y(r.y),y2:Y(r.y),class:'ref'},s);if(r.label)el('text',{x:w-m.r+6,y:Y(r.y)+4,class:'reflabel',text:r.label},s)});
+  const ends=[];
+  series.forEach(sr=>{const pts=sr.values.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);
+    el('path',{d:'M'+pts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join('L'),class:'line'+(sr.dash?' dash':''),style:`stroke:${sr.color}`},s);
+    if(sr.markers)pts.forEach(p=>el('circle',{cx:p[0],cy:p[1],r:4,class:'hdot',style:`fill:${sr.color}`},s));
+    if(endLabels){const lp=pts[pts.length-1];ends.push({x:lp[0]+8,y:lp[1]+4,t:sr.name})}});
+  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<13)ends[i].y=ends[i-1].y+13;
+  ends.forEach(e=>el('text',{x:e.x,y:e.y,class:'dlabel',text:e.t},s));
+  const cross=el('line',{y1:m.t,y2:h-m.b,class:'cross',style:'opacity:0'},s);
+  const dots=series.map(sr=>el('circle',{r:5,class:'hdot',style:`fill:${sr.color};opacity:0`},s));
+  const ov=el('rect',{x:m.l-step/2,y:0,width:w-m.l-m.r+step,height:h-m.b,fill:'transparent'},s);
+  ov.addEventListener('mousemove',e=>{const p=local(s,e);let i=Math.round((p.x-m.l)/step);i=Math.max(0,Math.min(labels.length-1,i));
+    cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.style.opacity=1;
+    series.forEach((sr,k)=>{const v=sr.values[i];if(v==null){dots[k].style.opacity=0;return}dots[k].setAttribute('cx',X(i));dots[k].setAttribute('cy',Y(v));dots[k].style.opacity=1});
+    showTip(e,`<b>${labels[i]}</b>`+series.filter(sr=>sr.values[i]!=null).map(sr=>tipRow(sr.color,sr.name,(tfmt||fmt)(sr.values[i]))).join(''))});
+  ov.addEventListener('mouseleave',()=>{cross.style.opacity=0;dots.forEach(d=>d.style.opacity=0);hideTip()});
+}
+
+/* ---------- vertical grouped bars ---------- */
+function barChart(id,{cats,series,fmt,tfmt,refs=[],w=640,h=260,valLabels=false,showLegend=true,topLabels,yMax}){
+  const H=host(id);if(showLegend&&series.length>1)legend(H,series.map(s=>({name:s.name,color:s.color})).concat(refs.filter(r=>r.legend).map(r=>({name:r.legend,line:1}))));
+  const s=mk(H,w,h);const m={t:valLabels||topLabels?22:12,r:refs.some(r=>r.label)?70:12,b:28,l:54};
+  const all=series.flatMap(d=>d.values).concat(refs.map(r=>r.y),[0]);
+  const T=ticks(Math.min(...all),yMax??Math.max(...all),5);const lo=T[0],hi=T[T.length-1];const Y=v=>m.t+(hi-v)/(hi-lo)*(h-m.t-m.b);
+  T.forEach(t=>{el('line',{x1:m.l,x2:w-m.r,y1:Y(t),y2:Y(t),class:'grid-l'},s);el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end',class:'tick',text:fmt(t)},s)});
+  const band=(w-m.l-m.r)/cats.length,inner=band*(series.length>1?0.78:0.58),gap=2,bw=(inner-gap*(series.length-1))/series.length;
+  cats.forEach((c,i)=>{const x0=m.l+i*band+(band-inner)/2;el('text',{x:m.l+i*band+band/2,y:h-8,'text-anchor':'middle',class:'tick',text:c},s);
+    series.forEach((sr,k)=>{const v=sr.values[i];if(v==null)return;const x=x0+k*(bw+gap);
+      const p=el('path',{d:vbar(x,bw,Y(0),Y(v)),class:'bar',style:`fill:${sr.color}`},s);
+      p.addEventListener('mousemove',e=>showTip(e,`<b>${c}</b>`+series.map(q=>q.values[i]==null?'':tipRow(q.color,q.name,(tfmt||fmt)(q.values[i]))).join('')));p.addEventListener('mouseleave',hideTip);
+      if(valLabels)el('text',{x:x+bw/2,y:v>=0?Y(v)-6:Y(v)+14,'text-anchor':'middle',class:'val',text:(tfmt||fmt)(v)},s)});
+    if(topLabels&&topLabels[i]){const top=Math.max(...series.map(q=>q.values[i]??0));el('text',{x:m.l+i*band+band/2,y:Y(top)-7,'text-anchor':'middle',class:'tick',text:topLabels[i]},s)}});
+  el('line',{x1:m.l,x2:w-m.r,y1:Y(0),y2:Y(0),class:'axis'},s);
+  refs.forEach(r=>{el('line',{x1:m.l,x2:w-m.r,y1:Y(r.y),y2:Y(r.y),class:'ref'},s);if(r.label)el('text',{x:w-m.r+6,y:Y(r.y)+4,class:'reflabel',text:r.label},s)});
+}
+
+/* ---------- horizontal bars (single series, supports negatives) ---------- */
+function hBar(id,{cats,values,colors,fmt,refs=[],w=640,rowH=28,lw=170,extra,extraHead,sub}){
+  const H=host(id);const ew=extra?extra[0].length*64:0;const m={t:extraHead||refs.length?22:6,r:16+ew,b:24,l:lw};const h=m.t+cats.length*rowH+m.b;const s=mk(H,w,h);
+  const all=values.concat(refs.map(r=>r.x),[0]);const T=ticks(Math.min(...all),Math.max(...all)*1.08,5);const lo=T[0],hi=T[T.length-1];
+  const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r);
+  T.forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:m.t,y2:h-m.b,class:'grid-l'},s);el('text',{x:X(t),y:h-6,'text-anchor':'middle',class:'tick',text:fmt(t)},s)});
+  if(extraHead)extraHead.forEach((t,j)=>el('text',{x:w-ew+j*64+56,y:12,'text-anchor':'end',class:'tick',text:t},s));
+  cats.forEach((c,i)=>{const y=m.t+i*rowH,bh=rowH*0.6,yb=y+(rowH-bh)/2;const v=values[i];const col=Array.isArray(colors)?colors[i]:colors;
+    el('text',{x:m.l-10,y:y+rowH/2+4,'text-anchor':'end',class:'lab',text:c},s);
+    const p=el('path',{d:hbar(yb,bh,X(0),X(v)),class:'bar',style:`fill:${col}`},s);
+    p.addEventListener('mousemove',e=>showTip(e,`<b>${c}</b>`+tipRow(col,'Value',fmt(v))+(sub?sub(i):'')));p.addEventListener('mouseleave',hideTip);
+    const neg=v<0;el('text',{x:X(v)+(neg?-6:6),y:y+rowH/2+4,'text-anchor':neg?'end':'start',class:'val',text:fmt(v)},s);
+    if(extra)extra[i].forEach((t,j)=>el('text',{x:w-ew+j*64+56,y:y+rowH/2+4,'text-anchor':'end',class:'tick',text:t,style:typeof t==='string'&&t.startsWith('−')?'fill:var(--crit)':''},s))});
+  el('line',{x1:X(0),x2:X(0),y1:m.t,y2:h-m.b,class:'axis'},s);
+  refs.forEach(r=>{el('line',{x1:X(r.x),x2:X(r.x),y1:m.t-4,y2:h-m.b,class:'ref'},s);if(r.label)el('text',{x:X(r.x)+4,y:m.t-6>8?m.t-6:h-m.b-4,class:'reflabel',text:r.label},s)});
+}
+
+/* ---------- render all ---------- */
+function render(){
+  /* KPI tiles */
+  const K=[['Reference price','₹83.69','52-week ₹58.08 – ₹89.61'],['Market cap','₹72,164 cr','862.28 cr shares'],['Cost of equity','13.565%','7.35% + 1.13β × 5.5%'],
+    ['Loan assets, Sep-26','₹3.47 lakh cr','+30.1% YoY'],['GNPA / NNPA','1.32% / 0.40%','PCR 70.1%'],['CET1, Sep-26','13.00%','−176 bp YoY']];
+  document.getElementById('kpis').innerHTML=K.map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
+
+  /* recommendation band */
+  {const H=host('c-band');const w=720,h=150,s=mk(H,w,h);const lo=30,hi=135,m={l:14,r:14};const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r);const yb=62,bh=16;
+   const zones=[[lo,66,'Accumulate','var(--teal)'],[66,89,'Hold','var(--ink3)'],[89,hi,'Reduce','var(--ink)']];
+   zones.forEach(([a,b,t,c],i)=>{el('rect',{x:X(a)+(i?1:0),y:yb,width:X(b)-X(a)-(i?1:0)-(i<2?1:0),height:bh,rx:4,style:`fill:${c};opacity:.22`},s);el('text',{x:(X(a)+X(b))/2,y:yb+bh+18,'text-anchor':'middle',class:'tick',text:t+(i==0?' < ₹66':i==1?' ₹66–89':' > ₹89')},s)});
+   el('rect',{x:X(58.08),y:yb+bh/2-2,width:X(89.61)-X(58.08),height:4,rx:2,style:'fill:var(--ink3);opacity:.55'},s);
+   el('text',{x:X(58.08),y:yb+bh+38,'text-anchor':'start',class:'tick',text:'52-week range ₹58–90'},s);
+   const marks=[[36.7433695,'Bear','var(--bear)',0],[80.6244477,'Base','var(--base)',0],[122.7703777,'Bull','var(--bull)',0],[75.8893102,'Fair value ₹75.89','var(--ink)',1],[83.69,'Price ₹83.7','var(--crit)',2]];
+   marks.forEach(([v,t,c,k])=>{const x=X(v);if(k===0){el('circle',{cx:x,cy:yb+bh/2,r:6,class:'hdot',style:`fill:${c}`},s);el('text',{x,y:yb-10,'text-anchor':'middle',class:'lab',text:`${t} ₹${v.toFixed(0)}`},s)}
+     else{const ty=k===1?20:40;el('line',{x1:x,x2:x,y1:ty+6,y2:yb+bh+2,style:`stroke:${c};stroke-width:2`},s);el('text',{x:k===1?x-6:x+6,y:ty,'text-anchor':k===1?'end':'start',class:'dlabel',text:t,style:`fill:${c}`},s)}});
+   [40,60,80,100,120].forEach(t=>el('text',{x:X(t),y:h-4,'text-anchor':'middle',class:'tick',text:'₹'+t},s));
+   // avoid overlapping base label with markers: nudge base label down
+   s.querySelectorAll('text.lab').forEach(t=>{if(t.textContent.startsWith('Base')){t.setAttribute('y',yb+bh+18+16);}});
+  }
+
+  /* scenario values */
+  hBar('c-scen',{cats:['Bull (20%)','Base (50%)','Bear (30%)','Weighted'],values:[122.7703777,80.6244477,36.7433695,75.8893102],colors:[C.bull,C.base,C.bear,'var(--ink)'],fmt:v=>'₹'+v.toFixed(v%1?1:0),w:520,rowH:40,lw:96,refs:[{x:PRICE,label:'Price'}],
+    sub:i=>[tipRow('transparent','vs price',['+46.7%','−3.7%','−56.1%','−9.3%'][i])][0]});
+
+  /* football field */
+  {const rows=[['RI scenarios (bear → bull)',36.74,122.77,80.62],['Ke 13.1–14.1% × credit cost 1.4–1.8%',52.81,104.57,80.62],['Peer P/B–ROE fit (TTM → FY27E)',71.1519,106.3816,88.7668],['Justified P/B, ROE 14–16%, g 7%',63.64,81.82,74.57],['Growth paths (13–25% CAGR)',59.63,80.62,77.24],['52-week trading range',58.08,89.61,83.69]];
+   const H=host('c-ff');const w=680,rowH=38,m={t:20,r:20,b:24,l:236},h=m.t+rows.length*rowH+m.b,s=mk(H,w,h);const lo=30,hi=135;const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r);
+   ticks(lo,hi,6).filter(t=>t>=lo&&t<=hi).forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:m.t,y2:h-m.b,class:'grid-l'},s);el('text',{x:X(t),y:h-6,'text-anchor':'middle',class:'tick',text:'₹'+t},s)});
+   rows.forEach(([n,a,b,mid],i)=>{const y=m.t+i*rowH;const col=i===5?'var(--ink3)':'var(--s1)';
+     el('text',{x:m.l-12,y:y+rowH/2+4,'text-anchor':'end',class:'lab',text:n},s);
+     const r=el('rect',{x:X(a),y:y+10,width:X(b)-X(a),height:rowH-20,rx:4,class:'bar',style:`fill:${col};opacity:${i===5?.45:.75}`},s);
+     el('circle',{cx:X(mid),cy:y+rowH/2,r:4.5,class:'hdot',style:'fill:var(--ink)'},s);
+     el('text',{x:X(a)-6,y:y+rowH/2+4,'text-anchor':'end',class:'tick',text:a.toFixed(0)},s);el('text',{x:X(b)+6,y:y+rowH/2+4,class:'tick',text:b.toFixed(0)},s);
+     r.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow(col,'Low',rs(a))+tipRow(col,'Mid',rs(mid))+tipRow(col,'High',rs(b))));r.addEventListener('mouseleave',hideTip)});
+   el('line',{x1:X(PRICE),x2:X(PRICE),y1:m.t-6,y2:h-m.b,class:'ref'},s);el('text',{x:X(PRICE)+4,y:m.t-8,class:'reflabel',text:'Price ₹83.69'},s);
+   el('line',{x1:X(75.89),x2:X(75.89),y1:m.t-6,y2:h-m.b,style:'stroke:var(--crit);stroke-width:1.25'},s);el('text',{x:X(75.89)-4,y:m.t-8,'text-anchor':'end',class:'reflabel',style:'fill:var(--crit)',text:'FV ₹75.89'},s);
+  }
+
+  /* value bridge (waterfall) */
+  {const items=[['Book value Mar-26',47352,'t'],['PV of RI FY27–36E',2298.054733,'d'],['PV of terminal RI',14025.634424,'d'],['Equity value Mar-26',63675.689157,'t'],['Roll-forward at Ke',5845.159632,'d'],['Equity value Dec-26',69520.848790,'t']];
+   const H=host('c-bridge');const w=640,h=270,m={t:24,r:10,b:40,l:56},s=mk(H,w,h);const T=ticks(0,80000,4);const hi=T[T.length-1];const Y=v=>m.t+(hi-v)/hi*(h-m.t-m.b);
+   T.forEach(t=>{el('line',{x1:m.l,x2:w-m.r,y1:Y(t),y2:Y(t),class:'grid-l'},s);el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end',class:'tick',text:(t/1000)+'k'},s)});
+   const band=(w-m.l-m.r)/items.length,bw=band*0.56;let run=0;
+   items.forEach(([n,v,k],i)=>{const x=m.l+i*band+(band-bw)/2;let a,b;if(k==='t'){a=0;b=v;run=v}else{a=run;b=run+v;run=b}
+     const col=k==='t'?'var(--s1)':'var(--s3)';const p=el('path',{d:k==='t'?vbar(x,bw,Y(0),Y(b)):`M${x},${Y(a)}H${x+bw}V${Y(b)+2}Q${x+bw},${Y(b)} ${x+bw-2},${Y(b)}H${x+2}Q${x},${Y(b)} ${x},${Y(b)+2}Z`,class:'bar',style:`fill:${col}`},s);
+     if(i<items.length-1)el('line',{x1:x+bw,x2:x+band,y1:Y(run),y2:Y(run),style:'stroke:var(--ink3);stroke-dasharray:2 2'},s);
+     el('text',{x:x+bw/2,y:Y(b)-6,'text-anchor':'middle',class:'val',text:(k==='t'?'':'+')+cr(v)},s);
+     const words=n.split(' ');const half=Math.ceil(words.length/2);[words.slice(0,half).join(' '),words.slice(half).join(' ')].forEach((ln,j)=>el('text',{x:x+bw/2,y:h-24+j*13,'text-anchor':'middle',class:'tick',text:ln},s));
+     p.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow(col,'₹ crore',cr(v))+tipRow(col,'₹ / share',rs(v/862.28,2))));p.addEventListener('mouseleave',hideTip)});
+   el('line',{x1:m.l,x2:w-m.r,y1:Y(0),y2:Y(0),class:'axis'},s);
+  }
+
+  /* scenario table */
+  document.getElementById('t-scen').innerHTML=`<tr><th>Scenario</th><th>Weight</th><th>₹ / share</th><th>vs price</th><th>FY28E ROE</th><th>FY31E ROE</th><th>QIP ₹ cr</th></tr>`+
+   [['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--bull);margin-right:6px"></i>Bull',.2,122.7703777,.4669659,.129489,.189516,9892.3885],['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--base);margin-right:6px"></i>Base',.5,80.6244477,-.0366299,.1104816,.1565362,14751.6404],['<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--bear);margin-right:6px"></i>Bear',.3,36.7433695,-.5609587,.0442038,.1266643,14656.9275]]
+   .map(r=>`<tr><td>${r[0]}</td><td>${pct(r[1],0)}</td><td>${rs(r[2],2)}</td><td class="${r[3]<0?'neg':'pos'}">${r[3]<0?'−':'+'}${pct(Math.abs(r[3]))}</td><td>${pct(r[4])}</td><td>${pct(r[5])}</td><td>${cr(r[6])}</td></tr>`).join('')+
+   `<tr class="em"><td>Weighted fair value</td><td>100%</td><td>₹75.89</td><td class="neg">−9.32%</td><td></td><td></td><td></td></tr>`;
+
+  /* projections w/ tabs */
+  const metrics={roe:['ROE (on opening equity)',pct,[{y:KE,label:'Ke 13.565%'}]],bvps:['Book value per share, ₹ (diluted)',v=>'₹'+v.toFixed(0),[]],eps:['EPS, ₹ (diluted)',v=>'₹'+v.toFixed(1),[]],
+    pat:['Profit after tax, ₹ crore',v=>(v/1000).toFixed(0)+'k',[]],ri:['Residual income = PAT − Ke × opening equity, ₹ crore',v=>(v/1000).toFixed(1)+'k',[{y:0,label:'Value-neutral'}]],cet1:['CET1 ratio',v=>pct(v,1),[{y:.125,label:'Floor 12.5%'}]]};
+  const tabsEl=document.getElementById('proj-tabs');
+  tabsEl.innerHTML=Object.keys(metrics).map(k=>`<button data-k="${k}">${{roe:'ROE',bvps:'BVPS',eps:'EPS',pat:'PAT',ri:'Residual income',cet1:'CET1'}[k]}</button>`).join('');
+  const drawProj=k=>{tabsEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const [t,f,refs]=metrics[k];document.getElementById('proj-sub').textContent=t;
+    const tf=k==='pat'||k==='ri'?cr:k==='roe'||k==='cet1'?v=>pct(v,2):f;
+    lineChart('c-proj',{labels:YRS,series:[{name:'Bull',values:ENG.bull[k],color:C.bull},{name:'Base',values:ENG.base[k],color:C.base},{name:'Bear',values:ENG.bear[k],color:C.bear}],fmt:f,tfmt:tf,refs,w:760,h:300,
+      yMin:k==='cet1'?.12:undefined,yMax:k==='cet1'?.14:undefined})};
+  tabsEl.onclick=e=>{if(e.target.dataset.k){window._pk=e.target.dataset.k;drawProj(window._pk)}};drawProj(window._pk||'roe');
+
+  /* base build table */
+  {const B=ENG.base;const rows=[['Loan growth',B.loans.map((v,i)=>[.25,.2,.19,.18,.17][i]),v=>pct(v,0)],['Loans, ₹ k cr',B.loans,v=>(v/1000).toFixed(0)],['PAT, ₹ cr',B.pat,v=>Math.round(v).toLocaleString('en-IN')],['ROA',B.roa,v=>pct(v,2)],['ROE',B.roe,v=>pct(v,1)],['EPS, ₹',B.eps,v=>v.toFixed(2)],['BVPS, ₹',B.bvps,v=>v.toFixed(1)],['QIP, ₹ cr',B.qip,v=>v?Math.round(v).toLocaleString('en-IN'):'–']];
+   document.getElementById('t-build').innerHTML=`<tr><th></th>${YRS.slice(0,5).map(y=>`<th>${y.replace('FY','')}</th>`).join('')}</tr>`+rows.map(([n,vals,f])=>`<tr${n==='ROE'?' class="em"':''}><td>${n}</td>${vals.slice(0,5).map(v=>`<td>${f(v)}</td>`).join('')}</tr>`).join('');}
+
+  /* QIP */
+  barChart('c-qip',{cats:YRS.slice(0,7).map(y=>y.replace('FY','')),series:[{name:'Bull',values:ENG.bull.qip.slice(0,7),color:C.bull},{name:'Base',values:ENG.base.qip.slice(0,7),color:C.base},{name:'Bear',values:ENG.bear.qip.slice(0,7),color:C.bear}],fmt:v=>(v/1000)+'k',tfmt:cr,w:640,h:250});
+
+  /* ROA tree */
+  barChart('c-roa',{cats:['NII','Fees & other','Opex','Credit cost','PBT','ROA'],series:[{name:'H1 FY27 reported',values:[.057,.021,.054,.011,.013,.0097],color:'var(--s1)'},{name:'H1 FY27 incremental',values:[.057,.021,.043,.011,.024,.018],color:'var(--s3)'},{name:'FY31E base case',values:[.056,.0205,.0455,.0115,.0195,.0146],color:'var(--s7)'}],fmt:v=>pct(v,0),tfmt:v=>pct(v,2),w:640,h:250});
+
+  /* loan book annual */
+  barChart('c-book',{cats:['Mar-22','Mar-23','Mar-24','Mar-25','Mar-26','Sep-26'],series:[{name:'Loan assets',values:[129099,160599,200965,241926,290278,346913],color:'var(--s1)'}],fmt:v=>(v/100000).toFixed(1)+'L',tfmt:v=>cr(v)+' cr',w:520,h:260,topLabels:['','+24.4%','+25.1%','+20.4%','+20.0%','+30.1% YoY']});
+
+  /* segments */
+  {const seg=[['Wholesale',70312,.3349,.2027],['Mortgage (HL+LAP)',64211,.0871,.1851],['Consumer',60324,.2526,.1739],['Vehicle',35464,.1725,.1022],['Rural (incl. MFI)',25248,.0725,.0728],['FCNR(B)-backed',24885,null,.0717],['Business loans',14295,-.0179,.0412],['Business banking',14381,.3153,.0415],['CV & CE',11062,.2831,.0319],['Credit card',9875,.1432,.0285],['Others (retail)',7221,.8473,.0208],['Gold loan',5850,1.1927,.0169],['Education',3783,.0612,.0109]];
+   const bucket={'Wholesale':'Wholesale','Mortgage (HL+LAP)':'Secured retail','Consumer':'Unsecured','Vehicle':'Secured retail','Rural (incl. MFI)':'Rural','FCNR(B)-backed':'FCNR(B)','Business loans':'MSME','Business banking':'MSME','CV & CE':'MSME','Credit card':'Unsecured','Others (retail)':'Unsecured','Gold loan':'Secured retail','Education':'Unsecured'};
+   hBar('c-seg',{cats:seg.map(r=>r[0]),values:seg.map(r=>r[1]),colors:'var(--s1)',fmt:v=>(v/1000).toFixed(0)+'k',w:700,rowH:24,lw:140,extraHead:['YoY','Mix'],
+     extra:seg.map(r=>[r[2]==null?'new':(r[2]<0?'−':'+')+pct(Math.abs(r[2]),0),pct(r[3],1)]),sub:i=>tipRow('transparent','Bucket',bucket[seg[i][0]])+tipRow('transparent','YoY',seg[i][2]==null?'new':pct(seg[i][2]))+tipRow('transparent','₹ crore',cr(seg[i][1]))});}
+
+  /* risk bucket stacked 100% */
+  {const B=['Secured retail','Wholesale','Unsecured','MSME','Rural','FCNR(B)'];const cols=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s7)'];
+   const data={'Dec-18':[.1695,.6472,.0873,.0513,.0447,0],'Sep-25':[.345,.1976,.2411,.128,.0883,0],'Sep-26':[.3042,.2027,.2341,.1145,.0728,.0717]};
+   const H=host('c-mix');legend(H,B.map((n,i)=>({name:n,color:cols[i]})));const w=700,rowH=46,m={t:6,r:10,b:22,l:62},keys=Object.keys(data),h=m.t+keys.length*rowH+m.b,s=mk(H,w,h);const X=v=>m.l+v*(w-m.l-m.r);
+   [0,.25,.5,.75,1].forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:m.t,y2:h-m.b,class:'grid-l'},s);el('text',{x:X(t),y:h-6,'text-anchor':'middle',class:'tick',text:pct(t,0)},s)});
+   keys.forEach((k,i)=>{const y=m.t+i*rowH+8,bh=rowH-16;let acc=0;el('text',{x:m.l-10,y:y+bh/2+4,'text-anchor':'end',class:'lab',text:k},s);
+     data[k].forEach((v,j)=>{if(!v)return;const x0=X(acc)+(acc?1:0),x1=X(acc+v)-1;acc+=v;
+       const r=el('rect',{x:x0,y,width:Math.max(0,x1-x0),height:bh,rx:3,class:'bar',style:`fill:${cols[j]}`},s);
+       if(x1-x0>34)el('text',{x:(x0+x1)/2,y:y+bh/2+4,'text-anchor':'middle',style:`fill:${[2,4,5].includes(j)?'#141414':'#fff'};font-size:11px;font-weight:600`,text:pct(v,0)},s);
+       r.addEventListener('mousemove',e=>showTip(e,`<b>${k} · ${B[j]}</b>`+tipRow(cols[j],'Share of book',pct(v,1))));r.addEventListener('mouseleave',hideTip)})});}
+
+  /* share of increment */
+  hBar('c-inc',{cats:['FCNR(B)','Wholesale','Unsecured','Secured retail','MSME','Rural'],values:[.3098,.2196,.2108,.1686,.07,.0212],colors:['var(--s7)','var(--s2)','var(--s3)','var(--s1)','var(--s4)','var(--s5)'],fmt:v=>pct(v,0),w:520,rowH:34,lw:110,
+    sub:i=>tipRow('transparent','₹ crore',cr([24885,17639,16932,13543,5627,1706][i]))});
+
+  /* NPA */
+  lineChart('c-npa',{labels:['FY23','FY24','FY25','FY26','H1 27'],series:[{name:'GNPA',values:[.0251,.0188,.0187,.0161,.0132],color:'var(--s1)',markers:1},{name:'NNPA',values:[.0086,.006,.0053,.0048,.004],color:'var(--s2)',markers:1}],fmt:v=>pct(v,1),tfmt:v=>pct(v,2),yMin:0,w:420,h:250});
+  lineChart('c-cc',{labels:['Q1 26','Q2 26','Q3 26','Q4 26','Q1 27','Q2 27'],series:[{name:'% of loans',values:[.0269,.0224,.0205,.0163,.0153,.0138],color:'var(--s1)',markers:1},{name:'% of assets',values:[.0192,.0158,.0145,.0118,.0113,.0101],color:'var(--s3)',markers:1}],fmt:v=>pct(v,1),tfmt:v=>pct(v,2),yMin:0,w:420,h:250,endLabels:false});
+  lineChart('c-nim',{labels:['FY23','FY24','FY25','FY26','H1 27'],series:[{name:'NIM',values:[.0605,.0636,.0609,.0575,.0579],color:'var(--s1)',markers:1},{name:'Risk-adj. NIM',values:[.0492,.0508,.0363,.0362,.0434],color:'var(--s3)',markers:1},{name:'Credit cost',values:[.0113,.0128,.0246,.0213,.0145],color:'var(--s2)',markers:1}],fmt:v=>pct(v,0),tfmt:v=>pct(v,2),yMin:0,w:420,h:250,endLabels:false});
+
+  /* NPA flow */
+  barChart('c-flow',{cats:['Q2 FY26','Q3 FY26','Q4 FY26','Q1 FY27','Q2 FY27'],series:[{name:'Gross slippages',values:[2260,2092,1777,1736,1893],color:'var(--s2)'},{name:'Recoveries & upgrades',values:[-522,-518,-621,-623,-684],color:'var(--s3)'},{name:'Write-offs',values:[-1765,-1801,-1211,-1162,-1252],color:'var(--s1)'}],fmt:v=>(v/1000).toFixed(1)+'k',tfmt:cr,w:700,h:270,
+    topLabels:['GNPA 4,841','4,614','4,559','4,510','4,467']});
+
+  /* product dumbbell */
+  {const P=[['Microfinance',.0776,.0254],['Bank overall',.0186,.0132],['Credit cards',.0199,.0149],['Consumer',.0181,.0115],['Vehicles',.0172,.0168],['Mortgages',.0127,.0154],['MSME',.0135,.0122]];
+   const H=host('c-prod');legend(H,[{name:'Sep-25',color:'var(--ink3)'},{name:'Sep-26',color:'var(--s1)'}]);const w=520,rowH=32,m={t:6,r:24,b:24,l:104},h=m.t+P.length*rowH+m.b,s=mk(H,w,h);const X=v=>m.l+v/.08*(w-m.l-m.r);
+   [0,.02,.04,.06,.08].forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:m.t,y2:h-m.b,class:'grid-l'},s);el('text',{x:X(t),y:h-6,'text-anchor':'middle',class:'tick',text:pct(t,0)},s)});
+   P.forEach(([n,a,b],i)=>{const y=m.t+i*rowH+rowH/2;el('text',{x:m.l-10,y:y+4,'text-anchor':'end',class:'lab',text:n,style:n==='Bank overall'?'font-weight:650;fill:var(--ink)':''},s);
+     el('line',{x1:X(a),x2:X(b),y1:y,y2:y,style:`stroke:${b>a?'var(--crit)':'var(--ink3)'};stroke-width:2;opacity:.6`},s);
+     el('circle',{cx:X(a),cy:y,r:5,class:'hdot',style:'fill:var(--ink3)'},s);const c=el('circle',{cx:X(b),cy:y,r:6,class:'hdot',style:'fill:var(--s1)'},s);
+     const d=Math.round((b-a)*10000);el('text',{x:Math.max(X(a),X(b))+10,y:y+4,class:'tick',text:(d>0?'+':'−')+Math.abs(d)+' bp',style:d>0?'fill:var(--crit);font-weight:600':''},s);
+     const hit=el('rect',{x:m.l,y:y-rowH/2,width:w-m.l-m.r,height:rowH,fill:'transparent'},s);
+     hit.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow('var(--ink3)','Sep-25',pct(a,2))+tipRow('var(--s1)','Sep-26',pct(b,2))));hit.addEventListener('mouseleave',hideTip)});}
+
+  /* P&L */
+  {const L=[['Net interest income',10046,12157],['Fee & other income',3567,4413],['Trading gain',551,193],['Operating income',14164,16763,1],['Operating expense',10044,11671],['Pre-provision op. profit',4120,5092,1],['Provisions',3111,2281],['Profit before tax',1009,2811],['Tax',194,691],['Profit after tax',815,2120,1]];
+   document.getElementById('t-pl').innerHTML='<tr><th>Line item</th><th>H1 FY26</th><th>H1 FY27</th><th>YoY</th></tr>'+L.map(([n,a,b,em])=>{const g=b/a-1;const good=n==='Provisions'||n==='Operating expense'||n==='Tax'?g<0:g>0;
+     return `<tr${em?' class="em"':''}><td>${n}</td><td>${a.toLocaleString('en-IN')}</td><td>${b.toLocaleString('en-IN')}</td><td class="${good?'pos':'neg'}">${g>0?'+':'−'}${pct(Math.abs(g),1)}</td></tr>`}).join('')+
+     '<tr><td>Cost-to-income ex trading</td><td>73.8%</td><td>70.4%</td><td class="pos">−335 bp</td></tr>';}
+
+  /* CET1 */
+  barChart('c-cet1',{cats:['Sep-25','Jun-26','Sep-26'],series:[{name:'CET1',values:[.1475,.1333,.1299],color:'var(--s1)'}],fmt:v=>pct(v,0),tfmt:v=>pct(v,2),refs:[{y:.125}],w:300,h:250,valLabels:true,yMax:.16});
+
+  /* ROE history */
+  barChart('c-roe',{cats:['FY23','FY24','FY25','FY26','H1 FY27'],series:[{name:'ROE',values:[.1043,.1022,.0434,.0383,.0876],color:'var(--s1)'},{name:'BVPS growth',values:[.1504,.1706,.1431,.0587,.0416],color:'var(--s3)'}],fmt:v=>pct(v,0),tfmt:v=>pct(v,1),refs:[{y:KE,label:'Ke 13.565%',legend:'Cost of equity 13.565%'}],w:1220,h:230,valLabels:true});
+
+  /* stress */
+  {const S=[['Upside: opex −25 bp',104.95,.2541],['Upside: NII +25 bp',104.95,.2541],['Base case',80.62,-.0366],['Cyclical +50 bp (FY28–29)',76.43,-.0868],['Cyclical +100 bp (≈FY25 MFI)',72.23,-.1369],['Cyclical +150 bp (FY28–29)',68.04,-.1870],['Structural +25 bp (all yrs)',50.69,-.3943],['Structural +50 bp (all yrs)',18.30,-.7814],['Structural +100 bp (all yrs)',-46.50,-1.5556]];
+   hBar('c-stress',{cats:S.map(r=>r[0]),values:S.map(r=>r[1]),colors:S.map((r,i)=>i<2?'var(--s2)':i===2?'var(--s1)':i<6?'var(--s5)':'var(--s3)'),fmt:v=>(v<0?'−₹':'₹')+Math.abs(v).toFixed(0),w:720,rowH:32,lw:200,refs:[{x:PRICE,label:'Price ₹83.69'}],
+     extraHead:['vs price'],extra:S.map(r=>[(r[2]<0?'−':'+')+pct(Math.abs(r[2]),0)]),sub:i=>tipRow('transparent','vs price',(S[i][2]<0?'−':'+')+pct(Math.abs(S[i][2]),1))});}
+
+  /* growth paths */
+  {const G=[['Self-funded 13%',66.49,.1469,0],['Moderate 17%',77.24,.1565,7268],['Guided ~20% (base)',80.62,.1565,14752],['Accelerate 24.6%',59.63,.1431,61386]];
+   hBar('c-paths',{cats:G.map(r=>r[0]),values:G.map(r=>r[1]),colors:G.map((r,i)=>i===2?'var(--s1)':'var(--ink3)'),fmt:v=>'₹'+v.toFixed(0),w:520,rowH:34,lw:130,refs:[{x:PRICE,label:'Price'}]});
+   document.getElementById('t-paths').innerHTML='<tr><th>Path</th><th>FY31E ROE</th><th>QIP ₹ cr</th><th>vs price</th></tr>'+G.map(r=>`<tr${r[0].includes('base')?' class="em"':''}><td>${r[0]}</td><td>${pct(r[2])}</td><td>${r[3]?cr(r[3]):'–'}</td><td class="${r[1]<PRICE?'neg':'pos'}">${r[1]<PRICE?'−':'+'}${pct(Math.abs(r[1]/PRICE-1))}</td></tr>`).join('');}
+
+  /* heatmaps */
+  const css=getComputedStyle(document.documentElement);const hex=n=>css.getPropertyValue(n).trim();
+  const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+  const A=rgb(hex('--divA')),Bc=rgb(hex('--divB')),M=rgb(hex('--mid'));
+  const cellColor=v=>{const r=Math.max(-1,Math.min(1,(v-PRICE)/PRICE/0.5));const c=r>=0?mix(M,A,r):mix(M,Bc,-r);const lum=(0.299*c[0]+0.587*c[1]+0.114*c[2])/255;return [`rgb(${c})`,lum>0.6?'#191919':'#fff']};
+  function heat(id,cols,rowsK,vals,colFmt,base,head){const H=host(id);const t=document.createElement('table');t.className='hm';
+    t.innerHTML=`<tr><th style="text-align:left">${head}</th>${cols.map(c=>`<th>${colFmt(c)}</th>`).join('')}</tr>`+rowsK.map((k,i)=>`<tr><th style="text-align:left">Ke ${pct(k,1)}</th>${vals[i].map((v,j)=>{const [bg,fg]=cellColor(v);return `<td class="${i===base[0]&&j===base[1]?'base':''}" style="background:${bg};color:${fg}" data-t="Ke ${pct(k,1)} · ${colFmt(cols[j])}" data-v="${v}">₹${v.toFixed(0)}</td>`}).join('')}</tr>`).join('');
+    H.appendChild(t);const key=document.createElement('div');key.className='hm-key';key.innerHTML=`<span>Below price</span><span class="bar" style="background:linear-gradient(90deg,rgb(${Bc}),rgb(${M}),rgb(${A}))"></span><span>Above price</span>`;H.appendChild(key);
+    t.querySelectorAll('td').forEach(td=>{td.onmousemove=e=>{const v=+td.dataset.v;showTip(e,`<b>${td.dataset.t}</b>`+tipRow(td.style.background,'Value',rs(v,2))+tipRow('transparent','vs price',(v<PRICE?'−':'+')+pct(Math.abs(v/PRICE-1))))};td.onmouseleave=hideTip})}
+  const KEs=[.12565,.13065,.13565,.14065,.14565];
+  heat('hm1',[.012,.014,.016,.018,.02],KEs,[[136.03,119.54,101.94,81.43,59.08],[119.39,104.57,88.71,70.14,49.85],[105.48,92.07,77.68,60.73,42.18],[93.73,81.51,68.36,52.81,35.74],[83.70,72.49,60.42,46.07,30.29]],v=>'CC '+pct(v,1),[-1,-1],'');
+  heat('hm2',[.06,.07,.08],KEs,[[99.96,105.54,113.57],[88.26,91.96,97.12],[78.28,80.62,83.82],[69.69,71.06,72.87],[62.25,62.89,63.74]],v=>'g '+pct(v,0),[2,1],'');
+
+  /* peers scatter */
+  {const P=[['ICICI',.157,3.35],['HDFC',.134,2.32],['Kotak',.112,3.53],['Axis',.130,2.03],['AU SFB',.152,3.40],['Federal',.122,2.15],['Yes',.080,1.04],['IndusInd',.043,1.08]];
+   const H=host('c-peer');legend(H,[{name:'Peers',color:'var(--ink3)'},{name:'IDFC FIRST (TTM, actual)',color:'var(--s2)'},{name:'IDFC FIRST at FY27E ROE (fitted)',color:'var(--s1)'},{name:'Regression fit',line:1}]);
+   const w=700,h=340,m={t:14,r:20,b:36,l:46},s=mk(H,w,h);const X=v=>m.l+v/.16*(w-m.l-m.r),Y=v=>m.t+(3.5-v)/3.5*(h-m.t-m.b);
+   [0,.04,.08,.12,.16].forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:m.t,y2:h-m.b,class:'grid-l'},s);el('text',{x:X(t),y:h-18,'text-anchor':'middle',class:'tick',text:pct(t,0)},s)});
+   [0,1,2,3].forEach(t=>{el('line',{x1:m.l,x2:w-m.r,y1:Y(t),y2:Y(t),class:'grid-l'},s);el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end',class:'tick',text:t+'.0x'},s)});
+   el('text',{x:(m.l+w-m.r)/2,y:h-2,'text-anchor':'middle',class:'tick',text:'TTM ROE'},s);
+   const f=r=>-0.0108922691+0.2041627758*r*100;el('line',{x1:X(0),x2:X(.16),y1:Y(f(0)),y2:Y(f(.16)),class:'ref'},s);
+   const pts=P.map(p=>[...p,'var(--ink3)',5]).concat([['IDFC FIRST',.0613,1.4595,'var(--s2)',7],['IDFC FY27E',.0914,1.8553,'var(--s1)',7]]);
+   el('line',{x1:X(.0613),y1:Y(1.2409),x2:X(.0914),y2:Y(1.8553),style:'stroke:var(--s1);stroke-width:1.5;stroke-dasharray:3 3'},s);
+   pts.forEach(([n,r,pb,c,rad])=>{const cc=el('circle',{cx:X(r),cy:Y(pb),r:rad,class:'hdot',style:`fill:${c}`},s);
+     el('text',{x:X(r)+(n==='IDFC FIRST'?-10:10),y:Y(pb)+(n==='IDFC FIRST'?16:4),'text-anchor':n==='IDFC FIRST'?'end':'start',class:rad>5?'dlabel':'tick',text:n},s);
+     cc.addEventListener('mousemove',e=>showTip(e,`<b>${n}</b>`+tipRow(c,'ROE',pct(r,1))+tipRow(c,'P/B',pb.toFixed(2)+'x')+tipRow('transparent','Fitted P/B',f(r).toFixed(2)+'x')));cc.addEventListener('mouseleave',hideTip)});
+   const tr=[['ICICI Bank',.157,3.35,.0960],['HDFC Bank',.134,2.32,.0976],['Kotak Mahindra',.112,3.53,.0819],['Axis Bank',.130,2.03,.0996],['AU Small Finance',.152,3.40,.0941],['Federal Bank',.122,2.15,.0942],['Yes Bank',.080,1.04,.0796],['IndusInd Bank',.043,1.08,.0450]];
+   document.getElementById('t-peer').innerHTML='<tr><th>Bank</th><th>TTM ROE</th><th>P/B</th><th>Implied Ke</th></tr>'+tr.map(r=>`<tr><td>${r[0]}</td><td>${pct(r[1])}</td><td>${r[2].toFixed(2)}x</td><td>${pct(r[3])}</td></tr>`).join('')+
+     '<tr class="em"><td>IDFC FIRST</td><td>6.1%</td><td>1.46x</td><td>–</td></tr><tr><td colspan="4" style="text-align:left;color:var(--ink3);white-space:normal">Fitted value: ₹71.15 at TTM ROE → ₹106.38 at FY27E ROE (on Sep-26 BVPS ₹57.34).</td></tr>';}
+}
+
+/* theme */
+const root=document.documentElement;
+root.dataset.theme='light';
+render();
+</script>
+
+<script>
+(() => {
+  // Respect accessibility preferences and leave the dashboard untouched if
+  // GSAP or ScrollTrigger failed to load.
+  if (!window.gsap || !window.ScrollTrigger) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Lenis provides smooth wheel/touch scrolling; its updates stay in sync
+  // with GSAP ScrollTrigger so reveal animations follow the smoothed scroll.
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.15,
+      anchors: true
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) return;
+
+  // HERO: a calm, staggered entrance. The SVG skyline rises subtly behind it.
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    const heroTimeline = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+    heroTimeline
+      .from(".hero .pills span", {
+        y: 14,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.055,
+        clearProps: "all"
+      })
+      .from(".hero h1", {
+        y: 42,
+        opacity: 0,
+        duration: 0.9
+      }, "-=0.2")
+      .from(".hero .lede", {
+        y: 18,
+        opacity: 0,
+        duration: 0.65
+      }, "-=0.45")
+      .from(".hero .yr, .hero .yr + p", {
+        y: 16,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.12
+      }, "-=0.35")
+      .from(".hero svg.skyline", {
+        y: 24,
+        opacity: 0,
+        duration: 1.1
+      }, "-=0.85");
+  }
+
+  // KPI tiles enter together after the hero. Their values are not rewritten,
+  // so the financial figures remain exactly as supplied in the dashboard.
+  gsap.from("#kpis .kpi", {
+    y: 22,
+    opacity: 0,
+    duration: 0.65,
+    stagger: 0.09,
+    ease: "power2.out",
+    delay: 0.45
+  });
+
+  // Reveal section headings and cards as they approach the viewport.
+  // Each card is animated once; chart SVGs and their event handlers are untouched.
+  gsap.utils.toArray(".wrap section, section.band").forEach((section) => {
+    const heading = section.querySelector(".sec-head");
+    if (heading) {
+      gsap.from(heading, {
+        y: 24,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: heading,
+          start: "top 88%",
+          once: true
+        }
+      });
+    }
+
+    const cards = section.querySelectorAll(".card, .kpi");
+    if (cards.length) {
+      gsap.from(cards, {
+        y: 24,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.075,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 82%",
+          once: true
+        }
+      });
+    }
+  });
+
+  // Give the sticky navigation a subtle entrance without changing its layout.
+  gsap.from(".top", {
+    y: -12,
+    opacity: 0,
+    duration: 0.65,
+    ease: "power2.out"
+  });
+
+  // Refresh after fonts and layout settle, so scroll positions are accurate.
+  window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+})();
+</script>
+
+</body>
+</html>

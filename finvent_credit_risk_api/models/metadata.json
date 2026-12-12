@@ -1,0 +1,15 @@
+{
+    "model": "XGBoost",
+    "xgboost_version": "3.4.1",
+    "shap_version": "0.54.1",
+    "classification_threshold": 0.25,
+    "test_roc_auc": 0.7062,
+    "test_pr_auc": 0.3763,
+    "test_precision": 0.3431,
+    "test_recall": 0.6113,
+    "test_f1": 0.4395,
+    "test_brier_score": 0.1534,
+    "dataset": "LendingClub completed loans",
+    "features": 21,
+    "transformed_features": 92
+}
