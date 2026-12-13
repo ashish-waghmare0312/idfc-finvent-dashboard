@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: finvent-credit-risk-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./finvent_credit_risk_api/Dockerfile
+    dockerContext: ./finvent_credit_risk_api
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - finvent_credit_risk_api/**
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://idfc-finvent-dashboard.vercel.app,http://localhost:5240

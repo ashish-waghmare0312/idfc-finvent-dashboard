@@ -1,3 +1,13 @@
+---
+title: FINVENT Credit Risk API
+emoji: 📊
+colorFrom: red
+colorTo: gray
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # FINVENT Credit Risk API
 
 FastAPI inference service for the FINVENT XGBoost research prototype. The dashboard UI is served separately as a static HTML page; this service provides `/health`, `/metadata`, and `POST /predict`.
