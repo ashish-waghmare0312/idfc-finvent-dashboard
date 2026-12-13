@@ -776,19 +776,22 @@ function humanizeShapFeature(rawFeature) {
   };
   if (numericLabels[feature]) return numericLabels[feature];
 
-  const categorical = [
-    [/^term_?\\s*(36|60)\\s*months$/i, (_, months) => `Loan term: ${months} months`],
-    [/^grade_([A-G])$/i, (_, grade) => `Loan grade: ${grade}`],
-    [/^sub_grade_([A-G][1-5])$/i, (_, grade) => `Loan sub-grade: ${grade}`],
-    [/^home_ownership_(.+)$/i, (_, value) => `Home ownership: ${value.replace(/_/g, " ").toLowerCase().replace(/\\b\\w/g, c => c.toUpperCase())}`],
-    [/^verification_status_(.+)$/i, (_, value) => `Income verification: ${value.replace(/_/g, " ").toLowerCase().replace(/\\b\\w/g, c => c.toUpperCase())}`],
-    [/^purpose_(.+)$/i, (_, value) => `Loan purpose: ${value.replace(/_/g, " ").toLowerCase().replace(/\\b\\w/g, c => c.toUpperCase())}`]
-  ];
-  for (const [pattern, formatter] of categorical) {
-    const match = feature.match(pattern);
-    if (match) return formatter(...match);
+  // One-hot features: the SHAP value is for "is <field> equal to <value>?", so say
+  // whether the submitted profile actually has that value.
+  const fieldNames = {
+    term: "Loan term", grade: "Loan grade", sub_grade: "Loan sub-grade", emp_length: "Employment length",
+    home_ownership: "Home ownership", verification_status: "Income verification", purpose: "Loan purpose"
+  };
+  const cat = feature.match(/^(sub_grade|term|grade|emp_length|home_ownership|verification_status|purpose)_(.+)$/);
+  if (cat) {
+    const [, field, value] = cat;
+    const nice = value.trim().replace(/_/g, " ");
+    const shown = /^[A-Z ]+$/.test(nice) && nice.length > 2 ? nice.charAt(0) + nice.slice(1).toLowerCase() : nice.charAt(0).toUpperCase() + nice.slice(1);
+    const input = riskForm.elements.namedItem(field);
+    const matches = !input || String(input.value).trim() === value.trim();
+    return `${fieldNames[field]}: ${matches ? "" : "not "}${shown}`;
   }
-  return feature.replace(/_/g, " ").replace(/\\b\\w/g, c => c.toUpperCase());
+  return feature.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
 }
 
 function renderRiskResults(data) {
@@ -828,12 +831,21 @@ riskForm.addEventListener("submit", async event => {
     const response = await fetch(`${CREDIT_RISK_API_URL.replace(/\/$/, "")}/predict`, {
       method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(payload)
     });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.detail || "The model could not process this profile.");
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      // FastAPI validation errors arrive as a list of {msg, ...} objects.
+      const detail = Array.isArray(result.detail)
+        ? result.detail.map(d => String(d.msg || "").replace(/^Value error,\s*/, "")).filter(Boolean).join(" ")
+        : result.detail;
+      throw new Error(detail || "The model could not process this profile.");
+    }
     renderRiskResults(result);
     riskStatus.textContent = "Assessment complete.";
   } catch (error) {
-    riskStatus.textContent = error.message || "Unable to reach the model API. Please try again.";
+    riskResults.hidden = true;
+    riskStatus.textContent = error instanceof TypeError
+      ? "Unable to reach the model API. Please try again in a minute."
+      : (error.message || "The model could not process this profile.");
   } finally {
     riskSubmit.disabled = false;
     riskSubmit.innerHTML = 'Assess credit risk <span aria-hidden="true">→</span>';
