@@ -204,7 +204,7 @@ html.lenis body {
 #risk-status{font-size:12px;color:var(--ink2)}
 .risk-results{margin-top:22px;padding:22px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .risk-result-head{display:flex;justify-content:space-between;align-items:center;gap:18px}
-.risk-result-head h3{margin:3px 0;font-size:24px}
+.risk-result-head h3{margin:3px 0;font-size:24px;color:var(--ink)}
 .risk-result-head p,.risk-threshold-note,.shap-note,.risk-api-notice{font-size:12px;color:var(--ink2)}
 .risk-probability{font-size:42px;font-weight:700;color:var(--tealDeep);white-space:nowrap}
 .risk-probability.is-lower-risk{color:#16834a}
@@ -669,7 +669,7 @@ body { overflow-x: clip; }
 
 <script>
 // Set this to the deployed FastAPI base URL. For local testing use http://127.0.0.1:7860.
-const CREDIT_RISK_API_URL = "http://127.0.0.1:8000";
+const CREDIT_RISK_API_URL = "https://finvent-credit-risk-api.onrender.com";
 
 const riskForm = document.getElementById("credit-risk-form");
 const riskStatus = document.getElementById("risk-status");
@@ -804,7 +804,7 @@ riskForm.addEventListener("submit", async event => {
   }
   riskSubmit.disabled = true;
   riskSubmit.textContent = "Assessing…";
-  riskStatus.textContent = "Connecting to the model…";
+  riskStatus.textContent = "Connecting to the model… the first request after a quiet spell can take up to a minute while the server wakes.";
   try {
     const response = await fetch(`${CREDIT_RISK_API_URL.replace(/\/$/, "")}/predict`, {
       method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(payload)
