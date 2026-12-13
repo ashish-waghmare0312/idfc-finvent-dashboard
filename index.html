@@ -528,7 +528,7 @@ body { overflow-x: clip; }
 <section id="risk-model" class="band">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="serif">Credit risk model</h2>
+      <h2 class="serif"><span class="sec-num">01</span>Credit risk model</h2>
       <p>Borrower-level risk assessment with model transparency. This is a supplementary research feature within the FINVENT dashboard; it does not drive the bank-level valuation or investment recommendation.</p>
     </div>
     <p class="rm-intro">Explore how our credit-scoring model rates an individual loan profile and which inputs drive the result. It is a gradient-boosted model we trained ourselves on historical LendingClub loans, not on IDFC FIRST Bank borrower data, and it runs on our own server with no outside service involved.</p>
@@ -610,7 +610,7 @@ body { overflow-x: clip; }
     <div class="card s6"><h3>Equity raised to hold the CET1 floor</h3><p class="sub">New shares sold, ₹ crore per year</p><div id="c-qip"></div>
       <p class="note">The base case needs <b>₹14,752 cr</b> of fresh equity over FY28–32E, which dilutes the share count by about 18%. Growth uses up capital faster than the bank generates it. Selling shares below 1.4x book would dilute more.</p></div>
     <div class="card s6"><h3>ROA tree: today vs FY31E base case</h3><p class="sub">% of average total assets</p><div id="c-roa"></div>
-      <p class="note">On incremental business the cost-to-income is already about 55% and ROA 1.84%. The base case assumes opex falls by <b>0.85% of assets</b> by FY31E.</p></div>
+      <p class="note">On incremental business the cost-to-income is already about 55% and ROA 1.84%. The base case assumes opex falls from 5.4% of assets in H1 FY27 to 4.55% by FY31E, a drop of <b>0.85 points</b> (0.73 points from the FY27E full-year 5.28%).</p></div>
   </div>
 </div></section><div class="wrap">
 <!-- 04 LOANS -->
@@ -1010,7 +1010,7 @@ function render(){
     sub:i=>[tipRow('transparent','vs price',['+46.7%','−3.7%','−56.1%','−9.3%'][i])][0]});
 
   /* football field */
-  {const rows=[['RI scenarios (bear → bull)',36.74,122.77,80.62],['Ke 13.1–14.1% × credit cost 1.4–1.8%',52.81,104.57,80.62],['Peer P/B–ROE fit (TTM → FY27E)',71.1519,106.3816,88.7668],['Justified P/B, ROE 14–16%, g 7%',63.64,81.82,74.57],['Growth paths (13–25% CAGR)',59.63,80.62,77.24],['52-week trading range',58.08,89.61,83.69]];
+  {const rows=[['RI scenarios (bear → bull)',36.74,122.77,80.62],['Ke 13.1–14.1% × credit cost 1.4–1.8%',52.81,104.57,80.62],['Peer P/B–ROE fit (TTM → FY27E)',71.1519,106.3816,88.7668],['Justified P/B, ROE 14–16%, g 7%',63.64,81.82,74.57],['Growth paths (13–24.6% CAGR)',59.63,80.62,77.24],['52-week trading range',58.08,89.61,83.69]];
    const H=host('c-ff');const w=680,rowH=38,m={t:20,r:20,b:24,l:236},h=m.t+rows.length*rowH+m.b,s=mk(H,w,h);const lo=30,hi=135;const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r);
    ticks(lo,hi,6).filter(t=>t>=lo&&t<=hi).forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:m.t,y2:h-m.b,class:'grid-l'},s);el('text',{x:X(t),y:h-6,'text-anchor':'middle',class:'tick',text:'₹'+t},s)});
    rows.forEach(([n,a,b,mid],i)=>{const y=m.t+i*rowH;const col=i===5?'var(--ink3)':'var(--s1)';
@@ -1071,7 +1071,7 @@ function render(){
   {const seg=[['Wholesale',70312,.3349,.2027],['Mortgage (HL+LAP)',64211,.0871,.1851],['Consumer',60324,.2526,.1739],['Vehicle',35464,.1725,.1022],['Rural (incl. MFI)',25248,.0725,.0728],['FX-deposit funded',24885,null,.0717],['Business loans',14295,-.0179,.0412],['Business banking',14381,.3153,.0415],['CV & CE',11062,.2831,.0319],['Credit card',9875,.1432,.0285],['Others (retail)',7221,.8473,.0208],['Gold loan',5850,1.1927,.0169],['Education',3783,.0612,.0109]];
    const bucket={'Wholesale':'Wholesale','Mortgage (HL+LAP)':'Secured retail','Consumer':'Unsecured','Vehicle':'Secured retail','Rural (incl. MFI)':'Rural','FX-deposit funded':'FX deposits','Business loans':'MSME','Business banking':'MSME','CV & CE':'MSME','Credit card':'Unsecured','Others (retail)':'Unsecured','Gold loan':'Secured retail','Education':'Unsecured'};
    hBar('c-seg',{cats:seg.map(r=>r[0]),values:seg.map(r=>r[1]),colors:'var(--s1)',fmt:v=>(v/1000).toFixed(0)+'k',w:700,rowH:24,lw:140,extraHead:['YoY','Mix'],
-     extra:seg.map(r=>[r[2]==null?'new':(r[2]<0?'−':'+')+pct(Math.abs(r[2]),0),pct(r[3],1)]),sub:i=>tipRow('transparent','Bucket',bucket[seg[i][0]])+tipRow('transparent','YoY',seg[i][2]==null?'new':pct(seg[i][2]))+tipRow('transparent','₹ crore',cr(seg[i][1]))});}
+     extra:seg.map(r=>[r[2]==null?'new':(r[2]<0?'−':'+')+pct(Math.abs(r[2]),0),pct(r[1]/seg.reduce((a,x)=>a+x[1],0),1)]),sub:i=>tipRow('transparent','Bucket',bucket[seg[i][0]])+tipRow('transparent','YoY',seg[i][2]==null?'new':pct(seg[i][2]))+tipRow('transparent','₹ crore',cr(seg[i][1]))});}
 
   /* risk bucket stacked 100% */
   {const B=['Secured retail','Wholesale','Unsecured','MSME','Rural','FX deposits'];const cols=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s7)'];
@@ -1165,7 +1165,7 @@ function render(){
 function renderExtra(){
 
   /* tornado */
-  {const B=80.62;const R=[['Long-run credit cost 1.8% → 1.4% of loans',60.73,92.07],['Cost of equity 14.1% → 13.1%',71.06,91.96],['Loan CAGR 13–25% (base is the peak)',59.63,80.62],['ROE fades to Ke after FY36E',62.87,80.62],['Opex / assets −0.25%',80.62,104.95],['Terminal growth 6% → 8%',78.28,83.82]];
+  {const B=80.62;const R=[['Long-run credit cost 1.8% → 1.4% of loans',60.73,92.07],['Cost of equity 14.1% → 13.1%',71.06,91.96],['Loan CAGR 13–24.6% (base is the peak)',59.63,80.62],['ROE fades to Ke after FY36E',62.87,80.62],['Opex / assets −0.25%',80.62,104.95],['Terminal growth 6% → 8%',78.28,83.82]];
    const H=host('c-tornado');legend(H,[{name:'Lower value',color:'var(--s3)'},{name:'Higher value',color:'var(--s2)'}]);
    const w=700,rowH=36,m={t:22,r:46,b:24,l:262},h=m.t+R.length*rowH+m.b,s=mk(H,w,h);const lo=55,hi=115;const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r);
    ticks(lo,hi,6).filter(t=>t>=lo&&t<=hi).forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:m.t,y2:h-m.b,class:'grid-l'},s);el('text',{x:X(t),y:h-6,'text-anchor':'middle',class:'tick',text:'₹'+t},s)});
