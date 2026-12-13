@@ -151,6 +151,15 @@ nav{gap:6px}
 nav a{border:1px solid var(--ink3);border-radius:999px;padding:3px 12px;font-size:11.5px;color:var(--ink)}
 nav a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 header.hero{position:relative;padding:28px 0 56px;overflow:hidden}
+.brand .mark-img{height:26px;width:auto;border-radius:6px;display:block}
+.logo-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo-strip .chip{background:#fff;border-radius:10px;height:48px;padding:6px 12px;display:flex;align-items:center}
+.logo-strip img{height:100%;width:auto;display:block;border-radius:6px}
+.logo-strip .chip.tile{padding:0;overflow:hidden}
+.hero .logo-strip{margin:0 0 22px}
+footer .logo-strip{margin:0 0 22px}
+footer .logo-strip .chip{height:42px}
+@media (max-width:640px){.logo-strip .chip{height:38px;padding:5px 9px}.brand .mark-img{height:22px}}
 .pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;margin-bottom:34px}
 .pills div{display:flex;gap:6px;flex-wrap:wrap}
 .pills span{border:1px solid rgba(255,255,255,.75);border-radius:999px;padding:2px 14px;font-size:11px;color:#fff;white-space:nowrap}
@@ -444,7 +453,7 @@ body { overflow-x: clip; }
 <div id="tip"></div>
 
 <div class="top"><div class="wrap">
-  <div class="brand"><span class="mark">IF</span>IDFC FIRST · Growth vs Risk</div>
+  <div class="brand"><img class="mark-img" src="assets/idfc-first-bank.svg" alt="IDFC FIRST Bank" width="74" height="26">IDFC FIRST · Growth vs Risk</div>
   <nav>
     <a href="#verdict">Verdict</a>
     <a href="#ai-risk" class="ai-nav">AI Credit Risk</a><a href="#valuation">Valuation</a><a href="#projections">Projections</a>
@@ -454,6 +463,11 @@ body { overflow-x: clip; }
 </div></div>
 
 <header class="hero band"><div class="wrap">
+  <div class="logo-strip" aria-label="FINVENT 2027 · Shaastra 2027, IIT Madras · company: IDFC FIRST Bank">
+    <span class="chip"><img src="assets/iit-madras.png" alt="IIT Madras" width="272" height="60"></span>
+    <span class="chip tile"><img src="assets/shaastra-2027.jpg" alt="Shaastra 2027" width="200" height="200"></span>
+    <span class="chip tile"><img src="assets/idfc-first-bank.svg" alt="IDFC FIRST Bank" width="235" height="83"></span>
+  </div>
   <div class="pills"><div><span>Verdict</span><span>Valuation</span><span>Risk</span><span>Capital</span><span>Growth</span></div>
     <div><span>FINVENT 2027 · Round 2</span><span>Shaastra 2027, IIT Madras</span><span>Price as of 08-Dec-2026</span></div></div>
   <h1>IDFC First Bank<br>Growth vs Risk</h1>
@@ -655,6 +669,11 @@ body { overflow-x: clip; }
 
 
 <footer><div class="wrap">
+  <div class="logo-strip">
+    <span class="chip"><img src="assets/iit-madras.png" alt="IIT Madras" width="272" height="60"></span>
+    <span class="chip tile"><img src="assets/shaastra-2027.jpg" alt="Shaastra 2027" width="200" height="200"></span>
+    <span class="chip tile"><img src="assets/idfc-first-bank.svg" alt="IDFC FIRST Bank" width="235" height="83"></span>
+  </div>
   <div class="cols">
     <div><h4>Method</h4><p>PAT = (NII + fees − opex − credit cost) × average assets × (1 − tax). Equity rolls forward with PAT less dividends. If CET1 falls below the floor, the bank sells new shares at 1.4x book. RI = PAT − Ke × opening equity. Value = book + PV of RI FY27–36E + PV of RI beyond FY36E (growing at g), carried forward to 08-Dec-26 at Ke.</p></div>
     <div><h4>Key inputs</h4><p>Ke 13.565% = 7.35% risk-free + 1.13 β × 5.5% ERP. β is a 2-year weekly regression against the Nifty 50, Blume-adjusted; the ERP is a team assumption. Terminal RI growth 7% (bear case 6.5%). Tax 25.2%, payout 5%, CET1 floor 12.5%.</p></div>
