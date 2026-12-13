@@ -22,17 +22,37 @@ pip install -r requirements.txt
 uvicorn app:app --reload --host 127.0.0.1 --port 7860
 ```
 
-Open `http://127.0.0.1:7860/docs` to inspect the API. The dashboard HTML must be configured with the API base URL `http://127.0.0.1:7860` while testing locally.
+Open `http://127.0.0.1:7860/docs` to inspect the API. To point the dashboard at a local API, set `CREDIT_RISK_API_URL` in `index.html` to `http://127.0.0.1:7860` and add your dashboard's local origin to `CORS_ORIGINS`.
 
-## Deploy as a Hugging Face Docker Space
+## Deployment (Render)
 
-1. Create a new **Docker** Space.
-2. Upload this folder's contents, including the `models/` directory.
-3. Wait for the Space to build. Its public URL will be `https://<your-space-name>.hf.space`.
-4. Set that URL as `CREDIT_RISK_API_URL` in the dashboard's inline configuration (the HTML file has a clearly marked setting).
-5. If you restrict CORS, set the Space variable `CORS_ORIGINS` to the exact dashboard origin, e.g. `https://idfc-finvent-dashboard.vercel.app`.
+The live API runs on Render's free plan at `https://finvent-credit-risk-api.onrender.com`, defined by `render.yaml` in the repository root:
 
-The model artifacts are loaded once when the container starts. Keep the model files private to the Space repository if desired; the API only exposes predictions and aggregate metadata.
+- Docker web service built from this folder's `Dockerfile`; it listens on Render's `$PORT` (7860 when run locally).
+- Health check: `GET /health`.
+- `CORS_ORIGINS` limits browser calls to the dashboard (`https://idfc-finvent-dashboard.vercel.app`) and the local preview.
+- Auto-deploys when files under `finvent_credit_risk_api/` change on `main`.
+
+Free Render services sleep after about 15 minutes without traffic. The GitHub Action `.github/workflows/keep-api-awake.yml` pings `/health` every 5 minutes to keep it awake.
+
+## Input limits
+
+`POST /predict` rejects profiles outside the ranges the model can sensibly score, with a message naming the field:
+
+| Field | Allowed |
+|---|---|
+| Loan amount | $1,000–40,000 (LendingClub's range) |
+| Interest rate | 5–31% (LendingClub's range) |
+| Monthly instalment | must be within 5% of the amortising payment for amount, rate and term |
+| Annual income | $5,000–2,000,000 |
+| Debt-to-income | 0–60% |
+| FICO low / high | 610–845 / 614–850, band of at most 10 points |
+| Inquiries (6 months) | 0–10 |
+| Delinquencies (2 years), public records | 0–20 |
+| Open / total accounts | 1–60 / 1–120, open ≤ total |
+| Revolving balance / utilisation | $0–1,000,000 / 0–100% |
+
+The dashboard form uses the same limits and calculates the instalment automatically.
 
 ## Important model limitation
 

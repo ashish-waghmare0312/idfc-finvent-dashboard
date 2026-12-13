@@ -80,6 +80,7 @@ section{padding:30px 0 10px;scroll-margin-top:var(--navH,72px)}
 .chart-scroll .chart{max-width:none}
 .chart-hint{display:none;font-size:11px;color:var(--ink3);margin:4px 0 0}
 .chart-scroll + .chart-hint{display:block}
+#credit-risk-form input[readonly]{background:#f1f1ef;color:var(--ink2);cursor:default}
 .t-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .chart text{font-family:"Poppins","Segoe UI",system-ui,sans-serif}
 .grid-l{stroke:var(--grid);stroke-width:1}
@@ -527,10 +528,10 @@ body { overflow-x: clip; }
           <div class="risk-form-grid">
             <div class="risk-input-group">
               <h4>Loan information</h4>
-              <label>Loan amount (USD)<input name="loan_amnt" type="number" min="1" step="any" value="10000" required></label>
+              <label>Loan amount (USD)<input name="loan_amnt" type="number" min="1000" max="40000" step="100" value="10000" required></label>
               <label>Loan term<select name="term"><option value=" 36 months" selected>36 months</option><option value=" 60 months">60 months</option></select></label>
-              <label>Interest rate (%)<input name="int_rate" type="number" min="0.01" max="100" step="0.01" value="13.5" required></label>
-              <label>Monthly instalment (USD)<input name="installment" type="number" min="1" step="1" value="300" required></label>
+              <label>Interest rate (%)<input name="int_rate" type="number" min="5" max="31" step="0.01" value="13.5" required></label>
+              <label>Monthly instalment (USD) · calculated<input name="installment" type="number" step="0.01" value="339.35" readonly tabindex="-1" title="Worked out from loan amount, interest rate and term" required></label>
               <label>Loan grade<select name="grade"><option>A</option><option>B</option><option selected>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
               <label>Loan sub-grade<select name="sub_grade" id="sub_grade"></select></label>
               <label>Loan purpose<select name="purpose"><option>debt_consolidation</option><option>credit_card</option><option>home_improvement</option><option>major_purchase</option><option>small_business</option><option>car</option><option>medical</option><option>moving</option><option>vacation</option><option>house</option><option>other</option><option>wedding</option><option>renewable_energy</option></select></label>
@@ -539,21 +540,21 @@ body { overflow-x: clip; }
               <h4>Borrower profile</h4>
               <label>Employment length<select name="emp_length"><option>&lt; 1 year</option><option selected>1 year</option><option>2 years</option><option>3 years</option><option>4 years</option><option>5 years</option><option>6 years</option><option>7 years</option><option>8 years</option><option>9 years</option><option>10+ years</option></select></label>
               <label>Home ownership<select name="home_ownership"><option>RENT</option><option>OWN</option><option selected>MORTGAGE</option><option>OTHER</option></select></label>
-              <label>Annual income (USD)<input name="annual_inc" type="number" min="1" value="50000" required></label>
+              <label>Annual income (USD)<input name="annual_inc" type="number" min="5000" max="2000000" step="1000" value="50000" required></label>
               <label>Verification status<select name="verification_status"><option>Verified</option><option selected>Source Verified</option><option>Not Verified</option></select></label>
-              <label>Debt-to-income ratio (%)<input name="dti" type="number" min="0" max="500" step="0.1" value="20" required></label>
-              <label>Delinquencies (last 2 years)<input name="delinq_2yrs" type="number" min="0" step="1" value="0" required></label>
-              <label>FICO range low<input name="fico_range_low" type="number" min="300" max="850" value="700" required></label>
-              <label>FICO range high<input name="fico_range_high" type="number" min="300" max="850" value="704" required></label>
+              <label>Debt-to-income ratio (%)<input name="dti" type="number" min="0" max="60" step="0.1" value="20" required></label>
+              <label>Delinquencies (last 2 years)<input name="delinq_2yrs" type="number" min="0" max="20" step="1" value="0" required></label>
+              <label>FICO range low<input name="fico_range_low" type="number" min="610" max="845" value="700" required></label>
+              <label>FICO range high<input name="fico_range_high" type="number" min="614" max="850" value="704" required></label>
             </div>
             <div class="risk-input-group">
               <h4>Credit history</h4>
-              <label>Credit inquiries (last 6 months)<input name="inq_last_6mths" type="number" min="0" value="1" required></label>
-              <label>Open accounts<input name="open_acc" type="number" min="0" value="10" required></label>
-              <label>Public records<input name="pub_rec" type="number" min="0" value="0" required></label>
-              <label>Revolving balance (USD)<input name="revol_bal" type="number" min="0" value="5000" required></label>
+              <label>Credit inquiries (last 6 months)<input name="inq_last_6mths" type="number" min="0" max="10" value="1" required></label>
+              <label>Open accounts<input name="open_acc" type="number" min="1" max="60" value="10" required></label>
+              <label>Public records<input name="pub_rec" type="number" min="0" max="20" value="0" required></label>
+              <label>Revolving balance (USD)<input name="revol_bal" type="number" min="0" max="1000000" value="5000" required></label>
               <label>Revolving utilisation (%)<input name="revol_util" type="number" min="0" max="100" step="0.1" value="35" required></label>
-              <label>Total accounts<input name="total_acc" type="number" min="0" value="20" required></label>
+              <label>Total accounts<input name="total_acc" type="number" min="1" max="120" value="20" required></label>
             </div>
           </div>
           <div class="risk-actions"><button type="submit" id="risk-submit">Assess credit risk <span aria-hidden="true">→</span></button><span id="risk-status" role="status">Enter a sample borrower profile to run the model.</span></div>
@@ -717,6 +718,20 @@ function refreshSubGrades() {
   else subGradeSelect.value = `${grade}3`;
 }
 gradeSelect.addEventListener("change", refreshSubGrades);
+
+// The model was trained on LendingClub loans, where the instalment is the standard
+// amortising payment for amount, rate and term, so compute it instead of asking.
+function refreshInstalment() {
+  const amount = Number(riskForm.elements.loan_amnt.value);
+  const r = Number(riskForm.elements.int_rate.value) / 100 / 12;
+  const n = riskForm.elements.term.value.includes("60") ? 60 : 36;
+  riskForm.elements.installment.value = amount > 0 && r > 0 ? (amount * r / (1 - Math.pow(1 + r, -n))).toFixed(2) : "";
+}
+["loan_amnt", "int_rate", "term"].forEach(name => {
+  riskForm.elements[name].addEventListener("input", refreshInstalment);
+  riskForm.elements[name].addEventListener("change", refreshInstalment);
+});
+refreshInstalment();
 refreshSubGrades();
 function safeText(value) { return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
 function friendlyFeatureName(raw) {
@@ -842,7 +857,11 @@ riskForm.addEventListener("submit", async event => {
     if (!response.ok) {
       // FastAPI validation errors arrive as a list of {msg, ...} objects.
       const detail = Array.isArray(result.detail)
-        ? result.detail.map(d => String(d.msg || "").replace(/^Value error,\s*/, "")).filter(Boolean).join(" ")
+        ? result.detail.map(d => {
+            const msg = String(d.msg || "").replace(/^Value error,\s*/, "");
+            const field = Array.isArray(d.loc) && d.loc.length > 1 ? d.loc[d.loc.length - 1] : null;
+            return field && field !== "body" ? `${humanizeShapFeature(field)}: ${msg.charAt(0).toLowerCase() + msg.slice(1)}.` : msg;
+          }).filter(Boolean).join(" ")
         : result.detail;
       throw new Error(detail || "The model could not process this profile.");
     }

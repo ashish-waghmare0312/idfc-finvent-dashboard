@@ -45,36 +45,57 @@ app.add_middleware(
 )
 
 
+# Input limits. The model was trained on LendingClub loans, so values far outside
+# what LendingClub lent against (e.g. FICO 300, DTI 500, $1 income) would be scored
+# by extrapolation and return a confident-looking but meaningless probability.
+# Loan amount and rate follow LendingClub's product range ($1k-40k, ~5-31%); the
+# other limits are practical bounds for a plausible consumer borrower.
 class BorrowerInput(BaseModel):
-    loan_amnt: float = Field(gt=0, le=1_000_000)
+    loan_amnt: float = Field(ge=1_000, le=40_000)
     term: Literal[" 36 months", " 60 months"]
-    int_rate: float = Field(gt=0, le=100)
-    installment: float = Field(gt=0, le=100_000)
+    int_rate: float = Field(ge=5, le=31)
+    installment: float = Field(gt=0, le=2_000)
     grade: Literal["A", "B", "C", "D", "E", "F", "G"]
     sub_grade: str = Field(pattern=r"^[A-G][1-5]$")
     emp_length: Literal["< 1 year", "1 year", "2 years", "3 years", "4 years", "5 years", "6 years", "7 years", "8 years", "9 years", "10+ years"]
     home_ownership: Literal["RENT", "OWN", "MORTGAGE", "OTHER"]
-    annual_inc: float = Field(gt=0, le=100_000_000)
+    annual_inc: float = Field(ge=5_000, le=2_000_000)
     verification_status: Literal["Verified", "Source Verified", "Not Verified"]
     purpose: Literal["debt_consolidation", "credit_card", "home_improvement", "major_purchase", "small_business", "car", "medical", "moving", "vacation", "house", "other", "wedding", "renewable_energy"]
-    dti: float = Field(ge=0, le=500)
-    delinq_2yrs: int = Field(ge=0, le=100)
-    fico_range_low: int = Field(ge=300, le=850)
-    fico_range_high: int = Field(ge=300, le=850)
-    inq_last_6mths: int = Field(ge=0, le=100)
-    open_acc: int = Field(ge=0, le=200)
-    pub_rec: int = Field(ge=0, le=100)
-    revol_bal: float = Field(ge=0, le=10_000_000)
+    dti: float = Field(ge=0, le=60)
+    delinq_2yrs: int = Field(ge=0, le=20)
+    fico_range_low: int = Field(ge=610, le=845)
+    fico_range_high: int = Field(ge=614, le=850)
+    inq_last_6mths: int = Field(ge=0, le=10)
+    open_acc: int = Field(ge=1, le=60)
+    pub_rec: int = Field(ge=0, le=20)
+    revol_bal: float = Field(ge=0, le=1_000_000)
     revol_util: float = Field(ge=0, le=100)
-    total_acc: int = Field(ge=0, le=300)
+    total_acc: int = Field(ge=1, le=120)
 
     @model_validator(mode="after")
-    def check_grade_and_fico(self):
+    def check_consistency(self):
         if self.sub_grade[0] != self.grade:
             raise ValueError("Loan sub-grade must match the selected loan grade.")
         if self.fico_range_low > self.fico_range_high:
             raise ValueError("FICO low must not exceed FICO high.")
+        if self.fico_range_high - self.fico_range_low > 10:
+            raise ValueError("FICO range should span at most 10 points (LendingClub reports a 4-point band).")
+        if self.open_acc > self.total_acc:
+            raise ValueError("Open accounts cannot exceed total accounts.")
+        expected = monthly_instalment(self.loan_amnt, self.int_rate, self.term)
+        if abs(self.installment - expected) > max(2.0, 0.05 * expected):
+            raise ValueError(
+                f"Monthly instalment should be about ${expected:,.2f} for this loan amount, rate and term."
+            )
         return self
+
+
+def monthly_instalment(amount: float, rate_pct: float, term: str) -> float:
+    """Standard amortising payment, which is how LendingClub sets the instalment."""
+    n = 60 if "60" in term else 36
+    r = rate_pct / 100 / 12
+    return amount * r / (1 - (1 + r) ** -n)
 
 
 @app.get("/health")
