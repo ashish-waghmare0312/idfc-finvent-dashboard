@@ -508,6 +508,20 @@ body { overflow-x: clip; }
     </div>
   </div>
   <div class="kpis" id="kpis"></div>
+  <div class="card" style="margin-top:14px;padding:22px 26px">
+    <h3>What would change our call</h3><p class="sub">Indicators we track each quarter · Sep-26 reported, FY28E from the base case</p>
+    <div class="t-wrap"><table class="t" id="t-triggers">
+      <tr><th>Indicator</th><th>Sep-26</th><th>FY28E base</th><th>Moves us toward BUY</th><th>Moves us toward SELL</th></tr>
+      <tr><td>Credit cost, % of loans</td><td>1.38%</td><td>1.56%</td><td>below 1.3%</td><td>above 1.9%</td></tr>
+      <tr><td>Opex, % of average assets</td><td>5.33%</td><td>5.10%</td><td>below 4.9%</td><td>above 5.3%</td></tr>
+      <tr><td>ROA (quarterly, annualised)</td><td>0.93%</td><td>1.02%</td><td>1.2% or more</td><td>below 0.85%</td></tr>
+      <tr><td>CET1 ratio</td><td>12.99%</td><td>12.5%</td><td>13% or more with no share sale</td><td>below 12%</td></tr>
+      <tr><td>Gross slippage, % of loans</td><td>2.4%</td><td>~2.1%</td><td>below 1.8%</td><td>above 3.0%</td></tr>
+      <tr><td>Unsecured book growth, YoY</td><td>+25%</td><td>~18%</td><td>no faster than the whole book</td><td>above 30%</td></tr>
+      <tr><td>NIM</td><td>5.58%</td><td>5.5–5.6%</td><td>5.8% or more</td><td>below 5.3%</td></tr>
+    </table></div>
+    <p class="note"><b>Price triggers:</b> BUY below ₹66, SELL above ₹89. <b>Main risks to the thesis:</b> a credit cycle in unsecured and two-wheeler loans while rates rise; wholesale concentration; a share sale below 1.2x book; governance (the ₹646 cr fraud in Q4 FY26). <b>Next checkpoint:</b> Q3 FY27 results, late Jan-27.</p>
+  </div>
 </section>
 
 <!-- AI CREDIT RISK -->
@@ -604,7 +618,7 @@ body { overflow-x: clip; }
   <div class="sec-head"><h2 class="serif"><span class="sec-num">04</span>Loan book</h2><p>Loans grew 30.1% YoY to Sep-26, but 31% of the increase was funded by foreign-currency deposits. Excluding those, 62% of the increase came from wholesale and unsecured lending.</p></div>
   <div class="grid">
     <div class="card s5"><h3>Loan assets</h3><p class="sub">₹ crore · YoY growth labelled</p><div id="c-book"></div>
-      <p class="note">CAGR Mar-23 → Sep-26: <b>24.6%</b>.</p></div>
+      <p class="note">CAGR Mar-23 → Sep-26: <b>24.6%</b>, or about 22% excluding the one-off FCNR(B)-backed loans.</p></div>
     <div class="card s7"><h3>Book by segment, Sep-26</h3><p class="sub">₹ crore · YoY growth · share of book</p><div id="c-seg"></div></div>
     <div class="card s7"><h3>Mix by risk bucket</h3><p class="sub">Share of loan assets</p><div id="c-mix"></div>
       <p class="note">Since Dec-18, wholesale has fallen from 65% of the book to 20%. Unsecured has grown from 9% to 23%.</p></div>
@@ -645,10 +659,10 @@ body { overflow-x: clip; }
   <div class="sec-head"><h2 class="serif"><span class="sec-num">07</span>Stress tests</h2><p>Hypothetical shocks applied to the base case: three one-off shocks over FY28–29 and three permanent ones across all forecast years. A permanent rise in credit cost of 0.34% of loans takes away about 37% of base-case value, ₹29.93 per share.</p></div>
   <div class="grid">
     <div class="card s7"><h3>Value per share under hypothetical shocks</h3><p class="sub">₹ per share · shock in % of average assets (× 1.36 to convert to % of loans)</p><div id="c-stress"></div>
-      <p class="note">A value below ₹0 means the model has broken down, not that the equity is worth less than nothing. Shareholders have limited liability, so the floor is ₹0. In practice a permanent +1% shock would force a recapitalisation or regulatory action long before then.</p></div>
+      <p class="note">A value below ₹0 means the model has broken down, not that the equity is worth less than nothing. Shareholders have limited liability, so the floor is ₹0. In practice a permanent +1% shock would force a recapitalisation or regulatory action long before then. The model keeps CET1 at 12.5% by selling shares at 1.4x book in every case, so these values assume the market stays open even in a downturn. The opex and NII upside tests give the same value by construction: each adds 0.25% of assets to pre-tax profit. Rate hikes cut both ways: they can lift margins, but they also raise the odds of a credit cycle, which is why the bear case carries 30%.</p></div>
     <div class="card s5"><h3>How much growth should investors pay for?</h3><p class="sub">Base economics re-run at different loan CAGRs, FY27–31E</p><div id="c-paths"></div>
       <table class="t" id="t-paths" style="margin-top:8px"></table>
-      <p class="note">The guided ~20% path gives the highest value. The 24.6% accelerate path needs about ₹61,386 cr of equity and produces a lower value than the guided ~19.8% base path.</p></div>
+      <p class="note">The guided ~20% path (19.8% CAGR) gives the highest value. The 24.6% accelerate path needs about ₹61,386 cr of equity and is worth ₹21 a share less.</p></div>
   </div>
 </div></section><div class="wrap">
 <!-- 08 SENSITIVITY -->
@@ -659,17 +673,17 @@ body { overflow-x: clip; }
       <p class="note">At a 13.565% cost of equity, value is ₹92.07 at a long-run credit cost of 1.4% of loans and ₹77.68 at <b>1.6%</b>. The base case assumes 1.56% and is already below the price, so there is no margin of safety. The bank's FY23–26 average was 1.75%; at 1.8% value is ₹60.73 (−27%).</p></div>
     <div class="card s5"><h3>Cost of equity × terminal growth</h3><p class="sub">₹ per share</p><div id="hm2"></div></div>
     <div class="card s7"><h3>What moves the base case most</h3><p class="sub">₹ per share · base case ₹80.62 · one input changed at a time</p><div id="c-tornado"></div>
-      <p class="note">Credit cost and cost of equity each swing value by <b>₹21–31</b> per share. Terminal growth matters least.</p></div>
+      <p class="note">Credit cost (a <b>₹31</b> swing), the assumed fall in opex (<b>+₹24</b> for a further 0.25% of assets) and cost of equity (<b>₹21</b>) move value most. Terminal growth matters least.</p></div>
     <div class="card s5"><h3>Scenario weights vs the call</h3><p class="sub">Weighted fair value, ₹ per share · bull fixed at 20%</p><div id="c-weights"></div>
-      <p class="note">Fair value drops below the ₹71 SELL line only when the bear weight reaches <b>41%</b>.</p></div>
+      <p class="note">Fair value falls below ₹71, more than 15% under the ₹83.69 price, which would make the call SELL, only when the bear weight reaches <b>41%</b>.</p></div>
   </div>
 </section>
 
 <!-- 09 PEERS -->
 </div><section id="peers" class="band"><div class="wrap">
-  <div class="sec-head"><h2 class="serif"><span class="sec-num">09</span>Peer benchmark</h2><p>Across Bank Nifty peers, P/B regressed on TTM ROE gives R² = 0.609. At its current 6.1% ROE IDFC FIRST trades above the fitted line. At the FY27E ROE of 9.1% it trades below it.</p></div>
+  <div class="sec-head"><h2 class="serif"><span class="sec-num">09</span>Peer benchmark</h2><p>Across eight private-sector Bank Nifty peers, P/B regressed on TTM ROE gives R² = 0.609. At its current 6.1% ROE IDFC FIRST trades above the fitted line. At the FY27E ROE of 9.1% it trades below it.</p></div>
   <div class="grid">
-    <div class="card s7"><h3>P/B vs ROE</h3><p class="sub">TTM, Dec-2026 · line: P/B = −0.011 + 0.204 × ROE (pp)</p><div id="c-peer"></div></div>
+    <div class="card s7"><h3>P/B vs ROE</h3><p class="sub">P/B at 08-Dec-26 price, ROE for the 12 months to Sep-26 · line: P/B = −0.011 + 0.204 × ROE (pp)</p><div id="c-peer"></div></div>
     <div class="card s5"><h3>Peer table</h3><p class="sub">Implied Ke = g + (ROE − g) ÷ P/B</p><table class="t" id="t-peer"></table>
       <p class="note">The six healthy peers imply a Ke of 8.2–10.0%, against our 13.565%, which uses IDFC FIRST's measured beta of 1.13. At a 13.065% Ke the base value is ₹91.96.</p></div>
   </div>
@@ -685,7 +699,7 @@ body { overflow-x: clip; }
   <div class="cols">
     <div><h4>Method</h4><p>PAT = (NII + fees − opex − credit cost) × average assets × (1 − tax). Equity rolls forward with PAT less dividends. If CET1 falls below the floor, the bank sells new shares at 1.4x book. RI = PAT − Ke × opening equity. Value = book + PV of RI FY27–36E + PV of RI beyond FY36E (growing at g), carried forward to 08-Dec-26 at Ke.</p></div>
     <div><h4>Key inputs</h4><p>Ke 13.565% = 7.35% risk-free + 1.13 β × 5.5% ERP. β is a 2-year weekly regression against the Nifty 50, Blume-adjusted; the ERP is a team assumption. Terminal RI growth 7% (bear case 6.5%). Tax 25.2%, payout 5%, CET1 floor 12.5%.</p></div>
-    <div><h4>Sources</h4><p>IDFC FIRST Bank Q2 FY27 investor presentation and results (24-Oct-2026), annual disclosures FY23–FY26, NSE (08-Dec-2026), InvestSights Bank Nifty list, Trading Economics, RBI.</p></div>
+    <div><h4>Sources</h4><p>IDFC FIRST Bank Q2 FY27 investor presentation and results (24-Oct-2026), annual disclosures FY23–FY26, NSE (08-Dec-2026), peer filings via screener.in, Trading Economics, RBI.</p></div>
   </div>
   <p class="disc">Historical figures are reported data, except Mar-26 total assets (₹4,05,000 cr), a team estimate used as the base for the projections. All projections, stresses and sensitivities are team estimates prepared for an academic case competition and are not investment advice.</p>
 </div></footer>
@@ -1164,7 +1178,7 @@ function renderExtra(){
   /* weight robustness */
   {const bw=[0,.1,.2,.3,.4,.5,.6];const fv=bw.map(b=>.2*122.77+(.8-b)*80.62+b*36.74);
    lineChart('c-weights',{labels:bw.map(b=>'Bear '+Math.round(b*100)+'%'),series:[{name:'FV',color:'var(--s1)',values:fv}],fmt:v=>'₹'+v,tfmt:v=>rs(v,2),yMin:60,yMax:100,w:520,h:260,showLegend:false,
-     refs:[{y:96.24,label:'BUY ₹96'},{y:71.14,label:'SELL ₹71'},{y:PRICE,label:'Price'}]});}
+     refs:[{y:96.24,label:'BUY if FV > ₹96'},{y:71.14,label:'SELL if FV < ₹71'},{y:PRICE,label:'Price'}]});}
 
 }
 
