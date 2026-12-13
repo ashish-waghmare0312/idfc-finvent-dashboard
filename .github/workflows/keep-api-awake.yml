@@ -1,0 +1,20 @@
+name: Keep credit risk API awake
+
+# Render's free plan sleeps a service after ~15 minutes without traffic.
+# Ping /health every 5 minutes so the dashboard's AI panel answers immediately.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping /health
+        run: |
+          curl --fail --silent --show-error --max-time 90 --retry 2 --retry-delay 10 \
+            https://finvent-credit-risk-api.onrender.com/health
