@@ -74,6 +74,14 @@ section{padding:30px 0 10px;scroll-margin-top:var(--navH,72px)}
 
 /* charts */
 .chart{width:100%;height:auto;display:block;overflow:visible}
+.verdict>*,.grid>*,.card{min-width:0}
+.chart-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.chart-scroll .chart{max-width:none}
+.chart-hint{display:none;font-size:11px;color:var(--ink3);margin:4px 0 0}
+.chart-scroll + .chart-hint{display:block}
+@media (max-width:640px){
+  table.t{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
 .chart text{font-family:"Poppins","Segoe UI",system-ui,sans-serif}
 .grid-l{stroke:var(--grid);stroke-width:1}
 .axis{stroke:var(--ink3);stroke-width:1}
@@ -1287,6 +1295,34 @@ renderExtra();
 
   // Refresh after fonts and layout settle, so scroll positions are accurate.
   window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+})();
+
+/* Phone layout: charts are drawn at a fixed design width and shrink to fit. Below ~75%
+   scale their labels get too small to read, so keep that minimum and let the chart
+   scroll sideways inside its card instead. */
+(function(){
+  const MIN_SCALE=0.75;
+  function fit(){
+    document.querySelectorAll('svg.chart').forEach(svg=>{
+      const host=svg.parentElement; if(!host)return;
+      const vb=svg.viewBox&&svg.viewBox.baseVal; if(!vb||!vb.width)return;
+      svg.style.width=''; host.classList.remove('chart-scroll');
+      const minW=Math.round(vb.width*MIN_SCALE);
+      const scroll=window.innerWidth<=640&&host.clientWidth<minW;
+      if(scroll){svg.style.width=minW+'px';host.classList.add('chart-scroll');}
+      let hint=host.nextElementSibling;
+      if(scroll&&!(hint&&hint.classList.contains('chart-hint'))){hint=document.createElement('p');hint.className='chart-hint';hint.textContent='Swipe sideways to see the whole chart →';host.after(hint);}
+    });
+    if(window.ScrollTrigger)ScrollTrigger.refresh();
+  }
+  let queued=false;
+  const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;fit();});};
+  new MutationObserver(muts=>{if(muts.some(m=>[...m.addedNodes].some(n=>n.nodeName==='svg'||(n.querySelector&&n.querySelector('svg.chart')))))schedule();})
+    .observe(document.body,{childList:true,subtree:true});
+  let lastW=window.innerWidth;
+  window.addEventListener('resize',()=>{if(window.innerWidth!==lastW){lastW=window.innerWidth;schedule();}});
+  window.addEventListener('load',schedule);
+  schedule();
 })();
 </script>
 
