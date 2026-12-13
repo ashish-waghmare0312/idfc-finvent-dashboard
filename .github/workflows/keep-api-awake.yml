@@ -1,7 +1,7 @@
 name: Keep credit risk API awake
 
 # Render's free plan sleeps a service after ~15 minutes without traffic.
-# Ping /health every 5 minutes so the dashboard's AI panel answers immediately.
+# Ping /health every 5 minutes so the dashboard's credit risk model answers immediately.
 on:
   schedule:
     - cron: "*/5 * * * *"

@@ -3,9 +3,9 @@ import re
 p=Path(__file__).with_name('index.html')
 s=p.read_text(encoding='utf-8')
 # Replace the previous placeholder/iframe slot with a native dashboard form.
-start=s.index('      <div id="ai-risk-app-slot">')
-end=s.index('      </div>\n      <p class="ai-disclaimer"', start)+len('      </div>')
-replacement='''      <div id="ai-risk-app-slot">
+start=s.index('      <div id="model-app-slot">')
+end=s.index('      </div>\n      <p class="rm-disclaimer"', start)+len('      </div>')
+replacement='''      <div id="model-app-slot">
         <form id="credit-risk-form" class="risk-form">
           <div class="risk-form-grid">
             <div class="risk-input-group">
@@ -46,13 +46,13 @@ replacement='''      <div id="ai-risk-app-slot">
 s=s[:start]+replacement+s[end:]
 # Replace old iframe bootstrap script with API connection and native form behavior.
 old='''// When the Gradio app is publicly hosted, set this to its HTTPS Space URL.
-// The AI Credit Risk tab remains part of this dashboard; only the model runtime is hosted separately.
+// The credit risk model tab remains part of this dashboard; only the model runtime is hosted separately.
 const CREDIT_RISK_APP_URL = "";
 if (CREDIT_RISK_APP_URL) {
-  const slot = document.getElementById("ai-risk-app-slot");
+  const slot = document.getElementById("model-app-slot");
   const frame = document.createElement("iframe");
-  frame.className = "ai-embed";
-  frame.title = "AI Credit Risk assessment application";
+  frame.className = "rm-embed";
+  frame.title = "Credit risk assessment application";
   frame.loading = "lazy";
   frame.referrerPolicy = "strict-origin-when-cross-origin";
   frame.src = CREDIT_RISK_APP_URL;
@@ -92,7 +92,7 @@ function renderRiskResults(data) {
     const positive = Number(item.value) > 0;
     return `<div class="shap-row"><div class="shap-label"><span>${safeText(item.feature)}</span><b>${positive ? "+" : ""}${Number(item.value).toFixed(3)}</b></div><div class="shap-track"><span class="${positive ? "shap-positive" : "shap-negative"}" style="width:${magnitude}%"></span></div></div>`;
   }).join("");
-  riskResults.innerHTML = `<div class="risk-result-head"><div><div class="ai-kicker">Model assessment</div><h3>${higher ? "Higher risk" : "Lower risk"}</h3><p>Calibrated default-related probability</p></div><div class="risk-probability">${probability.toFixed(1)}<small>%</small></div></div><div class="risk-meter"><span style="width:${Math.max(0,Math.min(100,probability))}%"></span></div><p class="risk-threshold-note">Classification threshold: ${Number(data.threshold * 100).toFixed(0)}% · ${higher ? "Above" : "Below"} threshold</p><h4>What influenced the model output?</h4><p class="shap-note">SHAP contributions below explain the underlying XGBoost output, not the calibrated probability. Positive values push the model output higher; negative values push it lower.</p>${bars}<p class="risk-api-notice">${safeText(data.research_notice || "Research prototype; not validated for IDFC FIRST Bank lending decisions.")}</p>`;
+  riskResults.innerHTML = `<div class="risk-result-head"><div><div class="rm-kicker">Model assessment</div><h3>${higher ? "Higher risk" : "Lower risk"}</h3><p>Calibrated default-related probability</p></div><div class="risk-probability">${probability.toFixed(1)}<small>%</small></div></div><div class="risk-meter"><span style="width:${Math.max(0,Math.min(100,probability))}%"></span></div><p class="risk-threshold-note">Classification threshold: ${Number(data.threshold * 100).toFixed(0)}% · ${higher ? "Above" : "Below"} threshold</p><h4>What influenced the model output?</h4><p class="shap-note">SHAP contributions below explain the underlying XGBoost output, not the calibrated probability. Positive values push the model output higher; negative values push it lower.</p>${bars}<p class="risk-api-notice">${safeText(data.research_notice || "Research prototype; not validated for IDFC FIRST Bank lending decisions.")}</p>`;
   riskResults.hidden = false;
 }
 riskForm.addEventListener("submit", async event => {
@@ -129,7 +129,7 @@ if old not in s: raise SystemExit('Expected old iframe bootstrap not found')
 s=s.replace(old,new)
 # Add styling for the native form and results.
 css='''
-/* Native AI Credit Risk form */
+/* Native credit risk model form */
 .risk-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .risk-input-group{background:#faf9f7;border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;align-content:start;gap:11px}
 .risk-input-group h4{margin:0 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
@@ -160,5 +160,5 @@ css='''
 @media(max-width:900px){.risk-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.risk-form-grid{grid-template-columns:1fr}.risk-result-head{align-items:flex-start}.risk-probability{font-size:34px}}
 '''
-s=s.replace('/* AI Credit Risk dashboard section */', '/* AI Credit Risk dashboard section */'+css)
+s=s.replace('/* Credit risk model section */', '/* Credit risk model section */'+css)
 p.write_text(s,encoding='utf-8')

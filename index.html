@@ -208,8 +208,8 @@ html.lenis body {
 
 
 
-/* AI Credit Risk dashboard section */
-/* Native AI Credit Risk form */
+/* Credit risk model section */
+/* Native credit risk model form */
 .risk-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .risk-input-group{background:#faf9f7;border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;align-content:start;gap:11px}
 .risk-input-group h4{margin:0 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
@@ -245,24 +245,24 @@ html.lenis body {
 @media(max-width:900px){.risk-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.risk-form-grid{grid-template-columns:1fr}.risk-result-head{align-items:flex-start}.risk-probability{font-size:34px}}
 
-.ai-nav{border:1px solid var(--teal)!important;color:var(--teal)!important;font-weight:600}
-.ai-nav:hover{background:var(--teal)!important;color:#fff!important}
-.ai-intro{max-width:850px;color:var(--ink2);margin:0 0 22px}
-.ai-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 8px 28px rgba(20,20,20,.04)}
-.ai-panel-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.ai-icon{width:42px;height:42px;border-radius:12px;background:#f4e9e9;color:var(--teal);display:grid;place-items:center;font-size:21px;font-weight:700}
-.ai-panel h3{margin:0;font-size:18px}
-.ai-kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700}
-.ai-status{display:flex;align-items:flex-start;gap:10px;background:#f6f5f2;border:1px solid var(--line);border-radius:12px;padding:15px 16px;color:var(--ink2)}
-.ai-status-dot{width:9px;height:9px;border-radius:50%;background:#b08b3c;margin-top:6px;flex:0 0 auto}
-.ai-status p{margin:0}
-.ai-embed{width:100%;min-height:780px;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}
-.ai-disclaimer{font-size:12px;color:var(--ink3);margin:16px 0 0;line-height:1.7}
-.ai-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.ai-step{background:var(--chip);border-radius:10px;padding:14px}
-.ai-step b{display:block;font-size:12px;margin-bottom:4px}
-.ai-step span{font-size:12px;color:var(--ink2)}
-@media(max-width:700px){.ai-steps{grid-template-columns:1fr}.ai-embed{min-height:950px}.ai-panel{padding:16px}}
+.rm-nav{border:1px solid var(--teal)!important;color:var(--teal)!important;font-weight:600}
+.rm-nav:hover{background:var(--teal)!important;color:#fff!important}
+.rm-intro{max-width:850px;color:var(--ink2);margin:0 0 22px}
+.rm-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 8px 28px rgba(20,20,20,.04)}
+.rm-panel-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.rm-icon{width:42px;height:42px;border-radius:12px;background:#f4e9e9;color:var(--teal);display:grid;place-items:center;font-size:21px;font-weight:700}
+.rm-panel h3{margin:0;font-size:18px}
+.rm-kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.rm-status{display:flex;align-items:flex-start;gap:10px;background:#f6f5f2;border:1px solid var(--line);border-radius:12px;padding:15px 16px;color:var(--ink2)}
+.rm-status-dot{width:9px;height:9px;border-radius:50%;background:#b08b3c;margin-top:6px;flex:0 0 auto}
+.rm-status p{margin:0}
+.rm-embed{width:100%;min-height:780px;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}
+.rm-disclaimer{font-size:12px;color:var(--ink3);margin:16px 0 0;line-height:1.7}
+.rm-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.rm-step{background:var(--chip);border-radius:10px;padding:14px}
+.rm-step b{display:block;font-size:12px;margin-bottom:4px}
+.rm-step span{font-size:12px;color:var(--ink2)}
+@media(max-width:700px){.rm-steps{grid-template-columns:1fr}.rm-embed{min-height:950px}.rm-panel{padding:16px}}
 
 
 
@@ -313,8 +313,8 @@ html.lenis body {
   .risk-actions { align-items: stretch; gap: 9px; }
   .risk-actions button { width: 100%; min-height: 44px; }
   #risk-status { width: 100%; }
-  .ai-panel { padding: 14px; border-radius: 13px; }
-  .ai-panel-head { align-items: flex-start; }
+  .rm-panel { padding: 14px; border-radius: 13px; }
+  .rm-panel-head { align-items: flex-start; }
   .risk-results { padding: 14px; margin-top: 16px; }
   .risk-result-head { gap: 8px; }
   .risk-result-head h3 { font-size: 21px; }
@@ -324,8 +324,8 @@ html.lenis body {
   .shap-label { font-size: 11px; gap: 8px; }
   .shap-label span { overflow-wrap: anywhere; }
   .shap-label b { font-size: 10px; }
-  .ai-steps { grid-template-columns: minmax(0, 1fr); }
-  .ai-embed { min-height: 1000px; }
+  .rm-steps { grid-template-columns: minmax(0, 1fr); }
+  .rm-embed { min-height: 1000px; }
   footer .cols { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 420px) {
@@ -342,16 +342,16 @@ html.lenis body {
 }
 /* Prevent wide content from forcing the whole page beyond the viewport. */
 img, svg, canvas, video { max-width: 100%; }
-.card, .ai-panel, .risk-results, .risk-input-group { min-width: 0; }
+.card, .rm-panel, .risk-results, .risk-input-group { min-width: 0; }
 
 
 /* Final mobile/readability refinements */
-.band .ai-intro,
+.band .rm-intro,
 .band .sec-head p,
 .band > .wrap > p,
 .band .wrap > p { color: rgba(255,255,255,.94); }
-.band .ai-disclaimer { color: rgba(255,255,255,.82); }
-.band .ai-status, .band .ai-step { color: var(--ink2); }
+.band .rm-disclaimer { color: rgba(255,255,255,.82); }
+.band .rm-status, .band .rm-step { color: var(--ink2); }
 
 /* Keep the full navigation reachable on narrow screens without shrinking labels. */
 .top .wrap { min-width: 0; }
@@ -401,7 +401,7 @@ body { overflow-x: clip; }
 }
 
 
-/* Mobile fix: prevent long section headings and AI form children from
+/* Mobile fix: prevent long section headings and model form children from
    establishing an intrinsic width wider than the phone viewport. */
 @media (max-width: 700px) {
   .sec-head {
@@ -418,27 +418,27 @@ body { overflow-x: clip; }
     line-height: 1.15;
     overflow-wrap: anywhere;
   }
-  .sec-head p, .ai-intro {
+  .sec-head p, .rm-intro {
     width: 100%;
     max-width: 100%;
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  #ai-risk, #ai-risk > .wrap, #ai-risk .wrap,
-  #ai-risk .ai-panel, #ai-risk #ai-risk-app-slot,
-  #ai-risk .risk-form, #ai-risk .risk-form-grid,
-  #ai-risk .risk-input-group {
+  #risk-model, #risk-model > .wrap, #risk-model .wrap,
+  #risk-model .rm-panel, #risk-model #model-app-slot,
+  #risk-model .risk-form, #risk-model .risk-form-grid,
+  #risk-model .risk-input-group {
     width: 100%;
     max-width: 100%;
     min-width: 0;
   }
-  #ai-risk .ai-panel { padding: 14px; }
-  #ai-risk .ai-panel-head { min-width: 0; flex-wrap: wrap; }
-  #ai-risk .ai-panel-head > div:last-child { min-width: 0; }
-  #ai-risk .risk-input-group { padding: 14px; }
-  #ai-risk .risk-input-group label { min-width: 0; overflow-wrap: anywhere; }
-  #ai-risk .risk-input-group input,
-  #ai-risk .risk-input-group select {
+  #risk-model .rm-panel { padding: 14px; }
+  #risk-model .rm-panel-head { min-width: 0; flex-wrap: wrap; }
+  #risk-model .rm-panel-head > div:last-child { min-width: 0; }
+  #risk-model .risk-input-group { padding: 14px; }
+  #risk-model .risk-input-group label { min-width: 0; overflow-wrap: anywhere; }
+  #risk-model .risk-input-group input,
+  #risk-model .risk-input-group select {
     display: block; width: 100%; max-width: 100%; min-width: 0;
   }
 }
@@ -451,7 +451,7 @@ body { overflow-x: clip; }
   section.band { width: 100%; margin-left: 0; margin-right: 0; }
   .band > .wrap { width: 100%; margin-left: auto; margin-right: auto; }
   .band .sec-head h2 { white-space: normal; overflow-wrap: break-word; }
-  .ai-panel, #ai-risk-app-slot, #credit-risk-form, .risk-form-grid,
+  .rm-panel, #model-app-slot, #credit-risk-form, .risk-form-grid,
   .risk-input-group, .risk-actions, .risk-results { width: 100%; max-width: 100%; min-width: 0; }
   .risk-input-group * { max-width: 100%; }
 }
@@ -464,7 +464,7 @@ body { overflow-x: clip; }
   <div class="brand"><img class="mark-img" src="assets/idfc-first-bank.svg" alt="IDFC FIRST Bank" width="74" height="26">IDFC FIRST · Growth vs Risk</div>
   <nav>
     <a href="#verdict">Verdict</a>
-    <a href="#ai-risk" class="ai-nav">AI Credit Risk</a><a href="#valuation">Valuation</a><a href="#projections">Projections</a>
+    <a href="#risk-model" class="rm-nav">Credit Risk Model</a><a href="#valuation">Valuation</a><a href="#projections">Projections</a>
     <a href="#loans">Loan book</a><a href="#quality">Asset quality</a><a href="#earnings">Earnings & capital</a>
     <a href="#stress">Stress</a><a href="#sensitivity">Sensitivity</a><a href="#peers">Peers</a>
   </nav>
@@ -524,20 +524,20 @@ body { overflow-x: clip; }
   </div>
 </section>
 
-<!-- AI CREDIT RISK -->
-<section id="ai-risk" class="band">
+<!-- CREDIT RISK MODEL -->
+<section id="risk-model" class="band">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="serif"><span class="sec-num">AI</span>AI credit risk engine</h2>
+      <h2 class="serif">Credit risk model</h2>
       <p>Borrower-level risk assessment with model transparency. This is a supplementary research feature within the FINVENT dashboard; it does not drive the bank-level valuation or investment recommendation.</p>
     </div>
-    <p class="ai-intro">Explore how a machine-learning model evaluates an individual loan profile and which inputs influence its prediction. The model is trained on historical LendingClub data, not IDFC FIRST Bank borrower data.</p>
-    <div class="ai-panel">
-      <div class="ai-panel-head">
-        <div class="ai-icon" aria-hidden="true">AI</div>
-        <div><div class="ai-kicker">Interactive research tool</div><h3>Borrower credit risk assessment</h3></div>
+    <p class="rm-intro">Explore how our credit-scoring model rates an individual loan profile and which inputs drive the result. It is a gradient-boosted model we trained ourselves on historical LendingClub loans, not on IDFC FIRST Bank borrower data, and it runs on our own server with no outside service involved.</p>
+    <div class="rm-panel">
+      <div class="rm-panel-head">
+        <div class="rm-icon" aria-hidden="true">%</div>
+        <div><div class="rm-kicker">Interactive research tool</div><h3>Borrower credit risk assessment</h3></div>
       </div>
-      <div id="ai-risk-app-slot">
+      <div id="model-app-slot">
         <form id="credit-risk-form" class="risk-form">
           <div class="risk-form-grid">
             <div class="risk-input-group">
@@ -575,7 +575,7 @@ body { overflow-x: clip; }
         </form>
         <div id="risk-results" class="risk-results" hidden aria-live="polite"></div>
       </div>
-      <p class="ai-disclaimer"><b>Important limitation:</b> This is a LendingClub-based academic research prototype. It has not been trained on or validated with IDFC FIRST Bank data and must not be used for real lending, underwriting, or borrower decisions. Its output is illustrative and separate from the bank-level financial analysis elsewhere in this dashboard.</p>
+      <p class="rm-disclaimer"><b>Important limitation:</b> This is a LendingClub-based academic research prototype. It has not been trained on or validated with IDFC FIRST Bank data and must not be used for real lending, underwriting, or borrower decisions. Its output is illustrative and separate from the bank-level financial analysis elsewhere in this dashboard.</p>
     </div>
   </div>
 </section>
@@ -846,7 +846,7 @@ function renderRiskResults(data) {
       </div>
     </div>`;
   }).join("");
-  riskResults.innerHTML = `<div class="risk-result-head"><div><div class="ai-kicker">Model assessment</div><h3>${higher ? "Higher risk" : "Lower risk"}</h3><p>Calibrated default-related probability</p></div><div class="risk-probability ${higher ? "is-risky" : "is-lower-risk"}">${probability.toFixed(1)}<small>%</small></div></div><div class="risk-meter"><span style="width:${Math.max(0,Math.min(100,probability))}%"></span></div><p class="risk-threshold-note">Classification threshold: ${Number(data.threshold * 100).toFixed(0)}% · ${higher ? "Above" : "Below"} threshold</p><p class="risk-interpretation ${higher ? "is-risky" : "is-lower-risk"}">${higher ? "This loan profile is classified by the model as higher risk, with a predicted default-related probability above the threshold." : "This loan profile is classified by the model as lower risk, with a predicted default-related probability below the threshold."}</p><h4>What influenced the model output?</h4><p class="shap-note">SHAP contributions below explain the underlying XGBoost output, not the calibrated probability. Positive values push the model output higher; negative values push it lower.</p>${bars}<p class="risk-api-notice">${safeText(data.research_notice || "Research prototype; not validated for IDFC FIRST Bank lending decisions.")}</p>`;
+  riskResults.innerHTML = `<div class="risk-result-head"><div><div class="rm-kicker">Model assessment</div><h3>${higher ? "Higher risk" : "Lower risk"}</h3><p>Calibrated default-related probability</p></div><div class="risk-probability ${higher ? "is-risky" : "is-lower-risk"}">${probability.toFixed(1)}<small>%</small></div></div><div class="risk-meter"><span style="width:${Math.max(0,Math.min(100,probability))}%"></span></div><p class="risk-threshold-note">Classification threshold: ${Number(data.threshold * 100).toFixed(0)}% · ${higher ? "Above" : "Below"} threshold</p><p class="risk-interpretation ${higher ? "is-risky" : "is-lower-risk"}">${higher ? "This loan profile is classified by the model as higher risk, with a predicted default-related probability above the threshold." : "This loan profile is classified by the model as lower risk, with a predicted default-related probability below the threshold."}</p><h4>What influenced the model output?</h4><p class="shap-note">SHAP contributions below explain the underlying XGBoost output, not the calibrated probability. Positive values push the model output higher; negative values push it lower.</p>${bars}<p class="risk-api-notice">${safeText(data.research_notice || "Research prototype; not validated for IDFC FIRST Bank lending decisions.")}</p>`;
   riskResults.hidden = false;
 }
 riskForm.addEventListener("submit", async event => {
